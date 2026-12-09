@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko" data-theme="cyber" data-aspect="fluid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>클린룸 듀오: 8대 공정으로 완성하는 나노 반도체 칩 | 3학년 기술 특별수업</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Serif+KR:wght@700;900&display=swap">
+
+  <style>
+    :root, [data-theme="cyber"] {
+      --bg-outer: #07090e;
+      --stage-bg: #0c101a;
+      --card-bg: #141b2b;
+      --card-border: #1f2c47;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-p: #06b6d4;
+      --accent-s: #10b981;
+      --accent-w: #f43f5e;
+      --accent-y: #f59e0b;
+      --accent-v: #8b5cf6;
+      --hud-bg: rgba(14, 20, 33, 0.90);
+      --hud-border: #1f2c47;
+      --shadow-style: 0 16px 36px -10px rgba(0,0,0,0.7);
+      --particle-col: rgba(6, 182, 212, 0.28);
+    }
+
+    [data-theme="warm"] {
+      --bg-outer: #18191f;
+      --stage-bg: #f6f4ef;
+      --card-bg: #ffffff;
+      --card-border: #e2ded4;
+      --text-main: #14151b;
+      --text-muted: #575965;
+      --text-dim: #8b8d99;
+      --accent-p: #0284c7;
+      --accent-s: #059669;
+      --accent-w: #e11d48;
+      --accent-y: #d97706;
+      --accent-v: #7c3aed;
+      --hud-bg: rgba(246, 244, 239, 0.94);
+      --hud-border: #dfdbd0;
+      --shadow-style: 0 12px 28px -10px rgba(20,21,27,0.12);
+      --particle-col: rgba(2, 132, 199, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-outer); color: var(--text-main);
+      font-family: Pretendard, -apple-system, sans-serif;
+      overflow: hidden; height: 100vh; width: 100vw;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    #stage-container {
+      width: 100%; height: 100%;
+      background: var(--stage-bg);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+
+    .slide {
+      position: absolute; inset: 0; bottom: 64px;
+      padding: 40px 60px;
+      display: none; flex-direction: column; justify-content: center;
+      opacity: 0; transform: scale(0.98);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .slide.active {
+      display: flex; opacity: 1; transform: scale(1);
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 9999px;
+      background: rgba(6, 182, 212, 0.15); border: 1px solid var(--accent-p);
+      color: var(--accent-p); font-size: 14px; font-weight: 700; margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    h1.title { font-size: 38px; font-weight: 900; line-height: 1.25; margin-bottom: 12px; }
+    p.subtitle { font-size: 18px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--card-bg); border: 1.5px solid var(--card-border);
+      border-radius: 16px; padding: 22px; box-shadow: var(--shadow-style);
+    }
+    .card-title { font-size: 18px; font-weight: 800; color: var(--accent-p); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .card-body { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--accent-p), var(--accent-v));
+      color: #fff; font-weight: 800; font-size: 16px; padding: 12px 24px;
+      border-radius: 12px; text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+      margin-top: 15px; width: fit-content;
+    }
+
+    /* HUD */
+    #hud {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+      background: var(--hud-bg); border-top: 1px solid var(--hud-border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; z-index: 50;
+    }
+    #progressBar {
+      position: absolute; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent-p), var(--accent-s));
+      transition: width 0.3s ease;
+    }
+    .nav-btn {
+      padding: 8px 18px; border-radius: 8px; background: var(--card-bg);
+      border: 1px solid var(--card-border); color: var(--text-main);
+      font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .nav-btn:hover { border-color: var(--accent-p); color: var(--accent-p); }
+  </style>
+</head>
+<body>
+  <div id="stage-container">
+    <div id="progressBar" style="width: 11%;"></div>
+
+    <!-- Slide 1 -->
+    <div class="slide active" data-step="1">
+      <div class="badge">🔬 3학년 기술·가정 특별 수업</div>
+      <h1 class="title">클린룸 듀오: 8대 공정으로 완성하는 나노 반도체 칩</h1>
+      <p class="subtitle">연구원이 되어 웨이퍼를 가공하고 반도체 칩을 생산하는 협동 시뮬레이션</p>
+      <div class="card" style="max-width: 650px;">
+        <div class="card-title">📌 오늘의 실습 개요</div>
+        <div class="card-body">
+          본 수업은 에듀테크 가상 시뮬레이터를 활용하여 직접 체험하고 조작하며 원리를 탐구하는 1차시 완결형 수업입니다.
+        </div>
+        <a href="https://cleanroom-duo-kotaeyeol.netlify.app/" target="_blank" class="btn-link">🚀 가상 실습실 입장하기 ↗</a>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" data-step="2">
+      <div class="badge">💡 생각 열기 (Hook)</div>
+      <h1 class="title">손톱만 한 칩 하나에 트랜지스터 수백억 개가 들어가는 ...</h1>
+      <p class="subtitle">우리가 일상에서 무심코 지나쳤던 첨단 공학의 숨겨진 원리를 발견해 봅시다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">❓ 핵심 질문</div>
+          <div class="card-body">손톱만 한 칩 하나에 트랜지스터 수백억 개가 들어가는 현대 반도체! 티끌 하나 없는 클린룸(Cleanroom)에서는 어떤 기적 같은 공정이 일어날까요?</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🎯 수업의 방향</div>
+          <div class="card-body">단순한 사용자를 넘어 시스템의 내부 작동 구조와 공학자의 관점을 경험합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" data-step="3">
+      <div class="badge">🎯 학습 목표</div>
+      <h1 class="title">오늘 도달할 3가지 목표</h1>
+      <p class="subtitle">체계적인 3단계 탐구로 공학적 역량을 완성합니다.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">1. 원리 규명</div>
+          <div class="card-body">실리콘 잉곳에서 웨이퍼, 칩 완제품에 이르는 반도체 8대 공정의 순서와 원리를 설명할 수 있다.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">2. 가상 실습</div>
+          <div class="card-body">클린룸 듀오 웹 시뮬레이터에서 1인 또는 2인 협동으로 공정 미션을 완주하고 수율(Yield)을 높일 수 있다.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">3. 성찰 및 진로</div>
+          <div class="card-body">대한민국 핵심 기간산업인 반도체 공학의 가치와 공정 엔지니어의 직업 세계를 탐색할 수 있다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide" data-step="4">
+      <div class="badge">🕹️ 가상 실습 환경</div>
+      <h1 class="title">시뮬레이터 조작 인터페이스</h1>
+      <p class="subtitle">크롬북 및 웹 브라우저에서 바로 실행되는 인터랙티브 도구입니다.</p>
+      <div class="card">
+        <div class="card-title">🌐 접속 정보</div>
+        <div class="card-body">
+          - 실습 링크: <strong style="color:var(--accent-p)">https://cleanroom-duo-kotaeyeol.netlify.app/</strong><br>
+          - 별도 프로그램 설치 없이 즉시 구동됩니다.<br>
+          - 마우스 드래그 및 키보드 조작을 통해 실시간 반응을 확인하세요.
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide" data-step="5">
+      <div class="badge">🔬 핵심 원리 (Part 1)</div>
+      <h1 class="title">핵심 공학 메커니즘 4선</h1>
+      <p class="subtitle">시스템을 지탱하는 핵심 공학 개념들을 확인합니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">1. 웨이퍼 제조</div>
+          <div class="card-body">모래(규소)에서 추출한 고순도 실리콘을 녹여 잉곳을 만들고 얇은 원판으로 슬라이싱</div>
+        </div>
+        <div class="card">
+          <div class="card-title">2. 산화 공정 (Oxidation)</div>
+          <div class="card-body">고온(800~1200℃)에서 산소나 수증기를 주입해 표면에 절연막(SiO2) 형성</div>
+        </div>
+        <div class="card">
+          <div class="card-title">3. 포토 공정 (Photolithography)</div>
+          <div class="card-body">감광액(PR)을 바르고 빛(자외선)을 쬐어 나노 회로 패턴을 새김 (노광)</div>
+        </div>
+        <div class="card">
+          <div class="card-title">4. 식각 공정 (Etching)</div>
+          <div class="card-body">액체(습식)나 반응성 가스(건식)로 불필요한 부분을 깎아 회로를 조각</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide" data-step="6">
+      <div class="badge">⚙️ 심화 원리 (Part 2)</div>
+      <h1 class="title">심화 프로세스 & 현장 기술</h1>
+      <p class="subtitle">산업 현장에서 실제로 쓰이는 고급 기술과 표준입니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">5. 박막 증착 & 이온 주입</div>
+          <div class="card-body">회로 간 절연/전도를 위한 얇은 막을 입히고, 불순물 이온을 주입해 반도체 성질 부여</div>
+        </div>
+        <div class="card">
+          <div class="card-title">6. 금속 배선 공정 (Metal Interconnect)</div>
+          <div class="card-body">회로가 작동하도록 알루미늄이나 구리 금속선을 연결하여 전기길 형성</div>
+        </div>
+        <div class="card">
+          <div class="card-title">7. EDS 공정 (Electrical Die Sorting)</div>
+          <div class="card-body">전기적 특성 검사를 통해 불량 칩을 가려내는 전수 품질 테스트</div>
+        </div>
+        <div class="card">
+          <div class="card-title">8. 패키징 공정 (Packaging)</div>
+          <div class="card-body">개별 칩을 절단하고 외부 충격과 습기로부터 보호하는 몰딩 및 단자 연결</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide" data-step="7">
+      <div class="badge">🚀 실전 미션</div>
+      <h1 class="title">1차시 미션 로드맵</h1>
+      <p class="subtitle">차례대로 단계를 밟아가며 최종 과제를 해결해 보세요.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">1단계 & 2단계</div>
+          <div class="card-body">
+            1. 웹 브라우저에서 '클린룸 듀오' 링크에 접속합니다. (크롬북 최적화)<br><br>
+            2. [연습 모드]를 선택하여 8단계 공정의 순서와 이동 조작법(방향키/WASD)을 익힙니다.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">3단계 & 4단계</div>
+          <div class="card-body">
+            3. 혼자 또는 짝꿍과 함께 [5분 챌린지 모드]에 도전하여 불량률을 낮추고 완성된 웨이퍼 개수를 늘립니다.<br><br>
+            4. 최종 결과 화면(완성 칩 개수, 수율, 달성 등급)을 캡처하여 과제에 첨부합니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide" data-step="8">
+      <div class="badge">🌱 성찰 및 미래 진로</div>
+      <h1 class="title">기술과 사회, 그리고 나의 꿈</h1>
+      <p class="subtitle">공학적 책임과 미래 사회의 변화를 고찰해 봅니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">⚖️ 윤리적 성찰</div>
+          <div class="card-body">기술의 눈부신 발전 속에서 우리가 지켜야 할 인간 존엄성과 환경적 가치는 무엇일까요?</div>
+        </div>
+        <div class="card">
+          <div class="card-title">💼 미래 진로</div>
+          <div class="card-body">시스템 엔지니어, 데이터 분석가, 첨단 하드웨어 설계자 등 무궁무진한 미래 공학 진로를 열어갑니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide" data-step="9">
+      <div class="badge">📝 정리 및 과제 제출</div>
+      <h1 class="title">배움 정리 & 클래스룸 제출</h1>
+      <p class="subtitle">오늘의 탐구 결과를 제출하고 수업을 마무리합니다.</p>
+      <div class="card" style="max-width: 650px;">
+        <div class="card-title">📌 제출 체크리스트</div>
+        <div class="card-body">
+          1. 시뮬레이션 완주 화면 전체 캡처 업로드 ([내 과제] 첨부)<br>
+          2. 지류 활동지 앞/뒷면 완성 후 교탁 제출<br>
+          3. 구글 클래스룸 [수업 댓글] 3문항 작성
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div style="font-weight: 800; color: var(--accent-p);">🔬 클린룸 듀오: 8대 공정으로 완성하는 나노 반도체 칩</div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="nav-btn" onclick="prevSlide()">◀ 이전</button>
+        <span id="slideNum" style="font-weight:700; font-size:14px; min-width:60px; text-align:center;">1 / 9</span>
+        <button class="nav-btn" onclick="nextSlide()">다음 ▶</button>
+        <button class="nav-btn" onclick="toggleTheme()">🌓 테마</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let cur = 0;
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    const progress = document.getElementById('progressBar');
+    const numSpan = document.getElementById('slideNum');
+
+    function showSlide(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= total) idx = total - 1;
+      slides[cur].classList.remove('active');
+      cur = idx;
+      slides[cur].classList.add('active');
+      progress.style.width = ((cur + 1) / total * 100) + '%';
+      numSpan.innerText = (cur + 1) + ' / ' + total;
+    }
+
+    function prevSlide() { showSlide(cur - 1); }
+    function nextSlide() { showSlide(cur + 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+    });
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const th = html.getAttribute('data-theme') === 'cyber' ? 'warm' : 'cyber';
+      html.setAttribute('data-theme', th);
+    }
+  </script>
+</body>
+</html>

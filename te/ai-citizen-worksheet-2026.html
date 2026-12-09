@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 디지털 시민교육 · 학생 활동지 (2차시) | 옥길중학교</title>
+<style>
+  @page { size: A4 portrait; margin: 12mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    color: #14203a; background: #e9edf5; font-size: 9pt; line-height: 1.45; -webkit-text-size-adjust: 100%;
+  }
+  h1, h2, h3, p { margin: 0; }
+
+  .toolbar {
+    max-width: 210mm; margin: 14px auto 10px; display: flex; gap: 10px; align-items: center;
+    justify-content: space-between; padding: 0 4px; font-size: 9pt; color: #4a5670;
+  }
+  .toolbar button {
+    font: inherit; font-weight: 700; padding: 8px 16px; border-radius: 10px; border: 1px solid #b9c2d6;
+    background: #fff; cursor: pointer; white-space: nowrap;
+  }
+  .toolbar button:hover { background: #f2f5fb; }
+
+  .sheet {
+    width: 210mm; height: 297mm; padding: 12mm; margin: 0 auto 14px; background: #fff;
+    box-shadow: 0 8px 24px rgba(20, 32, 58, .16); position: relative; overflow: hidden;
+    page-break-after: always; break-after: page;
+  }
+  .sheet:last-of-type { page-break-after: auto; break-after: auto; }
+
+  /* ---------- 머리말 ---------- */
+  .hdr { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; border-bottom: 1.6pt solid #14203a; padding-bottom: 1.4mm; height: 15mm; }
+  .kicker { font-size: 7.6pt; font-weight: 700; letter-spacing: .08em; color: #5b6a8c; }
+  .hdr h1 { font-size: 14.5pt; letter-spacing: -.01em; margin-top: .8mm; }
+  .hdr h1 .ch {
+    display: inline-block; font-size: 8.4pt; font-weight: 800; padding: .9mm 2.2mm; border-radius: 1.8mm;
+    background: #0f766e; color: #fff; vertical-align: 2px; margin-right: 1.4mm;
+  }
+  .hdr h1 .ch.c2 { background: #5b46b8; }
+  .hdr .sub { font-size: 7.8pt; color: #5b6a8c; margin-top: .8mm; }
+  .namebox { flex: 0 0 auto; font-size: 8.6pt; white-space: nowrap; line-height: 2; text-align: right; }
+  .namebox i { display: inline-block; width: 13mm; border-bottom: .8pt solid #7a86a3; }
+  .namebox i.wide { width: 30mm; }
+  .namebox .dot { color: #9aa5bd; padding: 0 1mm; }
+
+  /* ---------- 구역 ---------- */
+  .sec { border: .9pt solid #c3cbdd; border-radius: 2.4mm; padding: 2.4mm 3mm 2.6mm; margin-top: 2.2mm; overflow: hidden; }
+  .sec-head { display: flex; align-items: center; gap: 2mm; margin-bottom: 1.4mm; }
+  .sec-head .no {
+    width: 5.2mm; height: 5.2mm; border-radius: 1.4mm; background: #14203a; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 7.8pt; font-weight: 800; flex: 0 0 auto;
+  }
+  .sec-head h2 { font-size: 9.8pt; letter-spacing: -.01em; }
+  .sec-head .t { margin-left: auto; font-size: 7.2pt; font-weight: 800; color: #0f766e; white-space: nowrap; }
+  .tip { font-size: 7.8pt; color: #4a5670; margin-bottom: 1.6mm; }
+  .tip.small { font-size: 7.2pt; color: #5b6a8c; margin: 1.4mm 0 0; line-height: 1.5; }
+  .lbl { font-size: 7.5pt; font-weight: 800; color: #3c4a68; margin: 1.2mm 0 .6mm; }
+
+  /* ---------- 퀴즈 카드 ---------- */
+  .qgrid { width: 100%; border-collapse: separate; border-spacing: 2mm 1.8mm; margin: -1.8mm -2mm; }
+  .qgrid td.qcard { width: 50%; border: .8pt dashed #b9c2d6; border-radius: 2mm; padding: 1.6mm 2mm; vertical-align: top; }
+  .qcard .qt { font-size: 8.5pt; font-weight: 800; }
+  .qcard .pick { font-size: 7.6pt; color: #3c4a68; margin: .5mm 0; }
+  .qcard .lbl { margin: .4mm 0 .2mm; font-size: 7pt; }
+
+  /* ---------- 체크박스 · 보기 ---------- */
+  .cb {
+    display: inline-block; width: 3mm; height: 3mm; border: .9pt solid #6b7794; border-radius: .5mm;
+    vertical-align: -.35mm; margin-right: .7mm;
+  }
+  .chks { font-size: 7.8pt; line-height: 1.75; }
+  .chks span.item { display: inline-block; margin-right: 3mm; white-space: nowrap; }
+  table.cols { width: 100%; border-collapse: collapse; }
+  table.cols > tbody > tr > td { width: 50%; vertical-align: top; padding: 0 1.2mm 0 0; }
+  table.cols > tbody > tr > td + td { padding: 0 0 0 1.2mm; }
+  .scale { font-size: 7.6pt; color: #3c4a68; margin-top: 1.2mm; padding-top: 1mm; border-top: .6pt dotted #b9c2d6; }
+
+  /* ---------- 쓰기 줄 ---------- */
+  .lines { margin-top: .4mm; }
+  .lines i { display: block; height: 6.4mm; border-bottom: .7pt dotted #9aa5bd; }
+  .lines.tight i { height: 5.6mm; }
+
+  /* ---------- 성찰 질문 ---------- */
+  .rq { padding-top: 1.2mm; border-top: .6pt dotted #d3d9e6; margin-top: 1.2mm; }
+  .rq.first { border-top: none; padding-top: 0; margin-top: 0; }
+  .rq .q { font-size: 8.3pt; }
+  .rq .q b { font-weight: 800; margin-right: .8mm; }
+  .rq .opts { font-size: 7.5pt; color: #3c4a68; margin: .7mm 0 .3mm; line-height: 1.6; }
+  .rq .opts span.item { display: inline-block; margin-right: 2.4mm; white-space: nowrap; }
+
+  /* ---------- 표 ---------- */
+  .kwt, .tbl { width: 100%; border-collapse: collapse; }
+  .kwt th, .kwt td, .tbl th, .tbl td { border: .8pt solid #c3cbdd; padding: 1.1mm 1.5mm; font-size: 7.5pt; text-align: left; vertical-align: top; }
+  .kwt th, .tbl th { background: #f2f5fb; font-weight: 800; color: #3c4a68; font-size: 7.3pt; }
+  .kwt td { height: 10mm; }
+  .tbl td { height: 9.5mm; }
+  .tbl td.nm { width: 24mm; }
+
+  /* ---------- 상자 ---------- */
+  .warn { border: .9pt solid #e0a3ac; background: #fdf3f4; border-radius: 2mm; padding: 1.6mm 2mm; font-size: 7.5pt; line-height: 1.5; }
+  .warn b { color: #9b2c3b; }
+  .four { width: 100%; border-collapse: separate; border-spacing: 1.6mm 0; margin: 0 -1.6mm; }
+  .four td { width: 25%; border: .8pt solid #c3cbdd; border-radius: 2mm; padding: 1.4mm 1.6mm; font-size: 7.2pt; line-height: 1.42; vertical-align: top; }
+  .four td b { display: block; font-size: 7.6pt; margin-bottom: .5mm; }
+
+  .foot { position: absolute; left: 12mm; right: 12mm; bottom: 9mm; display: flex; justify-content: space-between; align-items: center; padding-top: 1.2mm; border-top: .8pt solid #c3cbdd; font-size: 7pt; color: #7a86a3; }
+  .qr { display: flex; gap: 2mm; align-items: center; }
+  .qr img { width: 15mm; height: 15mm; }
+  .qr p { font-size: 6.8pt; color: #4a5670; line-height: 1.3; }
+
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .sheet { box-shadow: none; margin: 0; width: auto; height: 273mm; padding: 0; page-break-after: always; }
+    .sheet:last-of-type { page-break-after: auto; }
+    .foot { left: 0; right: 0; bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span>💡 A4 양면 인쇄(앞면 1차시 · 뒷면 2차시)로 뽑아 쓰세요. 인쇄 설정에서 <b>배경 그래픽</b>을 켜면 강조 상자가 그대로 나옵니다.</span>
+  <button onclick="window.print()">🖨 인쇄 / PDF 저장</button>
+</div>
+
+<!-- ==================== 1쪽 : 1차시 ==================== -->
+<div class="sheet">
+  <div class="hdr">
+    <div>
+      <p class="kicker">옥길중학교 · AI 디지털 시민교육</p>
+      <h1><span class="ch">1차시</span>보이는 것 너머의 나</h1>
+      <p class="sub">45분 · 1~4단계 · 수업 앱과 함께 사용합니다</p>
+    </div>
+    <div class="namebox">
+      학년 <i></i> 반 <span class="dot">·</span> 번호 <i></i><br>
+      이름 <i class="wide"></i>
+    </div>
+  </div>
+
+  <!-- ① -->
+  <section class="sec" style="height:74mm">
+    <div class="sec-head"><span class="no">1</span><h2>AI일까요? 실제일까요? — 내가 찾은 단서</h2><span class="t">10분</span></div>
+    <p class="tip">네 장은 <b>모두 AI가 만든 이미지</b>입니다. 맞히는 것보다 <b>어떤 단서로 판단했는지</b> 말하는 것이 목표예요.</p>
+    <table class="qgrid"><tr>
+      <td class="qcard">
+        <p class="qt">#1 인물 사진</p>
+        <p class="pick">내 선택: <span class="cb"></span>AI <span class="cb"></span>실제</p>
+        <p class="lbl">내가 찾은 단서</p>
+        <div class="lines tight"><i></i><i></i></div>
+      </td>
+      <td class="qcard">
+        <p class="qt">#2 카페 풍경</p>
+        <p class="pick">내 선택: <span class="cb"></span>AI <span class="cb"></span>실제</p>
+        <p class="lbl">내가 찾은 단서</p>
+        <div class="lines tight"><i></i><i></i></div>
+      </td>
+    </tr><tr>
+      <td class="qcard">
+        <p class="qt">#3 야시장 풍경</p>
+        <p class="pick">내 선택: <span class="cb"></span>AI <span class="cb"></span>실제</p>
+        <p class="lbl">내가 찾은 단서</p>
+        <div class="lines tight"><i></i><i></i></div>
+      </td>
+      <td class="qcard">
+        <p class="qt">#4 달리는 강아지</p>
+        <p class="pick">내 선택: <span class="cb"></span>AI <span class="cb"></span>실제</p>
+        <p class="lbl">내가 찾은 단서</p>
+        <div class="lines tight"><i></i><i></i></div>
+      </td>
+    </tr></table>
+  </section>
+
+  <!-- ② -->
+  <section class="sec" style="height:30mm">
+    <div class="sec-head"><span class="no">2</span><h2>각도에 따라 달라 보이는 작품 — 한 줄 생각</h2><span class="t">8분</span></div>
+    <div class="lines"><i></i></div>
+    <p class="tip small">🎨 실제 작가들도 같은 방법을 씁니다 — <b>팀 노블 &amp; 수 웹스터</b>(쓰레기 더미 → 벽에 나타나는 두 사람의 그림자, 《Dirty White Trash (with Gulls)》 1998), <b>톰 다이닝거·베르나르 프라스</b>(폐기물을 모아 한 각도에서만 초상이 보이는 작품).</p>
+  </section>
+
+  <!-- ③ -->
+  <section class="sec" style="height:36mm">
+    <div class="sec-head"><span class="no">3</span><h2>우리 반 SNS 설문 &amp; 나의 사용 목적</h2><span class="t">12분</span></div>
+    <table class="cols"><tr>
+      <td>
+        <p class="lbl" style="margin-top:0">① 주로 쓰는 SNS (모두 표시)</p>
+        <p class="chks">
+          <span class="item"><span class="cb"></span>인스타그램</span><span class="item"><span class="cb"></span>유튜브·쇼츠</span><br>
+          <span class="item"><span class="cb"></span>틱톡</span><span class="item"><span class="cb"></span>X(트위터)</span><br>
+          <span class="item"><span class="cb"></span>카카오톡·디스코드</span><span class="item"><span class="cb"></span>거의 안 함</span>
+        </p>
+      </td>
+      <td>
+        <p class="lbl" style="margin-top:0">② SNS를 쓰는 목적 (모두 표시)</p>
+        <p class="chks">
+          <span class="item"><span class="cb"></span>친구와 소통·연락</span><br>
+          <span class="item"><span class="cb"></span>릴스·쇼츠 등 재미있는 영상 보기</span><br>
+          <span class="item"><span class="cb"></span>내 일상·사진 올리기</span> <span class="item"><span class="cb"></span>취미·정보 찾기</span><br>
+          <span class="item"><span class="cb"></span>심심할 때 시간 보내기</span>
+        </p>
+      </td>
+    </tr></table>
+    <p class="scale">③ SNS에 보이는 내 모습은 실제 내 모습과 얼마나 비슷할까요? &nbsp; 전혀 다르다 ①—②—③—④—⑤ 거의 같다 &nbsp;→ 내 답: <span class="cb"></span> 번</p>
+  </section>
+
+  <!-- ④ -->
+  <section class="sec" style="height:62mm">
+    <div class="sec-head"><span class="no">4</span><h2>나를 돌아보는 질문 4가지</h2><span class="t">15분</span></div>
+    <p class="tip">정답은 없어요. 고르기 어려우면 ‘잘 모르겠다’를 골라도 괜찮습니다.</p>
+    <div class="rq first">
+      <p class="q"><b>1.</b> 나는 SNS나 메신저에서 주로 어떤 모습으로 보이고 싶나요?</p>
+      <p class="opts"><span class="item"><span class="cb"></span>재미있는 사람</span><span class="item"><span class="cb"></span>멋있는 사람</span><span class="item"><span class="cb"></span>조용한 사람</span><span class="item"><span class="cb"></span>다정한 사람</span><span class="item"><span class="cb"></span>센스 있는 사람</span><span class="item"><span class="cb"></span>잘 모르겠다</span></p>
+    </div>
+    <div class="rq">
+      <p class="q"><b>2.</b> 그중 진짜 나의 일부와, 남의 시선(좋아요·비교) 때문에 억지로 맞추는 부분은 어디인가요?</p>
+      <p class="opts"><span class="item"><span class="cb"></span>거의 다 진짜 나</span><span class="item"><span class="cb"></span>반은 진짜, 반은 꾸밈</span><span class="item"><span class="cb"></span>대부분 남의 시선 때문</span><span class="item"><span class="cb"></span>잘 모르겠다</span></p>
+    </div>
+    <div class="rq">
+      <p class="q"><b>3.</b> 온라인 속 모습과 실제 생활의 내 모습이 다를 때, 나는 편한가요 아니면 지치거나 불안한가요?</p>
+      <p class="opts"><span class="item"><span class="cb"></span>편안하다</span><span class="item"><span class="cb"></span>조금 지친다</span><span class="item"><span class="cb"></span>불안하다</span><span class="item"><span class="cb"></span>별로 다르지 않다</span></p>
+    </div>
+    <div class="rq">
+      <p class="q"><b>4.</b> 누구의 시선도 신경 쓰지 않아도 된다면, 내가 가장 지키고 싶은 내 모습(색깔)은 무엇인가요?</p>
+      <p class="opts"><span class="item"><span class="cb"></span>솔직함</span><span class="item"><span class="cb"></span>다정함</span><span class="item"><span class="cb"></span>유쾌함</span><span class="item"><span class="cb"></span>끈기</span><span class="item"><span class="cb"></span>호기심</span><span class="item"><span class="cb"></span>자유로움</span><span class="item"><span class="cb"></span>잘 모르겠다</span></p>
+      <div class="lines tight"><i></i></div>
+    </div>
+  </section>
+
+  <!-- 키워드 -->
+  <section class="sec" style="height:32mm">
+    <p class="lbl" style="margin-top:0">🌱 나의 진짜 모습 키워드 — 2차시 AI 표현의 재료가 됩니다</p>
+    <table class="kwt">
+      <tr><th>좋아하는 것</th><th>나의 강점</th><th>친구가 보는 나</th><th>지키고 싶은 가치</th></tr>
+      <tr><td></td><td></td><td></td><td></td></tr>
+    </table>
+  </section>
+
+  <div class="foot">
+    <span>옥길중학교 AI 디지털 시민교육 · 1차시 활동지</span>
+    <span>1 / 2</span>
+  </div>
+</div>
+
+<!-- ==================== 2쪽 : 2차시 ==================== -->
+<div class="sheet">
+  <div class="hdr">
+    <div>
+      <p class="kicker">옥길중학교 · AI 디지털 시민교육</p>
+      <h1><span class="ch c2">2차시</span>AI로 나를 표현하고 나누기</h1>
+      <p class="sub">45분 · 5~6단계 · 제미나이(@okgil.ms.kr) + 우리 반 패들렛</p>
+    </div>
+    <div class="namebox">
+      학년 <i></i> 반 <span class="dot">·</span> 번호 <i></i><br>
+      이름 <i class="wide"></i>
+    </div>
+  </div>
+
+  <!-- ⑤ -->
+  <section class="sec" style="height:44mm">
+    <div class="sec-head"><span class="no">5</span><h2>제미나이로 나를 표현할 프롬프트 초안</h2><span class="t">20분</span></div>
+    <table class="cols"><tr>
+      <td>
+        <p class="lbl" style="margin-top:0">① 표현할 키워드 (2~4개)</p>
+        <div class="lines tight"><i></i></div>
+        <p class="lbl">② 화풍</p>
+        <p class="chks" style="line-height:1.65"><span class="item"><span class="cb"></span>수채화</span><span class="item"><span class="cb"></span>3D 애니</span><span class="item"><span class="cb"></span>플랫 일러스트</span><span class="item"><span class="cb"></span>픽셀 아트</span><span class="item"><span class="cb"></span>유화</span><span class="item"><span class="cb"></span>종이 공작</span></p>
+      </td>
+      <td>
+        <p class="lbl" style="margin-top:0">③ 상징물 (최대 2개)</p>
+        <p class="chks" style="line-height:1.65"><span class="item"><span class="cb"></span>별</span><span class="item"><span class="cb"></span>나무</span><span class="item"><span class="cb"></span>파도</span><span class="item"><span class="cb"></span>새</span><span class="item"><span class="cb"></span>등불</span><span class="item"><span class="cb"></span>책</span><span class="item"><span class="cb"></span>고양이</span><span class="item"><span class="cb"></span>꽃</span></p>
+        <p class="lbl">④ 분위기</p>
+        <p class="chks" style="line-height:1.65"><span class="item"><span class="cb"></span>따뜻한</span><span class="item"><span class="cb"></span>신비로운</span><span class="item"><span class="cb"></span>활기찬</span><span class="item"><span class="cb"></span>차분한</span></p>
+      </td>
+    </tr></table>
+    <p class="lbl">⑤ 제미나이에 붙여 넣을 문장 (한국어로 직접 써 보기)</p>
+    <div class="lines tight"><i></i><i></i></div>
+  </section>
+
+  <!-- ⑥ -->
+  <section class="sec" style="height:70mm">
+    <div class="sec-head"><span class="no">6</span><h2>패들렛에 올리고, 친구 작품 감상하기</h2><span class="t">6단계</span></div>
+    <table class="cols"><tr>
+      <td>
+        <p class="lbl" style="margin-top:0">업로드 점검</p>
+        <p class="chks" style="font-size:7.6pt; line-height:1.7">
+          <span class="item"><span class="cb"></span>제목: 학번 이름 · 나의 키워드</span><br>
+          <span class="item"><span class="cb"></span>AI 이미지 첨부 · 한 줄 소개</span><br>
+          <span class="item"><span class="cb"></span>‘AI 생성 이미지’ 표시</span><br>
+          <span class="item"><span class="cb"></span>실제 사람 얼굴이 든 결과는 올리지 않기</span>
+        </p>
+        <p class="lbl">내 게시물 제목</p>
+        <div class="lines tight"><i></i></div>
+      </td>
+      <td>
+        <div class="warn">
+          <b>우리 반 규칙</b> — 비방·장난·타인을 웃음거리로 만드는 글·그림, 개인정보(얼굴·연락처·주소)가 담긴 글과 이미지는 <b>선생님이 즉시 가림(거부·삭제)</b> 처리합니다. 몇 년 뒤의 나도 부끄럽지 않은 것만 올려요.<br>
+          반응은 <b>❤️ 좋아요 · ⭐ 별점 · 💬 댓글</b>로 골고루, 외모·실력 평가 대신 <b>표현 의도·분위기</b>를 짚어 주세요.
+        </div>
+      </td>
+    </tr></table>
+    <p class="lbl">친구 작품 감상 기록 (2명 이상) — 인상 깊었던 점과 내가 남긴 소감</p>
+    <table class="tbl">
+      <tr><th class="nm">친구 이름</th><th>인상 깊었던 점 (표현 의도·분위기)</th><th>내가 남긴 소감(댓글)</th></tr>
+      <tr><td class="nm"></td><td></td><td></td></tr>
+      <tr><td class="nm"></td><td></td><td></td></tr>
+    </table>
+  </section>
+
+  <!-- 게임 -->
+  <section class="sec" style="height:26mm">
+    <div class="sec-head"><span class="no">⏱</span><h2>‘이건 누구일까요?’ 시간제한 게임</h2><span class="t">3분</span></div>
+    <p class="tip" style="margin-bottom:1mm">이름을 가린 작품을 보고 <b>누구의 작품인지, 어떤 키워드로 만들었는지</b> 추측해 봅니다. 타이머 종료 전에 근거까지 말하기!</p>
+    <p class="chks" style="font-size:7.8pt">내 추측 ① <span style="display:inline-block;width:52mm;border-bottom:.7pt dotted #9aa5bd"></span> &nbsp; 근거 <span style="display:inline-block;width:52mm;border-bottom:.7pt dotted #9aa5bd"></span></p>
+    <p class="chks" style="font-size:7.8pt">내 추측 ② <span style="display:inline-block;width:52mm;border-bottom:.7pt dotted #9aa5bd"></span> &nbsp; 근거 <span style="display:inline-block;width:52mm;border-bottom:.7pt dotted #9aa5bd"></span></p>
+  </section>
+
+  <!-- 반응의 의미 -->
+  <section class="sec" style="height:33mm">
+    <div class="sec-head"><span class="no">?</span><h2>방금 누른 반응, 무슨 뜻이었을까?</h2><span class="t">3분</span></div>
+    <div class="rq first">
+      <p class="q"><b>Q1.</b> 내가 누른 좋아요·별점·댓글 하나는 친구(또는 나)에게 어떤 힘으로 작용할까요?</p>
+      <p class="opts"><span class="item"><span class="cb"></span>진짜 모습을 응원한다</span><span class="item"><span class="cb"></span>타인의 시선을 자극할 수 있다</span><span class="item"><span class="cb"></span>둘 다 될 수 있다</span></p>
+    </div>
+    <div class="rq">
+      <p class="q"><b>Q2.</b> 별점이나 좋아요 숫자에 따라 내 작품의 가치는 정말 달라질까요?</p>
+      <p class="opts"><span class="item"><span class="cb"></span>달라지지 않는다</span><span class="item"><span class="cb"></span>조금 흔들린다</span><span class="item"><span class="cb"></span>많이 흔들린다</span></p>
+    </div>
+  </section>
+
+  <!-- ⑦ 다짐 -->
+  <section class="sec" style="height:19mm">
+    <div class="sec-head"><span class="no">7</span><h2>AI 디지털 시민 나의 다짐</h2><span class="t">10분</span></div>
+    <div class="lines"><i></i></div>
+  </section>
+
+  <!-- ⑧ 후기 -->
+  <section class="sec" style="height:43.5mm">
+    <div class="sec-head"><span class="no">8</span><h2>활동 후기 — 네 가지 ‘나’를 이어 보기</h2><span class="t">6분</span></div>
+    <table class="four"><tr>
+      <td><b>① AI가 만든 나</b>오늘의 이미지</td>
+      <td><b>② 기록으로 남은 나</b>올린 글·댓글·반응</td>
+      <td><b>③ 내가 추구하는 나</b>되고 싶은 방향</td>
+      <td><b>④ 지금의 진짜 나</b>오늘 하루와 감정</td>
+    </tr></table>
+    <p class="tip" style="margin:1.4mm 0 1mm">오늘 만든 이미지와 남긴 반응은 <b>디지털 기록</b>으로 남습니다. <b>훗날 어른이 된 내가 이 기록을 다시 보았을 때 부끄럽지 않고 고개를 끄덕일 수 있는 표현</b>이었는지 적어 봅시다.</p>
+    <div class="lines tight"><i></i><i></i></div>
+  </section>
+
+  <div class="foot">
+    <span>옥길중학교 AI 디지털 시민교육 · 2차시 활동지</span>
+    <div class="qr">
+      <img src="data:image/png;base64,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" alt="설문 QR">
+      <p>3단계 설문 QR<br>폰 카메라로 찍기</p>
+    </div>
+    <span>2 / 2</span>
+  </div>
+</div>
+
+</body>
+</html>

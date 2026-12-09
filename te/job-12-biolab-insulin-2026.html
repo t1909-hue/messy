@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko" data-theme="cyber" data-aspect="fluid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>바이오랩: 인슐린 프로젝트 - 유전자 재조합 기술과 바이오 의약품 | 3학년 기술 특별수업</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Serif+KR:wght@700;900&display=swap">
+
+  <style>
+    :root, [data-theme="cyber"] {
+      --bg-outer: #07090e;
+      --stage-bg: #0c101a;
+      --card-bg: #141b2b;
+      --card-border: #1f2c47;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-p: #06b6d4;
+      --accent-s: #10b981;
+      --accent-w: #f43f5e;
+      --accent-y: #f59e0b;
+      --accent-v: #8b5cf6;
+      --hud-bg: rgba(14, 20, 33, 0.90);
+      --hud-border: #1f2c47;
+      --shadow-style: 0 16px 36px -10px rgba(0,0,0,0.7);
+      --particle-col: rgba(6, 182, 212, 0.28);
+    }
+
+    [data-theme="warm"] {
+      --bg-outer: #18191f;
+      --stage-bg: #f6f4ef;
+      --card-bg: #ffffff;
+      --card-border: #e2ded4;
+      --text-main: #14151b;
+      --text-muted: #575965;
+      --text-dim: #8b8d99;
+      --accent-p: #0284c7;
+      --accent-s: #059669;
+      --accent-w: #e11d48;
+      --accent-y: #d97706;
+      --accent-v: #7c3aed;
+      --hud-bg: rgba(246, 244, 239, 0.94);
+      --hud-border: #dfdbd0;
+      --shadow-style: 0 12px 28px -10px rgba(20,21,27,0.12);
+      --particle-col: rgba(2, 132, 199, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-outer); color: var(--text-main);
+      font-family: Pretendard, -apple-system, sans-serif;
+      overflow: hidden; height: 100vh; width: 100vw;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    #stage-container {
+      width: 100%; height: 100%;
+      background: var(--stage-bg);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+
+    .slide {
+      position: absolute; inset: 0; bottom: 64px;
+      padding: 40px 60px;
+      display: none; flex-direction: column; justify-content: center;
+      opacity: 0; transform: scale(0.98);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .slide.active {
+      display: flex; opacity: 1; transform: scale(1);
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 9999px;
+      background: rgba(6, 182, 212, 0.15); border: 1px solid var(--accent-p);
+      color: var(--accent-p); font-size: 14px; font-weight: 700; margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    h1.title { font-size: 38px; font-weight: 900; line-height: 1.25; margin-bottom: 12px; }
+    p.subtitle { font-size: 18px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--card-bg); border: 1.5px solid var(--card-border);
+      border-radius: 16px; padding: 22px; box-shadow: var(--shadow-style);
+    }
+    .card-title { font-size: 18px; font-weight: 800; color: var(--accent-p); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .card-body { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--accent-p), var(--accent-v));
+      color: #fff; font-weight: 800; font-size: 16px; padding: 12px 24px;
+      border-radius: 12px; text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+      margin-top: 15px; width: fit-content;
+    }
+
+    /* HUD */
+    #hud {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+      background: var(--hud-bg); border-top: 1px solid var(--hud-border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; z-index: 50;
+    }
+    #progressBar {
+      position: absolute; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent-p), var(--accent-s));
+      transition: width 0.3s ease;
+    }
+    .nav-btn {
+      padding: 8px 18px; border-radius: 8px; background: var(--card-bg);
+      border: 1px solid var(--card-border); color: var(--text-main);
+      font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .nav-btn:hover { border-color: var(--accent-p); color: var(--accent-p); }
+  </style>
+</head>
+<body>
+  <div id="stage-container">
+    <div id="progressBar" style="width: 11%;"></div>
+
+    <!-- Slide 1 -->
+    <div class="slide active" data-step="1">
+      <div class="badge">🧬 3학년 기술·가정 특별 수업</div>
+      <h1 class="title">바이오랩: 인슐린 프로젝트 - 유전자 재조합 기술과 바이오 의약품</h1>
+      <p class="subtitle">대장균을 이용해 당뇨병 치료제 인슐린을 대량 생산하는 6단계 유전자 재조합 실험</p>
+      <div class="card" style="max-width: 650px;">
+        <div class="card-title">📌 오늘의 실습 개요</div>
+        <div class="card-body">
+          본 수업은 에듀테크 가상 시뮬레이터를 활용하여 직접 체험하고 조작하며 원리를 탐구하는 1차시 완결형 수업입니다.
+        </div>
+        <a href="https://biolab-insulin-project-kotaeyeol.netlify.app/" target="_blank" class="btn-link">🚀 가상 실습실 입장하기 ↗</a>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" data-step="2">
+      <div class="badge">💡 생각 열기 (Hook)</div>
+      <h1 class="title">과거에는 돼지 췌장에서 어렵게 추출했던 당뇨병 환자의 ...</h1>
+      <p class="subtitle">우리가 일상에서 무심코 지나쳤던 첨단 공학의 숨겨진 원리를 발견해 봅시다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">❓ 핵심 질문</div>
+          <div class="card-body">과거에는 돼지 췌장에서 어렵게 추출했던 당뇨병 환자의 생명수 '인슐린'! 현대에는 미생물 대장균에게 인간의 유전자를 넣어 대량 생산합니다. 그 마법 같은 유전자 재조합 과정을 직접 체험해 봅니다.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🎯 수업의 방향</div>
+          <div class="card-body">단순한 사용자를 넘어 시스템의 내부 작동 구조와 공학자의 관점을 경험합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" data-step="3">
+      <div class="badge">🎯 학습 목표</div>
+      <h1 class="title">오늘 도달할 3가지 목표</h1>
+      <p class="subtitle">체계적인 3단계 탐구로 공학적 역량을 완성합니다.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">1. 원리 규명</div>
+          <div class="card-body">유전자 재조합(Genetic Recombination) 기술의 원리와 제한효소, 연결효소(리카아제), 플라스미드의 역할을 설명할 수 있다.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">2. 가상 실습</div>
+          <div class="card-body">가상 바이오랩에서 6단계(꺼내기-자르기-붙이기-넣기-키우기-모으기) 미션을 혼자 또는 2인 협동으로 완주할 수 있다.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">3. 성찰 및 진로</div>
+          <div class="card-body">바이오 의약품과 GMO(유전자변형생물체)가 인류의 건강과 미래 식품 산업에 미치는 영향을 균형 있게 평가할 수 있다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide" data-step="4">
+      <div class="badge">🕹️ 가상 실습 환경</div>
+      <h1 class="title">시뮬레이터 조작 인터페이스</h1>
+      <p class="subtitle">크롬북 및 웹 브라우저에서 바로 실행되는 인터랙티브 도구입니다.</p>
+      <div class="card">
+        <div class="card-title">🌐 접속 정보</div>
+        <div class="card-body">
+          - 실습 링크: <strong style="color:var(--accent-p)">https://biolab-insulin-project-kotaeyeol.netlify.app/</strong><br>
+          - 별도 프로그램 설치 없이 즉시 구동됩니다.<br>
+          - 마우스 드래그 및 키보드 조작을 통해 실시간 반응을 확인하세요.
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide" data-step="5">
+      <div class="badge">🔬 핵심 원리 (Part 1)</div>
+      <h1 class="title">핵심 공학 메커니즘 4선</h1>
+      <p class="subtitle">시스템을 지탱하는 핵심 공학 개념들을 확인합니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">1. 유전자 재조합 기술</div>
+          <div class="card-body">어떤 생명체의 특정 유용한 유전자를 분리하여 다른 생명체(미생물 등)의 DNA에 끼워 넣어 새로운 형질을 발현시키는 기술</div>
+        </div>
+        <div class="card">
+          <div class="card-title">2. 플라스미드 (Plasmid)</div>
+          <div class="card-body">대장균 등의 세균 내에 존재하는 독립적인 고리 모양의 DNA로, 외부 유전자를 운반하는 '운반체(벡터)' 역할 수행</div>
+        </div>
+        <div class="card">
+          <div class="card-title">3. 제한효소 (Restriction Enzyme)</div>
+          <div class="card-body">DNA의 특정 염기 서열을 정확히 인식하여 가위처럼 자르는 생체 분자 가위</div>
+        </div>
+        <div class="card">
+          <div class="card-title">4. 연결효소 (Ligase, 리가아제)</div>
+          <div class="card-body">제한효소로 자른 플라스미드와 인간 인슐린 유전자의 끈끈한 말단을 풀처럼 이어 붙여 재조합 플라스미드를 완성</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide" data-step="6">
+      <div class="badge">⚙️ 심화 원리 (Part 2)</div>
+      <h1 class="title">심화 프로세스 & 현장 기술</h1>
+      <p class="subtitle">산업 현장에서 실제로 쓰이는 고급 기술과 표준입니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">5. 형질 전환 (Transformation)</div>
+          <div class="card-body">완성된 재조합 플라스미드를 숙주 세포인 대장균 속으로 주입하여 대장균이 인슐린 합성 능력을 갖추게 함</div>
+        </div>
+        <div class="card">
+          <div class="card-title">6. 대량 배양 (Fermentation)</div>
+          <div class="card-body">거대한 바이오리액터(발효기)에 최적의 영양소와 산소, 온도를 공급하여 대장균을 수조 마리로 급속 증식</div>
+        </div>
+        <div class="card">
+          <div class="card-title">7. 분리 및 정제 (Downstream Processing)</div>
+          <div class="card-body">대장균 세포를 파쇄하고 불순물을 제거하여 순도 99.9% 이상의 고순도 인슐린 단백질만 의약품용으로 추출</div>
+        </div>
+        <div class="card">
+          <div class="card-title">8. 바이오 혁명</div>
+          <div class="card-body">동물 인슐린의 알레르기 부작용을 원천 해결하고, 백신·성장호르몬·항체치료제 등 현대 바이오 신약 산업의 효시가 됨</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide" data-step="7">
+      <div class="badge">🚀 실전 미션</div>
+      <h1 class="title">1차시 미션 로드맵</h1>
+      <p class="subtitle">차례대로 단계를 밟아가며 최종 과제를 해결해 보세요.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">1단계 & 2단계</div>
+          <div class="card-body">
+            1. 웹 브라우저에서 '바이오랩: 인슐린 프로젝트' 웹앱에 접속합니다.<br><br>
+            2. 연구원이 되어 1단계(인간 세포와 대장균에서 DNA 추출)부터 6단계(대량 배양 및 인슐린 정제)까지 픽셀 게임을 진행합니다.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">3단계 & 4단계</div>
+          <div class="card-body">
+            3. 제한효소로 자르기, 리가아제로 연결하기, 대장균에 전기충격으로 주입하기 미션을 성공적으로 완수합니다.<br><br>
+            4. 최종 인슐린 생산량과 연구 성공 리포트 화면을 캡처하여 과제에 제출합니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide" data-step="8">
+      <div class="badge">🌱 성찰 및 미래 진로</div>
+      <h1 class="title">기술과 사회, 그리고 나의 꿈</h1>
+      <p class="subtitle">공학적 책임과 미래 사회의 변화를 고찰해 봅니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">⚖️ 윤리적 성찰</div>
+          <div class="card-body">기술의 눈부신 발전 속에서 우리가 지켜야 할 인간 존엄성과 환경적 가치는 무엇일까요?</div>
+        </div>
+        <div class="card">
+          <div class="card-title">💼 미래 진로</div>
+          <div class="card-body">시스템 엔지니어, 데이터 분석가, 첨단 하드웨어 설계자 등 무궁무진한 미래 공학 진로를 열어갑니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide" data-step="9">
+      <div class="badge">📝 정리 및 과제 제출</div>
+      <h1 class="title">배움 정리 & 클래스룸 제출</h1>
+      <p class="subtitle">오늘의 탐구 결과를 제출하고 수업을 마무리합니다.</p>
+      <div class="card" style="max-width: 650px;">
+        <div class="card-title">📌 제출 체크리스트</div>
+        <div class="card-body">
+          1. 시뮬레이션 완주 화면 전체 캡처 업로드 ([내 과제] 첨부)<br>
+          2. 지류 활동지 앞/뒷면 완성 후 교탁 제출<br>
+          3. 구글 클래스룸 [수업 댓글] 3문항 작성
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div style="font-weight: 800; color: var(--accent-p);">🧬 바이오랩: 인슐린 프로젝트 - 유전자 재조합 기술과 바이오 의약품</div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="nav-btn" onclick="prevSlide()">◀ 이전</button>
+        <span id="slideNum" style="font-weight:700; font-size:14px; min-width:60px; text-align:center;">1 / 9</span>
+        <button class="nav-btn" onclick="nextSlide()">다음 ▶</button>
+        <button class="nav-btn" onclick="toggleTheme()">🌓 테마</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let cur = 0;
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    const progress = document.getElementById('progressBar');
+    const numSpan = document.getElementById('slideNum');
+
+    function showSlide(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= total) idx = total - 1;
+      slides[cur].classList.remove('active');
+      cur = idx;
+      slides[cur].classList.add('active');
+      progress.style.width = ((cur + 1) / total * 100) + '%';
+      numSpan.innerText = (cur + 1) + ' / ' + total;
+    }
+
+    function prevSlide() { showSlide(cur - 1); }
+    function nextSlide() { showSlide(cur + 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+    });
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const th = html.getAttribute('data-theme') === 'cyber' ? 'warm' : 'cyber';
+      html.setAttribute('data-theme', th);
+    }
+  </script>
+</body>
+</html>

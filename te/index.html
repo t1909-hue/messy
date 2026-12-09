@@ -10,36 +10,95 @@
   body { margin:0; background:#f5f7fb; color:var(--ink);
          font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
          line-height:1.6; }
-  main { max-width:780px; margin:0 auto; padding:32px 20px 64px; }
+  main { max-width:820px; margin:0 auto; padding:32px 20px 64px; }
   h1 { font-size:1.5rem; margin:0 0 6px; }
-  p.lead { color:var(--muted); margin:0 0 28px; font-size:.95rem; }
+  p.lead { color:var(--muted); margin:0 0 24px; font-size:.95rem; }
+  h2 { font-size:1.08rem; margin:32px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+  h2 small { color:var(--muted); font-weight:500; font-size:.82rem; }
   ul { list-style:none; padding:0; margin:0; display:grid; gap:12px; }
   li { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px; }
   li a { color:var(--primary); font-weight:700; text-decoration:none; font-size:1.02rem; }
   li a:hover { text-decoration:underline; }
   li .desc { display:block; color:var(--muted); font-size:.88rem; margin-top:4px; }
+  li .files { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  li .files a { font-size:.86rem; font-weight:600; border:1px solid var(--line); border-radius:999px; padding:4px 12px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:.9rem; }
+  th, td { padding:9px 12px; border-bottom:1px solid var(--line); text-align:left; }
+  th { background:#f8fafc; color:var(--muted); font-weight:600; font-size:.84rem; }
+  td a { color:var(--primary); text-decoration:none; font-weight:600; }
   footer { margin-top:36px; color:var(--muted); font-size:.82rem; }
 </style>
 </head>
 <body>
 <main>
   <h1>옥길중학교 기술·가정 수업 자료 모음</h1>
-  <p class="lead">2026학년도 수업·수행평가 안내 자료를 모아 둔 페이지입니다.</p>
+  <p class="lead">2026학년도 수업·특별수업 자료를 모아 둔 페이지입니다. 교사용 정답지·슬라이드는 수업 진행용입니다.</p>
+
+  <h2>1학년 2학기 특별수업 <small>2026학년도</small></h2>
   <ul>
     <li>
-      <a href="upcycling2026okgil.html">카프라 업사이클링 가이드북</a>
-      <span class="desc">1학년 기술 · 업사이클링 활동 안내와 작품 예시</span>
+      <a href="film-collab-answers-2026.html">#01 레크레이션 · 콜라보레이션 영화 찾기 (정답지)</a>
+      <span class="desc">애니메이션 얼굴 × 영화 포즈 합성 이미지로 두 작품을 맞히는 모둠 퀴즈 · 20문제 + 연습 1문제</span>
+      <span class="files">
+        <a href="film-collab-slides-2026.html">수업 슬라이드</a>
+        <a href="film-collab-answers-2026.html">교사용 정답지</a>
+      </span>
     </li>
     <li>
-      <a href="osint-quiz-2026.html">사진 속 단서로 위치 추리! OSINT 탐정 게임</a>
-      <span class="desc">정보 보안 · 사진에 담긴 단서로 촬영 장소를 추리하는 수업용 퀴즈</span>
+      <a href="quiz-01-icecream-slides-2026.html">#02 레크레이션 · 초성퀴즈 5종</a>
+      <span class="desc">신상 아이스크림 · 조리실습 도구 · 기술실습 공구 · 신상 과자 · 신상 라면 (각 EX+20문제)</span>
+      <table style="margin-top:12px">
+        <thead><tr><th>주제</th><th>슬라이드</th><th>정답지</th></tr></thead>
+        <tbody>
+          <tr><td>01 신상 아이스크림</td><td><a href="quiz-01-icecream-slides-2026.html">슬라이드</a></td><td><a href="quiz-01-icecream-answers-2026.html">정답지</a></td></tr>
+          <tr><td>02 조리실습 도구·안전용품</td><td><a href="quiz-02-kitchen-slides-2026.html">슬라이드</a></td><td><a href="quiz-02-kitchen-answers-2026.html">정답지</a></td></tr>
+          <tr><td>03 기술실습 공구·안전용품</td><td><a href="quiz-03-tools-slides-2026.html">슬라이드</a></td><td><a href="quiz-03-tools-answers-2026.html">정답지</a></td></tr>
+          <tr><td>04 신상 과자</td><td><a href="quiz-04-snack-slides-2026.html">슬라이드</a></td><td><a href="quiz-04-snack-answers-2026.html">정답지</a></td></tr>
+          <tr><td>05 신상 라면</td><td><a href="quiz-05-ramen-slides-2026.html">슬라이드</a></td><td><a href="quiz-05-ramen-answers-2026.html">정답지</a></td></tr>
+        </tbody>
+      </table>
+    </li>
+    <li>
+      <a href="ai-citizen-worksheet-2026.html">#03 AI 디지털 시민교육 (학생 활동지 · 수업 앱)</a>
+      <span class="desc">보이는 것 너머의 나 → AI로 나를 표현하고 나누기 · 2차시 활동지와 수업 진행용 웹앱</span>
+      <span class="files">
+        <a href="ai-citizen-worksheet-2026.html">학생용 활동지(2차시)</a>
+        <a href="ai-citizen-app-2026.html">수업 앱</a>
+      </span>
+    </li>
+    <li>
+      <a href="osint-quiz-2026.html">#04 사진 속 단서로 위치 추리! OSINT 탐정 게임</a>
+      <span class="desc">정보 보안 · 사진에 담긴 단서로 촬영 장소를 추리하는 수업용 퀴즈 (미션 5개)</span>
+      <span class="files">
+        <a href="osint-quiz-2026.html">퀴즈 게임</a>
+        <a href="osint-lesson-plan-2026.html">수업지도안·핵심정리</a>
+      </span>
+    </li>
+  </ul>
+
+  <h2>3학년 2학기 특별수업 <small>2026학년도</small></h2>
+  <ul>
+    <li>
+      <a href="biolab-ethics-2026.html">#2 생명 기술 윤리 게임 · 수업 안내</a>
+      <span class="desc">실험실에서 태어난 생명, 어디까지 허용될까? — 체세포 핵 이식 시뮬레이션과 생명 윤리 성찰 (강화판)</span>
+      <span class="files"><a href="biolab-ethics-2026.html">수업 안내 열기</a></span>
+    </li>
+    <li>
+      <a href="jobs-2026.html">#4 12개 직업체험 테마 · 미래 공학 페스티벌</a>
+      <span class="desc">반도체 · 아이폰 분해 · 3D 프린팅 · 미래 모빌리티 · 스마트 물류 · 제도 · 건설 · 디지털 트윈 · 에너지 · 알고리즘 · 바이오랩 (테마별 수업 안내 + 실습 링크)</span>
+      <span class="files"><a href="jobs-2026.html">12개 테마 목록</a></span>
     </li>
     <li>
       <a href="slides_codec_1.html">암호 이야기 · 1차시</a>
       <span class="desc">정보 · 암호의 원리를 다루는 수업 슬라이드</span>
     </li>
+    <li>
+      <a href="upcycling2026okgil.html">카프라 업사이클링 가이드북</a>
+      <span class="desc">1학년 기술 · 업사이클링 활동 안내와 작품 예시</span>
+    </li>
   </ul>
-  <footer>옥길중학교 기술·가정 · 2026학년도</footer>
+
+  <footer>옥길중학교 기술·가정 · 2026학년도 · <a href="jobs-2026.html">직업체험 테마</a></footer>
 </main>
 </body>
 </html>

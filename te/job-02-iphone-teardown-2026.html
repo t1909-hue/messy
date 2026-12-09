@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko" data-theme="cyber" data-aspect="fluid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>아이폰 리버스 엔지니어링: 스마트폰 분해와 하드웨어 아키텍처 | 3학년 기술 특별수업</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Serif+KR:wght@700;900&display=swap">
+
+  <style>
+    :root, [data-theme="cyber"] {
+      --bg-outer: #07090e;
+      --stage-bg: #0c101a;
+      --card-bg: #141b2b;
+      --card-border: #1f2c47;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-p: #06b6d4;
+      --accent-s: #10b981;
+      --accent-w: #f43f5e;
+      --accent-y: #f59e0b;
+      --accent-v: #8b5cf6;
+      --hud-bg: rgba(14, 20, 33, 0.90);
+      --hud-border: #1f2c47;
+      --shadow-style: 0 16px 36px -10px rgba(0,0,0,0.7);
+      --particle-col: rgba(6, 182, 212, 0.28);
+    }
+
+    [data-theme="warm"] {
+      --bg-outer: #18191f;
+      --stage-bg: #f6f4ef;
+      --card-bg: #ffffff;
+      --card-border: #e2ded4;
+      --text-main: #14151b;
+      --text-muted: #575965;
+      --text-dim: #8b8d99;
+      --accent-p: #0284c7;
+      --accent-s: #059669;
+      --accent-w: #e11d48;
+      --accent-y: #d97706;
+      --accent-v: #7c3aed;
+      --hud-bg: rgba(246, 244, 239, 0.94);
+      --hud-border: #dfdbd0;
+      --shadow-style: 0 12px 28px -10px rgba(20,21,27,0.12);
+      --particle-col: rgba(2, 132, 199, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-outer); color: var(--text-main);
+      font-family: Pretendard, -apple-system, sans-serif;
+      overflow: hidden; height: 100vh; width: 100vw;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    #stage-container {
+      width: 100%; height: 100%;
+      background: var(--stage-bg);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+
+    .slide {
+      position: absolute; inset: 0; bottom: 64px;
+      padding: 40px 60px;
+      display: none; flex-direction: column; justify-content: center;
+      opacity: 0; transform: scale(0.98);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .slide.active {
+      display: flex; opacity: 1; transform: scale(1);
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 9999px;
+      background: rgba(6, 182, 212, 0.15); border: 1px solid var(--accent-p);
+      color: var(--accent-p); font-size: 14px; font-weight: 700; margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    h1.title { font-size: 38px; font-weight: 900; line-height: 1.25; margin-bottom: 12px; }
+    p.subtitle { font-size: 18px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--card-bg); border: 1.5px solid var(--card-border);
+      border-radius: 16px; padding: 22px; box-shadow: var(--shadow-style);
+    }
+    .card-title { font-size: 18px; font-weight: 800; color: var(--accent-p); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .card-body { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--accent-p), var(--accent-v));
+      color: #fff; font-weight: 800; font-size: 16px; padding: 12px 24px;
+      border-radius: 12px; text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+      margin-top: 15px; width: fit-content;
+    }
+
+    /* HUD */
+    #hud {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+      background: var(--hud-bg); border-top: 1px solid var(--hud-border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; z-index: 50;
+    }
+    #progressBar {
+      position: absolute; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent-p), var(--accent-s));
+      transition: width 0.3s ease;
+    }
+    .nav-btn {
+      padding: 8px 18px; border-radius: 8px; background: var(--card-bg);
+      border: 1px solid var(--card-border); color: var(--text-main);
+      font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .nav-btn:hover { border-color: var(--accent-p); color: var(--accent-p); }
+  </style>
+</head>
+<body>
+  <div id="stage-container">
+    <div id="progressBar" style="width: 11%;"></div>
+
+    <!-- Slide 1 -->
+    <div class="slide active" data-step="1">
+      <div class="badge">📱 3학년 기술·가정 특별 수업</div>
+      <h1 class="title">아이폰 리버스 엔지니어링: 스마트폰 분해와 하드웨어 아키텍처</h1>
+      <p class="subtitle">디스플레이부터 AP·카메라·배터리까지, 첨단 모바일 기기 내부 시스템 분석</p>
+      <div class="card" style="max-width: 650px;">
+        <div class="card-title">📌 오늘의 실습 개요</div>
+        <div class="card-body">
+          본 수업은 에듀테크 가상 시뮬레이터를 활용하여 직접 체험하고 조작하며 원리를 탐구하는 1차시 완결형 수업입니다.
+        </div>
+        <a href="https://reverse-engineering-kotaeyeol.netlify.app/" target="_blank" class="btn-link">🚀 가상 실습실 입장하기 ↗</a>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" data-step="2">
+      <div class="badge">💡 생각 열기 (Hook)</div>
+      <h1 class="title">우리가 매일 쓰는 스마트폰 속에는 어떤 부품들이 조밀하...</h1>
+      <p class="subtitle">우리가 일상에서 무심코 지나쳤던 첨단 공학의 숨겨진 원리를 발견해 봅시다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">❓ 핵심 질문</div>
+          <div class="card-body">우리가 매일 쓰는 스마트폰 속에는 어떤 부품들이 조밀하게 얽혀 있을까요? 완제품을 역으로 분해하여 구조와 원리를 밝혀내는 '리버스 엔지니어링'을 가상으로 체험해 봅니다!</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🎯 수업의 방향</div>
+          <div class="card-body">단순한 사용자를 넘어 시스템의 내부 작동 구조와 공학자의 관점을 경험합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" data-step="3">
+      <div class="badge">🎯 학습 목표</div>
+      <h1 class="title">오늘 도달할 3가지 목표</h1>
+      <p class="subtitle">체계적인 3단계 탐구로 공학적 역량을 완성합니다.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">1. 원리 규명</div>
+          <div class="card-body">리버스 엔지니어링(역공학)의 개념과 산업적·기술적 의의를 이해할 수 있다.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">2. 가상 실습</div>
+          <div class="card-body">스마트폰의 주요 부품(AP, 배터리, 카메라 모듈, 디스플레이, 햅틱 엔진 등)의 위치와 역할을 분류할 수 있다.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">3. 성찰 및 진로</div>
+          <div class="card-body">첨단 IT 하드웨어의 모듈화 구조와 미래 스마트폰의 지속가능성(수리할 권리, 재활용)을 고찰할 수 있다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide" data-step="4">
+      <div class="badge">🕹️ 가상 실습 환경</div>
+      <h1 class="title">시뮬레이터 조작 인터페이스</h1>
+      <p class="subtitle">크롬북 및 웹 브라우저에서 바로 실행되는 인터랙티브 도구입니다.</p>
+      <div class="card">
+        <div class="card-title">🌐 접속 정보</div>
+        <div class="card-body">
+          - 실습 링크: <strong style="color:var(--accent-p)">https://reverse-engineering-kotaeyeol.netlify.app/</strong><br>
+          - 별도 프로그램 설치 없이 즉시 구동됩니다.<br>
+          - 마우스 드래그 및 키보드 조작을 통해 실시간 반응을 확인하세요.
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide" data-step="5">
+      <div class="badge">🔬 핵심 원리 (Part 1)</div>
+      <h1 class="title">핵심 공학 메커니즘 4선</h1>
+      <p class="subtitle">시스템을 지탱하는 핵심 공학 개념들을 확인합니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">1. 리버스 엔지니어링</div>
+          <div class="card-body">완성된 기기나 소프트웨어를 분해·분석하여 그 설계 원리와 구성 기술을 역추적하는 공학 기법</div>
+        </div>
+        <div class="card">
+          <div class="card-title">2. 모바일 AP (Application Processor)</div>
+          <div class="card-body">CPU, GPU, NPU(신경망처리장치), 통신 모뎀이 하나로 집약된 스마트폰의 두뇌 (SoC)</div>
+        </div>
+        <div class="card">
+          <div class="card-title">3. OLED 디스플레이 모듈</div>
+          <div class="card-body">화소 스스로 빛을 내는 디스플레이와 정전용량식 터치 센서가 일체화된 입력/출력 복합 장치</div>
+        </div>
+        <div class="card">
+          <div class="card-title">4. 리튬 이온 배터리</div>
+          <div class="card-body">L자형 등으로 고밀도 집적되어 기기 내부 면적의 절반 이상을 차지하는 전원 공급 장치</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide" data-step="6">
+      <div class="badge">⚙️ 심화 원리 (Part 2)</div>
+      <h1 class="title">심화 프로세스 & 현장 기술</h1>
+      <p class="subtitle">산업 현장에서 실제로 쓰이는 고급 기술과 표준입니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">5. 카메라 시스템</div>
+          <div class="card-body">광각, 초광각, 망원 렌즈와 센서 시프트 손떨림 보정(OIS), LiDAR 센서 결합 모듈</div>
+        </div>
+        <div class="card">
+          <div class="card-title">6. 햅틱 엔진 (Taptic Engine)</div>
+          <div class="card-body">정밀한 진동 피드백을 통해 물리적 버튼 클릭감과 촉각 경험을 구현하는 진동 액추에이터</div>
+        </div>
+        <div class="card">
+          <div class="card-title">7. 메인 로직보드 (Dual Layer)</div>
+          <div class="card-body">면적을 줄이기 위해 두 장의 기판을 샌드위치처럼 적층한 고밀도 인쇄회로기판(PCB)</div>
+        </div>
+        <div class="card">
+          <div class="card-title">8. 수리권과 친환경 설계</div>
+          <div class="card-body">나사 규격 통일, 희토류 100% 재활용, 모듈 교체 용이성 등 글로벌 환경 규제 대응</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide" data-step="7">
+      <div class="badge">🚀 실전 미션</div>
+      <h1 class="title">1차시 미션 로드맵</h1>
+      <p class="subtitle">차례대로 단계를 밟아가며 최종 과제를 해결해 보세요.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">1단계 & 2단계</div>
+          <div class="card-body">
+            1. 웹 브라우저에서 '아이폰 리버스 엔지니어링' 웹앱에 접속합니다.<br><br>
+            2. 모형을 3D로 회전하고 확대하며 외부 나사를 풀고 디스플레이를 들어 올립니다.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">3단계 & 4단계</div>
+          <div class="card-body">
+            3. 내부 부품(배터리, 로직보드, 카메라 모듈, 탭틱 엔진 등)을 순서대로 클릭하여 분해하고 상세 스펙을 확인합니다.<br><br>
+            4. 부품별 기능 분류 퀴즈를 풀고 최종 분해 완료 분석 화면을 캡처하여 과제에 제출합니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide" data-step="8">
+      <div class="badge">🌱 성찰 및 미래 진로</div>
+      <h1 class="title">기술과 사회, 그리고 나의 꿈</h1>
+      <p class="subtitle">공학적 책임과 미래 사회의 변화를 고찰해 봅니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">⚖️ 윤리적 성찰</div>
+          <div class="card-body">기술의 눈부신 발전 속에서 우리가 지켜야 할 인간 존엄성과 환경적 가치는 무엇일까요?</div>
+        </div>
+        <div class="card">
+          <div class="card-title">💼 미래 진로</div>
+          <div class="card-body">시스템 엔지니어, 데이터 분석가, 첨단 하드웨어 설계자 등 무궁무진한 미래 공학 진로를 열어갑니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide" data-step="9">
+      <div class="badge">📝 정리 및 과제 제출</div>
+      <h1 class="title">배움 정리 & 클래스룸 제출</h1>
+      <p class="subtitle">오늘의 탐구 결과를 제출하고 수업을 마무리합니다.</p>
+      <div class="card" style="max-width: 650px;">
+        <div class="card-title">📌 제출 체크리스트</div>
+        <div class="card-body">
+          1. 시뮬레이션 완주 화면 전체 캡처 업로드 ([내 과제] 첨부)<br>
+          2. 지류 활동지 앞/뒷면 완성 후 교탁 제출<br>
+          3. 구글 클래스룸 [수업 댓글] 3문항 작성
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div style="font-weight: 800; color: var(--accent-p);">📱 아이폰 리버스 엔지니어링: 스마트폰 분해와 하드웨어 아키텍처</div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="nav-btn" onclick="prevSlide()">◀ 이전</button>
+        <span id="slideNum" style="font-weight:700; font-size:14px; min-width:60px; text-align:center;">1 / 9</span>
+        <button class="nav-btn" onclick="nextSlide()">다음 ▶</button>
+        <button class="nav-btn" onclick="toggleTheme()">🌓 테마</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let cur = 0;
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    const progress = document.getElementById('progressBar');
+    const numSpan = document.getElementById('slideNum');
+
+    function showSlide(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= total) idx = total - 1;
+      slides[cur].classList.remove('active');
+      cur = idx;
+      slides[cur].classList.add('active');
+      progress.style.width = ((cur + 1) / total * 100) + '%';
+      numSpan.innerText = (cur + 1) + ' / ' + total;
+    }
+
+    function prevSlide() { showSlide(cur - 1); }
+    function nextSlide() { showSlide(cur + 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+    });
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const th = html.getAttribute('data-theme') === 'cyber' ? 'warm' : 'cyber';
+      html.setAttribute('data-theme', th);
+    }
+  </script>
+</body>
+</html>
