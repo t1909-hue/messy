@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko" data-theme="cyber" data-aspect="fluid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>건물이 지어지는 과정: 3D 건축 시공 8단계 탐험 | 3학년 기술 특별수업</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Serif+KR:wght@700;900&display=swap">
+
+  <style>
+    :root, [data-theme="cyber"] {
+      --bg-outer: #07090e;
+      --stage-bg: #0c101a;
+      --card-bg: #141b2b;
+      --card-border: #1f2c47;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-p: #06b6d4;
+      --accent-s: #10b981;
+      --accent-w: #f43f5e;
+      --accent-y: #f59e0b;
+      --accent-v: #8b5cf6;
+      --hud-bg: rgba(14, 20, 33, 0.90);
+      --hud-border: #1f2c47;
+      --shadow-style: 0 16px 36px -10px rgba(0,0,0,0.7);
+      --particle-col: rgba(6, 182, 212, 0.28);
+    }
+
+    [data-theme="warm"] {
+      --bg-outer: #18191f;
+      --stage-bg: #f6f4ef;
+      --card-bg: #ffffff;
+      --card-border: #e2ded4;
+      --text-main: #14151b;
+      --text-muted: #575965;
+      --text-dim: #8b8d99;
+      --accent-p: #0284c7;
+      --accent-s: #059669;
+      --accent-w: #e11d48;
+      --accent-y: #d97706;
+      --accent-v: #7c3aed;
+      --hud-bg: rgba(246, 244, 239, 0.94);
+      --hud-border: #dfdbd0;
+      --shadow-style: 0 12px 28px -10px rgba(20,21,27,0.12);
+      --particle-col: rgba(2, 132, 199, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-outer); color: var(--text-main);
+      font-family: Pretendard, -apple-system, sans-serif;
+      overflow: hidden; height: 100vh; width: 100vw;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    #stage-container {
+      width: 100%; height: 100%;
+      background: var(--stage-bg);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+
+    .slide {
+      position: absolute; inset: 0; bottom: 64px;
+      padding: 40px 60px;
+      display: none; flex-direction: column; justify-content: center;
+      opacity: 0; transform: scale(0.98);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .slide.active {
+      display: flex; opacity: 1; transform: scale(1);
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 9999px;
+      background: rgba(6, 182, 212, 0.15); border: 1px solid var(--accent-p);
+      color: var(--accent-p); font-size: 14px; font-weight: 700; margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    h1.title { font-size: 38px; font-weight: 900; line-height: 1.25; margin-bottom: 12px; }
+    p.subtitle { font-size: 18px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--card-bg); border: 1.5px solid var(--card-border);
+      border-radius: 16px; padding: 22px; box-shadow: var(--shadow-style);
+    }
+    .card-title { font-size: 18px; font-weight: 800; color: var(--accent-p); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .card-body { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--accent-p), var(--accent-v));
+      color: #fff; font-weight: 800; font-size: 16px; padding: 12px 24px;
+      border-radius: 12px; text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+      margin-top: 15px; width: fit-content;
+    }
+
+    /* HUD */
+    #hud {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+      background: var(--hud-bg); border-top: 1px solid var(--hud-border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; z-index: 50;
+    }
+    #progressBar {
+      position: absolute; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent-p), var(--accent-s));
+      transition: width 0.3s ease;
+    }
+    .nav-btn {
+      padding: 8px 18px; border-radius: 8px; background: var(--card-bg);
+      border: 1px solid var(--card-border); color: var(--text-main);
+      font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .nav-btn:hover { border-color: var(--accent-p); color: var(--accent-p); }
+  </style>
+</head>
+<body>
+  <div id="stage-container">
+    <div id="progressBar" style="width: 11%;"></div>
+
+    <!-- Slide 1 -->
+    <div class="slide active" data-step="1">
+      <div class="badge">🏗️ 3학년 기술·가정 특별 수업</div>
+      <h1 class="title">건물이 지어지는 과정: 3D 건축 시공 8단계 탐험</h1>
+      <p class="subtitle">가설 준비부터 토공사·골조·설비·완공까지 건축 시공의 전 과정 이해</p>
+      <div class="card" style="max-width: 650px;">
+        <div class="card-title">📌 오늘의 실습 개요</div>
+        <div class="card-body">
+          본 수업은 에듀테크 가상 시뮬레이터를 활용하여 직접 체험하고 조작하며 원리를 탐구하는 1차시 완결형 수업입니다.
+        </div>
+        <a href="https://how-is-a-building-built-kotaeyeol.netlify.app/" target="_blank" class="btn-link">🚀 가상 실습실 입장하기 ↗</a>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" data-step="2">
+      <div class="badge">💡 생각 열기 (Hook)</div>
+      <h1 class="title">허허벌판 공사장에 가림막이 쳐지고 나면, 몇 달 뒤 하...</h1>
+      <p class="subtitle">우리가 일상에서 무심코 지나쳤던 첨단 공학의 숨겨진 원리를 발견해 봅시다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">❓ 핵심 질문</div>
+          <div class="card-body">허허벌판 공사장에 가림막이 쳐지고 나면, 몇 달 뒤 하늘을 찌르는 웅장한 건축물이 우뚝 솟아납니다. 땅속 기초부터 최상층 지붕까지, 건물은 어떤 과학적 순서로 지어질까요?</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🎯 수업의 방향</div>
+          <div class="card-body">단순한 사용자를 넘어 시스템의 내부 작동 구조와 공학자의 관점을 경험합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" data-step="3">
+      <div class="badge">🎯 학습 목표</div>
+      <h1 class="title">오늘 도달할 3가지 목표</h1>
+      <p class="subtitle">체계적인 3단계 탐구로 공학적 역량을 완성합니다.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">1. 원리 규명</div>
+          <div class="card-body">기획-설계-시공-유지관리에 이르는 건설 기술 시스템과 시공 8대 공정의 흐름을 이해할 수 있다.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">2. 가상 실습</div>
+          <div class="card-body">토공사, 파일 기초, 철근콘크리트 골조 공사 등 건축 구조적 안정성을 확보하는 공학 원리를 설명할 수 있다.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">3. 성찰 및 진로</div>
+          <div class="card-body">3D 인터랙티브 건설 현장 탐험을 통해 안전하고 지속가능한 친환경 스마트 건설의 미래를 조망할 수 있다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide" data-step="4">
+      <div class="badge">🕹️ 가상 실습 환경</div>
+      <h1 class="title">시뮬레이터 조작 인터페이스</h1>
+      <p class="subtitle">크롬북 및 웹 브라우저에서 바로 실행되는 인터랙티브 도구입니다.</p>
+      <div class="card">
+        <div class="card-title">🌐 접속 정보</div>
+        <div class="card-body">
+          - 실습 링크: <strong style="color:var(--accent-p)">https://how-is-a-building-built-kotaeyeol.netlify.app/</strong><br>
+          - 별도 프로그램 설치 없이 즉시 구동됩니다.<br>
+          - 마우스 드래그 및 키보드 조작을 통해 실시간 반응을 확인하세요.
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide" data-step="5">
+      <div class="badge">🔬 핵심 원리 (Part 1)</div>
+      <h1 class="title">핵심 공학 메커니즘 4선</h1>
+      <p class="subtitle">시스템을 지탱하는 핵심 공학 개념들을 확인합니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">1. 공사 준비 (가설 공사)</div>
+          <div class="card-body">공사 현장 둘레에 가설 울타리(펜스)를 설치하고 현장 사무소, 크레인, 공사용 용수 및 전력을 인입하는 준비 단계</div>
+        </div>
+        <div class="card">
+          <div class="card-title">2. 땅파기 및 흙막이 (토공사)</div>
+          <div class="card-body">지하 공간 확보와 기초 설치를 위해 굴착기로 땅을 파내고, 주변 흙이 무너지지 않도록 흙막이벽(CIP, 토류판) 설치</div>
+        </div>
+        <div class="card">
+          <div class="card-title">3. 기초 공사 (Foundation)</div>
+          <div class="card-body">건물의 전체 무게를 지반에 안전하게 전달하기 위해 지지 파일(말뚝)을 암반층까지 박고 매트 기초 콘크리트 타설</div>
+        </div>
+        <div class="card">
+          <div class="card-title">4. 뼈대 공사 (골조 공사)</div>
+          <div class="card-body">철근을 엮고 거푸집을 짠 뒤 콘크리트를 타설하는 철근콘크리트(RC) 공사 또는 H형강을 볼트/용접 접합하는 철골(SC) 공사</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide" data-step="6">
+      <div class="badge">⚙️ 심화 원리 (Part 2)</div>
+      <h1 class="title">심화 프로세스 & 현장 기술</h1>
+      <p class="subtitle">산업 현장에서 실제로 쓰이는 고급 기술과 표준입니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">5. 외벽 및 방수/단열 공사</div>
+          <div class="card-body">외부 기후로부터 건물을 보호하고 에너지를 보존하기 위해 외벽 패널, 창호(유리), 고기밀 단열재 및 방수 시트 시공</div>
+        </div>
+        <div class="card">
+          <div class="card-title">6. 설비 공사 (MEP)</div>
+          <div class="card-body">건물의 핏줄에 해당하는 급배수 위생 배관, 전기/조명 배선, 냉난방 공조 덕트 및 소방 스프링클러 설치</div>
+        </div>
+        <div class="card">
+          <div class="card-title">7. 실내 마감 및 인테리어</div>
+          <div class="card-body">바닥재, 도배, 페인트칠, 문짝 설치 등 사람이 실제 거주하고 생활할 수 있는 내부 쾌적 환경 조성</div>
+        </div>
+        <div class="card">
+          <div class="card-title">8. 완공 및 준공 검사</div>
+          <div class="card-body">조경 식재와 주변 도로 정리 후, 법적 안전 기준과 설계도면 일치 여부를 관공서에서 심사받아 사용 승인을 획득</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide" data-step="7">
+      <div class="badge">🚀 실전 미션</div>
+      <h1 class="title">1차시 미션 로드맵</h1>
+      <p class="subtitle">차례대로 단계를 밟아가며 최종 과제를 해결해 보세요.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">1단계 & 2단계</div>
+          <div class="card-body">
+            1. 웹 브라우저에서 '건물이 지어지는 과정: 시공 8단계' 웹앱에 접속합니다.<br><br>
+            2. 1단계부터 8단계까지 슬라이더나 버튼을 눌러 시공 진행에 따라 건물이 솟아오르는 3D 현장을 둘러봅니다.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">3단계 & 4단계</div>
+          <div class="card-body">
+            3. 타워크레인, 굴착기, 레미콘 트럭 등이 각 단계별로 어떤 역할을 수행하는지 장비 아이콘을 클릭하여 확인합니다.<br><br>
+            4. 8단계 시공 퀴즈를 풀고 최종 완공 인증서 화면을 캡처하여 과제에 제출합니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide" data-step="8">
+      <div class="badge">🌱 성찰 및 미래 진로</div>
+      <h1 class="title">기술과 사회, 그리고 나의 꿈</h1>
+      <p class="subtitle">공학적 책임과 미래 사회의 변화를 고찰해 봅니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">⚖️ 윤리적 성찰</div>
+          <div class="card-body">기술의 눈부신 발전 속에서 우리가 지켜야 할 인간 존엄성과 환경적 가치는 무엇일까요?</div>
+        </div>
+        <div class="card">
+          <div class="card-title">💼 미래 진로</div>
+          <div class="card-body">시스템 엔지니어, 데이터 분석가, 첨단 하드웨어 설계자 등 무궁무진한 미래 공학 진로를 열어갑니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide" data-step="9">
+      <div class="badge">📝 정리 및 과제 제출</div>
+      <h1 class="title">배움 정리 & 클래스룸 제출</h1>
+      <p class="subtitle">오늘의 탐구 결과를 제출하고 수업을 마무리합니다.</p>
+      <div class="card" style="max-width: 650px;">
+        <div class="card-title">📌 제출 체크리스트</div>
+        <div class="card-body">
+          1. 시뮬레이션 완주 화면 전체 캡처 업로드 ([내 과제] 첨부)<br>
+          2. 지류 활동지 앞/뒷면 완성 후 교탁 제출<br>
+          3. 구글 클래스룸 [수업 댓글] 3문항 작성
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div style="font-weight: 800; color: var(--accent-p);">🏗️ 건물이 지어지는 과정: 3D 건축 시공 8단계 탐험</div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="nav-btn" onclick="prevSlide()">◀ 이전</button>
+        <span id="slideNum" style="font-weight:700; font-size:14px; min-width:60px; text-align:center;">1 / 9</span>
+        <button class="nav-btn" onclick="nextSlide()">다음 ▶</button>
+        <button class="nav-btn" onclick="toggleTheme()">🌓 테마</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let cur = 0;
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    const progress = document.getElementById('progressBar');
+    const numSpan = document.getElementById('slideNum');
+
+    function showSlide(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= total) idx = total - 1;
+      slides[cur].classList.remove('active');
+      cur = idx;
+      slides[cur].classList.add('active');
+      progress.style.width = ((cur + 1) / total * 100) + '%';
+      numSpan.innerText = (cur + 1) + ' / ' + total;
+    }
+
+    function prevSlide() { showSlide(cur - 1); }
+    function nextSlide() { showSlide(cur + 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+    });
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const th = html.getAttribute('data-theme') === 'cyber' ? 'warm' : 'cyber';
+      html.setAttribute('data-theme', th);
+    }
+  </script>
+</body>
+</html>

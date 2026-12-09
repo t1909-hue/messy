@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="ko" data-theme="cyber" data-aspect="fluid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자동차 동력 서킷: 4대 파워트레인 비교와 미래 모빌리티 탐구 | 3학년 기술 특별수업</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Serif+KR:wght@700;900&display=swap">
+
+  <style>
+    :root, [data-theme="cyber"] {
+      --bg-outer: #07090e;
+      --stage-bg: #0c101a;
+      --card-bg: #141b2b;
+      --card-border: #1f2c47;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --accent-p: #06b6d4;
+      --accent-s: #10b981;
+      --accent-w: #f43f5e;
+      --accent-y: #f59e0b;
+      --accent-v: #8b5cf6;
+      --hud-bg: rgba(14, 20, 33, 0.90);
+      --hud-border: #1f2c47;
+      --shadow-style: 0 16px 36px -10px rgba(0,0,0,0.7);
+      --particle-col: rgba(6, 182, 212, 0.28);
+    }
+
+    [data-theme="warm"] {
+      --bg-outer: #18191f;
+      --stage-bg: #f6f4ef;
+      --card-bg: #ffffff;
+      --card-border: #e2ded4;
+      --text-main: #14151b;
+      --text-muted: #575965;
+      --text-dim: #8b8d99;
+      --accent-p: #0284c7;
+      --accent-s: #059669;
+      --accent-w: #e11d48;
+      --accent-y: #d97706;
+      --accent-v: #7c3aed;
+      --hud-bg: rgba(246, 244, 239, 0.94);
+      --hud-border: #dfdbd0;
+      --shadow-style: 0 12px 28px -10px rgba(20,21,27,0.12);
+      --particle-col: rgba(2, 132, 199, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-outer); color: var(--text-main);
+      font-family: Pretendard, -apple-system, sans-serif;
+      overflow: hidden; height: 100vh; width: 100vw;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    #stage-container {
+      width: 100%; height: 100%;
+      background: var(--stage-bg);
+      position: relative; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+
+    .slide {
+      position: absolute; inset: 0; bottom: 64px;
+      padding: 40px 60px;
+      display: none; flex-direction: column; justify-content: center;
+      opacity: 0; transform: scale(0.98);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .slide.active {
+      display: flex; opacity: 1; transform: scale(1);
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 9999px;
+      background: rgba(6, 182, 212, 0.15); border: 1px solid var(--accent-p);
+      color: var(--accent-p); font-size: 14px; font-weight: 700; margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    h1.title { font-size: 38px; font-weight: 900; line-height: 1.25; margin-bottom: 12px; }
+    p.subtitle { font-size: 18px; color: var(--text-muted); line-height: 1.5; margin-bottom: 24px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--card-bg); border: 1.5px solid var(--card-border);
+      border-radius: 16px; padding: 22px; box-shadow: var(--shadow-style);
+    }
+    .card-title { font-size: 18px; font-weight: 800; color: var(--accent-p); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+    .card-body { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+
+    .btn-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: linear-gradient(135deg, var(--accent-p), var(--accent-v));
+      color: #fff; font-weight: 800; font-size: 16px; padding: 12px 24px;
+      border-radius: 12px; text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 4px 15px rgba(6, 182, 212, 0.4);
+      margin-top: 15px; width: fit-content;
+    }
+
+    /* HUD */
+    #hud {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+      background: var(--hud-bg); border-top: 1px solid var(--hud-border);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 40px; z-index: 50;
+    }
+    #progressBar {
+      position: absolute; top: 0; left: 0; height: 3px;
+      background: linear-gradient(90deg, var(--accent-p), var(--accent-s));
+      transition: width 0.3s ease;
+    }
+    .nav-btn {
+      padding: 8px 18px; border-radius: 8px; background: var(--card-bg);
+      border: 1px solid var(--card-border); color: var(--text-main);
+      font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .nav-btn:hover { border-color: var(--accent-p); color: var(--accent-p); }
+  </style>
+</head>
+<body>
+  <div id="stage-container">
+    <div id="progressBar" style="width: 11%;"></div>
+
+    <!-- Slide 1 -->
+    <div class="slide active" data-step="1">
+      <div class="badge">🏎️ 3학년 기술·가정 특별 수업</div>
+      <h1 class="title">자동차 동력 서킷: 4대 파워트레인 비교와 미래 모빌리티 탐구</h1>
+      <p class="subtitle">내연기관·하이브리드·전기차·수소차의 동력 발생 원리와 에너지 변환 효율</p>
+      <div class="card" style="max-width: 650px;">
+        <div class="card-title">📌 오늘의 실습 개요</div>
+        <div class="card-body">
+          본 수업은 에듀테크 가상 시뮬레이터를 활용하여 직접 체험하고 조작하며 원리를 탐구하는 1차시 완결형 수업입니다.
+        </div>
+        <a href="https://car-power-circuit-kotaeyeol.netlify.app/" target="_blank" class="btn-link">🚀 가상 실습실 입장하기 ↗</a>
+      </div>
+    </div>
+
+    <!-- Slide 2 -->
+    <div class="slide" data-step="2">
+      <div class="badge">💡 생각 열기 (Hook)</div>
+      <h1 class="title">엔진의 굉음이 지배하던 도로에 조용하고 강력한 전기 모...</h1>
+      <p class="subtitle">우리가 일상에서 무심코 지나쳤던 첨단 공학의 숨겨진 원리를 발견해 봅시다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">❓ 핵심 질문</div>
+          <div class="card-body">엔진의 굉음이 지배하던 도로에 조용하고 강력한 전기 모터와 수소차가 달리기 시작했습니다! 4가지 서로 다른 파워트레인은 각각 어떤 원리로 바퀴를 굴릴까요?</div>
+        </div>
+        <div class="card">
+          <div class="card-title">🎯 수업의 방향</div>
+          <div class="card-body">단순한 사용자를 넘어 시스템의 내부 작동 구조와 공학자의 관점을 경험합니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3 -->
+    <div class="slide" data-step="3">
+      <div class="badge">🎯 학습 목표</div>
+      <h1 class="title">오늘 도달할 3가지 목표</h1>
+      <p class="subtitle">체계적인 3단계 탐구로 공학적 역량을 완성합니다.</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-title">1. 원리 규명</div>
+          <div class="card-body">내연기관(ICE), 하이브리드(HEV), 전기차(BEV), 수소전기차(FCEV) 4대 파워트레인의 구조와 구동 원리를 비교할 수 있다.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">2. 가상 실습</div>
+          <div class="card-body">서킷 시뮬레이션을 통해 각 차량의 가속력, 에너지 효율, 충전 및 주행 특성의 차이를 분석할 수 있다.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">3. 성찰 및 진로</div>
+          <div class="card-body">탄소중립 시대에 부합하는 지속가능한 미래 모빌리티와 수송 기술 발전 방향을 제시할 수 있다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4 -->
+    <div class="slide" data-step="4">
+      <div class="badge">🕹️ 가상 실습 환경</div>
+      <h1 class="title">시뮬레이터 조작 인터페이스</h1>
+      <p class="subtitle">크롬북 및 웹 브라우저에서 바로 실행되는 인터랙티브 도구입니다.</p>
+      <div class="card">
+        <div class="card-title">🌐 접속 정보</div>
+        <div class="card-body">
+          - 실습 링크: <strong style="color:var(--accent-p)">https://car-power-circuit-kotaeyeol.netlify.app/</strong><br>
+          - 별도 프로그램 설치 없이 즉시 구동됩니다.<br>
+          - 마우스 드래그 및 키보드 조작을 통해 실시간 반응을 확인하세요.
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 5 -->
+    <div class="slide" data-step="5">
+      <div class="badge">🔬 핵심 원리 (Part 1)</div>
+      <h1 class="title">핵심 공학 메커니즘 4선</h1>
+      <p class="subtitle">시스템을 지탱하는 핵심 공학 개념들을 확인합니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">1. 내연기관차 (ICE)</div>
+          <div class="card-body">화석연료(가솔린/디젤)를 엔진 실린더 내에서 폭발시켜 피스톤의 왕복 운동을 회전력으로 변환 (효율 약 20~30%)</div>
+        </div>
+        <div class="card">
+          <div class="card-title">2. 하이브리드차 (HEV)</div>
+          <div class="card-body">엔진과 전기 모터, 배터리를 함께 탑재하여 저속/출발 시 모터로 주행하고 감속 시 에너지를 회수 (회생 제동)</div>
+        </div>
+        <div class="card">
+          <div class="card-title">3. 전기자동차 (BEV)</div>
+          <div class="card-body">대용량 리튬 배터리의 직류 전원을 인버터로 교류 변환하여 모터를 구동 (효율 85% 이상, 배출가스 0)</div>
+        </div>
+        <div class="card">
+          <div class="card-title">4. 수소전기차 (FCEV)</div>
+          <div class="card-body">고압 수소와 공기 중 산소를 연료전지 스택에서 화학 반응시켜 전기를 생산하고 모터를 구동, 순수한 물만 배출</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 6 -->
+    <div class="slide" data-step="6">
+      <div class="badge">⚙️ 심화 원리 (Part 2)</div>
+      <h1 class="title">심화 프로세스 & 현장 기술</h1>
+      <p class="subtitle">산업 현장에서 실제로 쓰이는 고급 기술과 표준입니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">5. 회생 제동 (Regenerative Braking)</div>
+          <div class="card-body">브레이크를 밟거나 감속할 때 모터가 발전기 역할을 하여 운동 에너지를 전기에너지로 회수해 배터리에 충전</div>
+        </div>
+        <div class="card">
+          <div class="card-title">6. 배터리 관리 시스템 (BMS)</div>
+          <div class="card-body">수천 개의 배터리 셀의 전압, 전류, 온도를 실시간 감시하여 안전성과 수명을 극대화하는 전자제어장치</div>
+        </div>
+        <div class="card">
+          <div class="card-title">7. 친환경 웰투휠 (Well-to-Wheel) 평가</div>
+          <div class="card-body">연료의 채굴/발전 단계(Well-to-Tank)부터 차량 주행(Tank-to-Wheel)까지 전 주기의 탄소 배출량을 종합 평가</div>
+        </div>
+        <div class="card">
+          <div class="card-title">8. V2G (Vehicle-to-Grid)</div>
+          <div class="card-body">전기차가 단순한 이동 수단을 넘어 바퀴 달린 에너지저장장치(ESS)로서 전력망에 잉여 전력을 역공급하는 기술</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 7 -->
+    <div class="slide" data-step="7">
+      <div class="badge">🚀 실전 미션</div>
+      <h1 class="title">1차시 미션 로드맵</h1>
+      <p class="subtitle">차례대로 단계를 밟아가며 최종 과제를 해결해 보세요.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">1단계 & 2단계</div>
+          <div class="card-body">
+            1. 웹 브라우저에서 '자동차 동력 서킷' 웹앱에 접속합니다.<br><br>
+            2. 서킷을 주행하는 4대 차량(가솔린, 하이브리드, 전기, 수소) 중 하나를 클릭하여 엑스레이(X-Ray) 투시 모드로 내부를 관찰합니다.
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">3단계 & 4단계</div>
+          <div class="card-body">
+            3. 가속 페달을 조작하며 연료와 에너지가 어떻게 모터/엔진으로 흘러가는지 동력 흐름 애니메이션을 비교합니다.<br><br>
+            4. 4대 차량의 특성 비교표를 확인하고 서킷 랩타임 및 효율 분석 화면을 캡처하여 과제에 제출합니다.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 8 -->
+    <div class="slide" data-step="8">
+      <div class="badge">🌱 성찰 및 미래 진로</div>
+      <h1 class="title">기술과 사회, 그리고 나의 꿈</h1>
+      <p class="subtitle">공학적 책임과 미래 사회의 변화를 고찰해 봅니다.</p>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">⚖️ 윤리적 성찰</div>
+          <div class="card-body">기술의 눈부신 발전 속에서 우리가 지켜야 할 인간 존엄성과 환경적 가치는 무엇일까요?</div>
+        </div>
+        <div class="card">
+          <div class="card-title">💼 미래 진로</div>
+          <div class="card-body">시스템 엔지니어, 데이터 분석가, 첨단 하드웨어 설계자 등 무궁무진한 미래 공학 진로를 열어갑니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 9 -->
+    <div class="slide" data-step="9">
+      <div class="badge">📝 정리 및 과제 제출</div>
+      <h1 class="title">배움 정리 & 클래스룸 제출</h1>
+      <p class="subtitle">오늘의 탐구 결과를 제출하고 수업을 마무리합니다.</p>
+      <div class="card" style="max-width: 650px;">
+        <div class="card-title">📌 제출 체크리스트</div>
+        <div class="card-body">
+          1. 시뮬레이션 완주 화면 전체 캡처 업로드 ([내 과제] 첨부)<br>
+          2. 지류 활동지 앞/뒷면 완성 후 교탁 제출<br>
+          3. 구글 클래스룸 [수업 댓글] 3문항 작성
+        </div>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud">
+      <div style="font-weight: 800; color: var(--accent-p);">🏎️ 자동차 동력 서킷: 4대 파워트레인 비교와 미래 모빌리티 탐구</div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button class="nav-btn" onclick="prevSlide()">◀ 이전</button>
+        <span id="slideNum" style="font-weight:700; font-size:14px; min-width:60px; text-align:center;">1 / 9</span>
+        <button class="nav-btn" onclick="nextSlide()">다음 ▶</button>
+        <button class="nav-btn" onclick="toggleTheme()">🌓 테마</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let cur = 0;
+    const slides = document.querySelectorAll('.slide');
+    const total = slides.length;
+    const progress = document.getElementById('progressBar');
+    const numSpan = document.getElementById('slideNum');
+
+    function showSlide(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= total) idx = total - 1;
+      slides[cur].classList.remove('active');
+      cur = idx;
+      slides[cur].classList.add('active');
+      progress.style.width = ((cur + 1) / total * 100) + '%';
+      numSpan.innerText = (cur + 1) + ' / ' + total;
+    }
+
+    function prevSlide() { showSlide(cur - 1); }
+    function nextSlide() { showSlide(cur + 1); }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') nextSlide();
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') prevSlide();
+    });
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const th = html.getAttribute('data-theme') === 'cyber' ? 'warm' : 'cyber';
+      html.setAttribute('data-theme', th);
+    }
+  </script>
+</body>
+</html>

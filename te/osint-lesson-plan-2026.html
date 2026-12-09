@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수업 지도안 및 핵심 정리 | 사진 속 단서로 위치 추리(OSINT)</title>
+<style>
+:root{--ink:#12211c;--ink2:#3d5148;--green:#0f6b52;--paper:#f6f1e4;--line:#d9cfb6;--amber:#d08a2c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;line-height:1.7;word-break:keep-all}
+.page{max-width:900px;margin:0 auto;background:#fffdf6;padding:44px 52px 64px;
+ box-shadow:0 8px 30px rgba(20,35,28,.08)}
+h1{font-size:27px;line-height:1.35;margin:0 0 6px;letter-spacing:-.02em;color:var(--green)}
+h1+p{margin-top:0;color:var(--ink2);font-size:13.5px;border-bottom:3px solid var(--amber);
+ padding-bottom:16px;margin-bottom:26px}
+h2{font-size:19px;margin:34px 0 10px;padding-left:11px;border-left:5px solid var(--green);letter-spacing:-.01em}
+h3{font-size:15.5px;margin:22px 0 8px;color:var(--green)}
+p{margin:8px 0;font-size:14.5px}
+ul,ol{margin:8px 0 8px 4px;padding-left:22px}
+li{margin:5px 0;font-size:14.5px}
+strong{color:#0b4a39}
+table{width:100%;border-collapse:collapse;margin:12px 0 16px;font-size:13.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{white-space:nowrap}
+th{background:#eef7f1;color:#0b4a39;font-weight:700}
+tr:nth-child(even) td{background:#fbf9f1}
+blockquote{margin:12px 0;padding:11px 15px;background:#fff8e3;border-left:4px solid var(--amber);
+ border-radius:0 8px 8px 0;font-size:14.5px}
+hr{border:0;border-top:2px dashed var(--line);margin:30px 0}
+code{background:#f1ece0;padding:1px 5px;border-radius:4px;font-size:13px}
+a{color:#14618f;word-break:break-all}
+@media print{
+ body{background:#fff} .page{box-shadow:none;padding:10mm 12mm;max-width:none}
+ h2{page-break-after:avoid} table,blockquote{page-break-inside:avoid}
+ a{color:#12211c;text-decoration:none}
+ @page{size:A4;margin:14mm 12mm}
+}
+</style></head><body><div class="page">
+<h1>03. 수업 지도안 및 핵심 정리</h1>
+<p><strong>「사진 속 단서로 위치 추리(OSINT) &amp; SNS 정보보안」</strong></p>
+<p>옥길중학교 기술·가정 · 1학년 특별수업 / 3학년 정보통신 기술 공용 · 2026학년도 2학기</p>
+<hr>
+<h2>1. 수업 개요</h2>
+<table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody>
+<tr><td>대상</td><td>1학년(특별수업), 3학년(정보통신 기술 연계)</td></tr>
+<tr><td>시간</td><td>45분(1차시) · 3학년은 2차시 확장 운영 가능</td></tr>
+<tr><td>장소</td><td>기술실(모둠 배치) 또는 일반 교실</td></tr>
+<tr><td>준비물</td><td>교사: 발표자료(02), 퀴즈 게임(01) 실행 PC·프로젝터 / 학생: 모둠당 태블릿 또는 스마트폰 1대, 모둠 기록지, 필기도구</td></tr>
+<tr><td>핵심 질문</td><td>&quot;사진 한 장에 무엇이 담겨 있고, 그 사진은 어디로 흘러가는가?&quot;</td></tr>
+<tr><td>연계 영역</td><td>2022 개정 기술·가정 — 「기술 시스템」의 정보통신 기술, 「기술과 사회」의 기술 윤리 (성취기준 코드는 학교 교육과정 편성표에 맞추어 기재)</td></tr>
+</tbody></table>
+<hr>
+<h2>2. 학습 목표</h2>
+<ol>
+<li><strong>지식</strong> 사진에 담긴 시각적 단서(규격·구조·표지)와 디지털 단서(EXIF·GPS)의 개념을 설명할 수 있다.</li>
+<li><strong>기능</strong> 여러 단서를 조합해 촬영 장소를 추론하고, 자신의 사진에서 개인정보 노출 위험을 점검할 수 있다.</li>
+<li><strong>태도</strong> 위치 정보와 개인정보를 스스로 관리하려는 태도를 가지고 SNS 이용 습관을 점검할 수 있다.</li>
+</ol>
+<hr>
+<h2>3. 수업 흐름 (45분)</h2>
+<table><thead><tr><th>단계</th><th>시간</th><th>교수·학습 활동</th><th>자료</th><th>유의점</th></tr></thead><tbody>
+<tr><td>도입</td><td>5분</td><td>· 미션 1 사진을 화면에 제시하고 &quot;어느 도시일까?&quot; 30초 모둠 토의<br>· 정답 대신 &#x27;어떤 단서를 봤는지&#x27; 먼저 듣기<br>· 학습 목표 3가지 제시</td><td>발표자료 2장, 게임 미션 1</td><td>정답을 서두르지 말고 &#x27;단서&#x27;를 말하게 한다</td></tr>
+<tr><td>전개 ①</td><td>8분</td><td>· 실제 사례 3건(부산 2013, 이스트시카고 2015, 퍼스 2016) 소개<br>· 질문: &quot;도둑은 왜 잡혔을까?&quot;<br>· 클라우드 자동 동기화 원리 정리</td><td>발표자료 3~5장</td><td>사건의 흥미보다 &#x27;내 기기라면&#x27;이라는 관점으로</td></tr>
+<tr><td>전개 ②</td><td>15분</td><td>· 탐정 게임 미션 1~3 모둠 진행(확대·돋보기·3단계 힌트 사용)<br>· 각 미션 해설에서 단서 정리: 콘센트 규격과 높이 → 좌측통행·번호판 → 건축·타일·도로명판</td><td>게임 01, 모둠 기록지</td><td>힌트는 기록지에 남기고, 왜 그 단서인지 말하게 한다</td></tr>
+<tr><td>전개 ③</td><td>7분</td><td>· EXIF 메타데이터 설명 및 <strong>자기 기기 사진 정보 확인 실습</strong><br>· 미션 4(도둑이 찍은 사진) 해설</td><td>발표자료 9~10장, 학생 기기</td><td>타인의 사진이 아닌 &#x27;자기 사진&#x27;으로만 실습</td></tr>
+<tr><td>전개 ④</td><td>5분</td><td>· 미션 5(개인정보 노출) 진행<br>· &#x27;3초 점검&#x27;(글자·번호·창밖) 안내</td><td>게임 01, 발표자료 12장</td><td>생활 속 사례(택배 인증샷, 학원 간판)로 확장</td></tr>
+<tr><td>정리</td><td>5분</td><td>· SNS 5대 안전 수칙 확인<br>· 형성평가 3문항(개별 작성 → 짝 채점)<br>· 마무리 한 문장</td><td>발표자료 13~15장</td><td>수칙 중 &#x27;오늘 지킬 한 가지&#x27;를 정하게 한다</td></tr>
+</tbody></table>
+<hr>
+<h2>4. 1학년 특별수업 운영안 (45분, 게임 중심)</h2>
+<ul>
+<li><strong>모둠 구성</strong> 4인 1모둠. 모둠장이 기기를 조작하고, 나머지는 사진에서 단서를 찾아 말한다. 발표는 돌아가며.</li>
+<li><strong>진행</strong> 미션 1~5를 순서대로. 모둠별 점수(정답 10점, 힌트 1개당 −2점)를 칠판에 적어 경쟁 요소를 준다.</li>
+<li><strong>시간 조절</strong> 15분이 부족하면 미션 4를 과제(집에서 가족과 함께)로 돌리고, 미션 5까지 마친 뒤 정리 화면을 함께 본다.</li>
+<li><strong>기기 없이 진행할 때</strong> 교사 PC에서 게임을 열어 프로젝터로 띄우고, 모둠은 손을 들어 단서를 말한다. 이미지가 파일에 내장되어 있어 인터넷 없이도 동작한다.</li>
+</ul>
+<hr>
+<h2>5. 3학년 정보통신 기술 연계 운영안 (2차시)</h2>
+<p><strong>1차시 — 개념과 원리</strong></p>
+<table><thead><tr><th>단계</th><th>내용</th></tr></thead><tbody>
+<tr><td>도입</td><td>&quot;내 사진은 어디에 저장되는가?&quot; — 촬영 → 저장 → 동기화 → 공유의 흐름 질문</td></tr>
+<tr><td>전개</td><td>정보통신 기술의 구성 요소(데이터·네트워크·클라우드·단말), EXIF·메타데이터의 개념, 클라우드 동기화 구조</td></tr>
+<tr><td>정리</td><td>메타데이터가 &#x27;정보&#x27;이자 &#x27;증거&#x27;가 되는 조건 정리</td></tr>
+</tbody></table>
+<p><strong>2차시 — 적용과 윤리</strong></p>
+<table><thead><tr><th>단계</th><th>내용</th></tr></thead><tbody>
+<tr><td>전개 ①</td><td>탐정 게임 미션 1~5 (모둠) + EXIF 분석 실습</td></tr>
+<tr><td>전개 ②</td><td><strong>토론</strong>: ① 수사 목적의 위치 추적은 어디까지 허용될까? ② SNS가 사진의 위치 정보를 지우는 이유는? ③ &#x27;공개&#x27;와 &#x27;동의&#x27;는 어떻게 다른가?</td></tr>
+<tr><td>정리</td><td>디지털 시민으로서의 책임 3문장 쓰기</td></tr>
+</tbody></table>
+<hr>
+<h2>6. 모둠 기록지 (인쇄용)</h2>
+<table><thead><tr><th>미션</th><th>우리가 찾은 단서 (2개 이상)</th><th>정답</th><th>사용한 힌트</th><th>점수</th></tr></thead><tbody>
+<tr><td>1. 콘센트가 말해 주는 나라</td><td></td><td></td><td>①②③</td><td></td></tr>
+<tr><td>2. 차가 다니는 쪽을 보세요</td><td></td><td></td><td>①②③</td><td></td></tr>
+<tr><td>3. 타일과 건물이 말해 주는 도시</td><td></td><td></td><td>①②③</td><td></td></tr>
+<tr><td>4. 도둑이 찍은 사진 한 장</td><td></td><td></td><td>①②③</td><td></td></tr>
+<tr><td>5. 내 사진은 안전할까?</td><td></td><td></td><td>①②③</td><td></td></tr>
+<tr><td><strong>합계</strong></td><td></td><td></td><td></td><td><strong>/50</strong></td></tr>
+</tbody></table>
+<blockquote>해설에 나온 &#x27;단서 → 알 수 있는 것&#x27;을 한 줄씩 옮겨 적으면 가산점(+2점).</blockquote>
+<hr>
+<h2>7. 형성평가 정답 및 채점 기준</h2>
+<table><thead><tr><th>문항</th><th>정답</th><th>채점 기준</th></tr></thead><tbody>
+<tr><td>1. 사진 파일에 저장될 수 있는 위치 정보</td><td>GPS 좌표(위도·경도) — EXIF에 기기·시각과 함께 기록</td><td>&#x27;GPS&#x27; 또는 &#x27;위치 좌표&#x27;를 EXIF와 연결하면 정답</td></tr>
+<tr><td>2. 도둑이 찍은 사진이 피해자에게 보이게 된 까닭</td><td>사진이 클라우드(iCloud 등)로 자동 동기화되기 때문</td><td>&#x27;자동 업로드·동기화&#x27; 개념이 드러나면 정답</td></tr>
+<tr><td>3. 올리기 전 확인할 두 가지</td><td>① 사진 속 개인정보(송장·번호판·호수·표지판) ② 위치 태그·공개 범위</td><td>두 가지를 모두 쓰면 정답, 하나면 부분 점수</td></tr>
+</tbody></table>
+<p><strong>루브릭</strong></p>
+<table><thead><tr><th>수준</th><th>기준</th></tr></thead><tbody>
+<tr><td>상</td><td>두 가지 단서 유형(시각·디지털)을 구분하고, 클라우드 동기화 원리를 자기 말로 설명한다.</td></tr>
+<tr><td>중</td><td>단서의 예를 들 수 있고, 위치 정보 노출의 위험을 설명한다.</td></tr>
+<tr><td>하</td><td>단서를 찾는 데 그치고 원리 설명이 어렵다 → 해설 화면을 함께 다시 읽는다.</td></tr>
+</tbody></table>
+<hr>
+<h2>8. 학생 배부용 핵심 요약 노트 (1장)</h2>
+<h3>① 사진에 숨은 두 종류의 단서</h3>
+<table><thead><tr><th>구분</th><th>예</th><th>알 수 있는 것</th></tr></thead><tbody>
+<tr><td>시각적 단서</td><td>콘센트 규격·높이, 도로 진행 방향, 번호판, 도로명 표지판, 건축 양식, 바닥 타일, 음식</td><td>어느 나라·도시·거리인지</td></tr>
+<tr><td>디지털 단서</td><td>EXIF의 기기명, 촬영 시각, GPS 위도·경도, 고도, 방향</td><td>언제, 정확히 어디서 찍었는지</td></tr>
+</tbody></table>
+<h3>② 클라우드 자동 동기화</h3>
+<ul>
+<li>사진은 <strong>찍는 순간</strong> 클라우드(iCloud·Google 포토)로 올라간다.</li>
+<li>기기를 잠가도 <strong>계정</strong>은 남아 있다.</li>
+<li>그래서 도난당한 기기로 찍은 사진이 <strong>피해자 계정</strong>에 쌓이고, 이것이 수사 단서가 된 사례가 있다. (부산 2013: 범행 10일 만에 검거)</li>
+</ul>
+<h3>③ SNS 사진 업로드 5대 안전 수칙</h3>
+<ol>
+<li><strong>위치 정보부터 끄기</strong> — 카메라·SNS 앱의 위치 태그 끄기</li>
+<li><strong>사진 속 글자 가리기</strong> — 송장, 번호판, 현관 호수, 학교·학원 이름</li>
+<li><strong>공개 범위 먼저 확인</strong> — 전체 공개 대신 &#x27;친구만&#x27;</li>
+<li><strong>실시간으로 올리지 않기</strong> — &#x27;집에 아무도 없음&#x27;을 알리는 셈</li>
+<li><strong>원본 대신 캡처본 쓰기</strong> — 캡처하면 EXIF의 위치 정보가 사라진다</li>
+</ol>
+<h3>④ 올리기 전 3초 점검</h3>
+<blockquote><strong>글자 → 번호 → 창밖</strong> : 이 세 곳만 봐도 대부분의 사고를 막을 수 있다.</blockquote>
+<hr>
+<h2>9. 수업 유의사항</h2>
+<ul>
+<li><strong>사진은 가상 이미지</strong>입니다. 게임에 쓰인 5장은 수업용으로 AI가 생성한 사진이고, EXIF 정보도 학습을 위한 모의 데이터입니다. 실존 인물·주소와 무관합니다.</li>
+<li><strong>실제 추적 금지</strong> 수업 중에도 실제 인물·주소·차량을 특정하려는 시도는 하지 않습니다. &quot;단서가 무엇을 알려 주는가&quot;까지만 다룹니다.</li>
+<li><strong>초상권·개인정보</strong> 학생 사진으로 실습할 때는 본인 동의를 받고, 타인의 사진은 사용하지 않습니다. 실습 결과(위치 화면)를 공유하거나 게시하지 않습니다.</li>
+<li><strong>기기 설정 실습</strong>은 자기 기기에서만 하며, 설정을 바꾼 뒤에는 원래 상태로 되돌리는 방법까지 안내합니다.</li>
+<li><strong>사건 사례</strong>는 &#x27;누가 나쁜가&#x27;가 아니라 &#x27;어떤 원리로 드러났는가&#x27;에 초점을 둡니다.</li>
+</ul>
+<hr>
+<h2>10. 참고 자료</h2>
+<table><thead><tr><th>구분</th><th>내용</th><th>링크</th></tr></thead><tbody>
+<tr><td>국내 사례</td><td>훔친 휴대폰으로 사진 찍다가 범행 들통 (헤럴드경제, 2013. 8. 5.)</td><td><a href="https://biz.heraldcorp.com/article/3712189" target="_blank" rel="noopener">https://biz.heraldcorp.com/article/3712189</a></td></tr>
+<tr><td>해외 사례</td><td>Charges filed after selfies post to iCloud account (ABC7 Chicago, 2015. 4. 20.)</td><td><a href="https://abc7chicago.com/post/charges-filed-after-selfies-post-to-icloud-account/672687/" target="_blank" rel="noopener">https://abc7chicago.com/post/charges-filed-after-selfies-post-to-icloud-account/672687/</a></td></tr>
+<tr><td>해외 사례</td><td>澳洲笨賊偷iPhone玩自拍 上傳iCloud讓真面目曝光 (ETtoday, 2016. 10. 20.)</td><td><a href="https://www.ettoday.net/news/20161020/796776.htm" target="_blank" rel="noopener">https://www.ettoday.net/news/20161020/796776.htm</a></td></tr>
+<tr><td>참고</td><td>The criminals snared by their own stupidity (BBC News, 2017. 4. 26.)</td><td><a href="https://www.bbc.com/news/world-39717309" target="_blank" rel="noopener">https://www.bbc.com/news/world-39717309</a></td></tr>
+<tr><td>게임</td><td>사진 위치 추리 OSINT 퀴즈 게임 (본 자료 01)</td><td>00_수업자료_및_링크_안내.md 참고</td></tr>
+</tbody></table>
+</div></body></html>
