@@ -1,0 +1,3061 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark" data-aspect="fluid">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2026 옥길중학교 창의적 체험활동 인공지능 메이킹반 학기말 전시회</title>
+  
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  
+  <style>
+    :root {
+      --font-scale: 1.0;
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.4);
+      --accent: #f43f5e;
+      --bg-base: #030712;
+      --bg-surface: #0f172a;
+      --card-bg: rgba(15, 23, 42, 0.92);
+      --card-border: rgba(255, 255, 255, 0.14);
+      --text-main: #f8fafc;
+      --text-sub: #cbd5e1;
+      --text-muted: #94a3b8;
+    }
+
+    [data-theme="cyber"] {
+      --primary: #22d3ee;
+      --primary-glow: rgba(34, 211, 238, 0.4);
+      --accent: #e11d48;
+      --bg-base: #050508;
+      --bg-surface: #090d16;
+      --card-bg: rgba(9, 13, 22, 0.94);
+      --card-border: rgba(34, 211, 238, 0.3);
+      --text-main: #ffffff;
+      --text-sub: #a5f3fc;
+    }
+
+    [data-theme="light"] {
+      --primary: #0284c7;
+      --primary-glow: rgba(2, 132, 199, 0.25);
+      --accent: #e11d48;
+      --bg-base: #f1f5f9;
+      --bg-surface: #ffffff;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --card-border: rgba(0, 0, 0, 0.12);
+      --text-main: #0f172a;
+      --text-sub: #334155;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Universal Header */
+    header.global-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(10, 15, 28, 0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .nav-badge {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #0f172a;
+      font-size: 0.88rem;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 9999px;
+      letter-spacing: 0.5px;
+    }
+    .nav-title {
+      font-size: 1.55rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      text-shadow: 0 2px 14px rgba(56, 189, 248, 0.4);
+    }
+    #autoPlayBtn.active {
+      background: #f59e0b !important;
+      color: #0f172a !important;
+      border-color: #fbbf24 !important;
+      font-weight: 900 !important;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.6) !important;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .icon-btn:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--primary);
+    }
+
+    /* 3 MASTER TABS BAR WITH VIBRANT DIFFERENT COLORS */
+    nav.master-tabs-bar {
+      display: flex;
+      background: rgba(10, 15, 28, 0.98);
+      border-bottom: 2px solid var(--card-border);
+      padding: 12px 24px;
+      gap: 14px;
+      position: sticky;
+      top: 65px;
+      z-index: 900;
+      backdrop-filter: blur(16px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    nav.master-tabs-bar::-webkit-scrollbar { display: none; }
+
+    .master-tab {
+      padding: 12px 24px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #94a3b8;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(15, 23, 42, 0.7);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .master-tab:hover {
+      background: rgba(30, 41, 59, 0.9);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    /* Distinct Colors for Selected Tabs */
+    .master-tab#tabBtnMusic.active {
+      background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+      border-color: #38bdf8;
+      color: #ffffff;
+      font-weight: 900;
+      box-shadow: 0 8px 25px rgba(37, 99, 235, 0.6);
+      transform: translateY(-2px);
+    }
+    .master-tab#tabBtnSlides.active {
+      background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      border-color: #34d399;
+      color: #ffffff;
+      font-weight: 900;
+      box-shadow: 0 8px 25px rgba(16, 185, 129, 0.6);
+      transform: translateY(-2px);
+    }
+    .master-tab#tabBtnEthics.active {
+      background: linear-gradient(135deg, #db2777 0%, #f43f5e 100%);
+      border-color: #f472b6;
+      color: #ffffff;
+      font-weight: 900;
+      box-shadow: 0 8px 25px rgba(244, 63, 94, 0.6);
+      transform: translateY(-2px);
+    }
+
+    .tab-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    .master-tab#tabBtnMusic.active .tab-badge {
+      background: #fde047;
+      color: #0f172a;
+    }
+    .master-tab#tabBtnSlides.active .tab-badge {
+      background: #a7f3d0;
+      color: #064e3b;
+    }
+    .master-tab#tabBtnEthics.active .tab-badge {
+      background: #fbcfe8;
+      color: #831843;
+    }
+
+    /* Sub-filter bar for Tab 1 (음악 만들기) */
+    .sub-filter-bar {
+      display: flex;
+      gap: 10px;
+      padding: 10px 24px;
+      overflow-x: auto;
+      background: rgba(15, 23, 42, 0.85);
+      border-bottom: 1px solid var(--card-border);
+      scrollbar-width: none;
+    }
+    .sub-filter-bar::-webkit-scrollbar { display: none; }
+    .filter-pill {
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
+      color: var(--text-sub);
+      padding: 6px 16px;
+      border-radius: 9999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+      font-weight: 900;
+    }
+
+    /* ====================================================
+       TAB 1: 🎵 음악 만들기 (AI 사운드 창작관)
+       ==================================================== */
+    #tabMusic {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Mode 1A: Slider View */
+    #sliderView {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px 100px 20px;
+      min-height: 680px;
+    }
+
+    .slide-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1060px;
+      height: 620px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slide-card {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 32px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+      display: flex;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(50px) scale(0.96);
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+    }
+    .slide-card.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(0) scale(1);
+    }
+    .slide-card.prev {
+      transform: translateX(-50px) scale(0.96);
+      opacity: 0;
+    }
+
+    /* LEFT COLUMN: Dedicated Album Artwork Frame & Margin */
+    .slide-cover-col {
+      width: 42%;
+      min-width: 360px;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(10, 15, 28, 0.98) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px;
+      box-sizing: border-box;
+      border-right: 1px solid var(--card-border);
+      position: relative;
+      cursor: pointer;
+    }
+
+    .album-art-wrapper {
+      width: 100%;
+      max-width: 300px;
+      aspect-ratio: 1 / 1;
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
+      border: 3px solid rgba(255, 255, 255, 0.16);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .album-art-wrapper:hover {
+      transform: scale(1.02);
+      box-shadow: 0 25px 55px rgba(56, 189, 248, 0.4);
+    }
+    .album-art-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .center-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 82px;
+      height: 82px;
+      background: rgba(56, 189, 248, 0.95);
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      color: #0f172a;
+      font-size: 2.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 10;
+    }
+    .center-play-btn:hover {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: #ffffff;
+      color: #0284c7;
+    }
+    .center-play-btn.playing {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+
+    .album-meta-pill {
+      margin-top: 18px;
+      width: 100%;
+      max-width: 300px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      box-sizing: border-box;
+      text-align: center;
+    }
+    .album-meta-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+    .album-meta-title {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+    .album-meta-artist {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    /* RIGHT COLUMN: Synced Lyrics & Info */
+    .slide-content-col {
+      flex: 1;
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .slide-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .slide-cat-badge {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .slide-student-tag {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .slide-genre-pill {
+      margin-left: auto;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 4px 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--primary);
+    }
+
+    .playing-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid #f59e0b;
+      color: #fbbf24;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 9999px;
+    }
+    .wave-bar {
+      display: inline-block;
+      width: 3px;
+      height: 12px;
+      background: #fbbf24;
+      animation: waveAnim 0.6s ease-in-out infinite alternate;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.2s; height: 16px; }
+    .wave-bar:nth-child(3) { animation-delay: 0.4s; height: 10px; }
+    @keyframes waveAnim {
+      0% { transform: scaleY(0.4); }
+      100% { transform: scaleY(1.2); }
+    }
+
+    .slide-song-title {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+    }
+
+    /* Synced Lyrics Scroller Viewport */
+    .synced-lyrics-wrapper {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 14px 18px;
+      margin: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .synced-lyrics-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 6px;
+    }
+    .click-hint-badge {
+      font-size: 0.72rem;
+      color: #94a3b8;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+    .synced-lyrics-scroller {
+      max-height: 150px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-right: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(56, 189, 248, 0.3) transparent;
+    }
+    .lyric-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      color: #94a3b8;
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+    .lyric-line:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+    .lyric-line.active {
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.22) 0%, rgba(37, 99, 235, 0.15) 100%);
+      border-left: 3px solid #38bdf8;
+      color: #ffffff;
+      font-size: 1.12rem;
+      font-weight: 900;
+      transform: translateX(4px);
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
+    }
+    .lyric-time {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+      min-width: 32px;
+    }
+    .lyric-line.active .lyric-time {
+      color: #38bdf8;
+    }
+    .lyric-text {
+      flex: 1;
+    }
+    .lyric-playing-marker {
+      display: none;
+      font-size: 0.8rem;
+      color: #38bdf8;
+      animation: pulse 1s infinite;
+    }
+    .lyric-line.active .lyric-playing-marker {
+      display: inline-block;
+    }
+
+    .slide-intent-box {
+      font-size: 0.88rem;
+      color: var(--text-sub);
+      background: rgba(0, 0, 0, 0.3);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border-left: 3px solid #f59e0b;
+      line-height: 1.45;
+      margin-bottom: 12px;
+    }
+
+    .slide-action-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+    .action-btn {
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-main);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .action-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    .action-btn.primary {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+    .action-btn.primary:hover {
+      background: #7dd3fc;
+    }
+
+    /* Nav Arrows */
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.88);
+      border: 2px solid var(--card-border);
+      color: #ffffff;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 50;
+      transition: all 0.2s;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    }
+    .nav-arrow:hover {
+      background: var(--primary);
+      color: #0f172a;
+      border-color: var(--primary);
+    }
+    .nav-arrow.left { left: -26px; }
+    .nav-arrow.right { right: -26px; }
+
+    /* HUD Bar */
+    .hud-bar {
+      position: absolute;
+      bottom: 26px;
+      width: 100%;
+      max-width: 1060px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+    }
+    .hud-progress {
+      position: absolute;
+      bottom: -10px;
+      left: 10px;
+      height: 4px;
+      background: var(--primary);
+      border-radius: 9999px;
+      transition: width 0.3s;
+    }
+    .hud-nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--card-border);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      backdrop-filter: blur(12px);
+    }
+    .hud-btn {
+      background: none;
+      border: none;
+      color: var(--text-sub);
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 8px;
+    }
+    .hud-btn:hover { color: var(--primary); }
+    .hud-counter {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #ffffff;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    /* Mode 1B: Gallery Grid View */
+    #galleryView {
+      display: none;
+      padding: 24px;
+      max-width: 1280px;
+      margin: 0 auto 100px auto;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .gallery-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    }
+    .gallery-card-top {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #000;
+    }
+    .gallery-card-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    .gallery-card:hover .gallery-card-top img {
+      transform: scale(1.04);
+    }
+    .gallery-play-btn {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      border: none;
+      border-radius: 50%;
+      color: #0f172a;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+    }
+    .gallery-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    /* ====================================================
+       TAB 2: 📊 슬라이드 만들기 (2Slides 인공지능 역사 협동 슬라이드관)
+       ==================================================== */
+    #tabSlides {
+      display: none;
+      padding: 30px 24px 120px 24px;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .section-hero {
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid rgba(56, 189, 248, 0.35);
+      border-radius: 24px;
+      padding: 24px 32px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 28px;
+      align-items: center;
+    }
+    .section-hero-img {
+      width: 320px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .slides-grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+      gap: 22px;
+    }
+    .slide-student-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    .slide-student-card:hover {
+      border-color: #38bdf8;
+      transform: translateY(-4px);
+    }
+    .slide-card-preview-thumb {
+      width: 100%;
+      height: 220px;
+      position: relative;
+      background: #000;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .slide-card-preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .slide-card-meta-wrap {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .slide-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .slide-qr-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 6px;
+      background: #ffffff;
+      padding: 2px;
+      border: 1px solid var(--card-border);
+    }
+
+    /* ====================================================
+       TAB 3: 🎨 AI윤리 포스터 만들기 (공익 캠페인 포스터관)
+       ==================================================== */
+    #tabEthics {
+      display: none;
+      padding: 30px 24px 120px 24px;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .ethics-charter-box {
+      background: linear-gradient(135deg, rgba(244, 63, 94, 0.15), rgba(15, 23, 42, 0.9));
+      border: 2px solid rgba(244, 63, 94, 0.4);
+      border-radius: 24px;
+      padding: 24px 32px;
+      margin-bottom: 28px;
+    }
+    .posters-grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 22px;
+    }
+    .poster-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.25s ease;
+    }
+    .poster-card:hover {
+      border-color: #f43f5e;
+      transform: translateY(-4px);
+    }
+    .poster-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1.414;
+      overflow: hidden;
+      background: #020617;
+      cursor: pointer;
+      position: relative;
+    }
+    .poster-img-wrap:hover img {
+      transform: scale(1.03);
+    }
+    .poster-badge-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid #ec4899;
+      color: #f472b6;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+    }
+    .p-analysis-box {
+      font-size: 0.88rem;
+      line-height: 1.45;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .p-analysis-lbl {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+    .p-analysis-text {
+      color: #e2e8f0;
+    }
+    .p-placeholder-box {
+      background: rgba(236, 72, 153, 0.12);
+      border: 1.5px dashed rgba(236, 72, 153, 0.5);
+      color: #f472b6;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .legacy-poster-img-wrap {
+      width: 100%;
+      height: 240px;
+      overflow: hidden;
+      background: #000;
+    }
+    .poster-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .poster-card-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    /* ====================================================
+       PERSISTENT BOTTOM AUDIO PLAYER BAR (All Tabs)
+       ==================================================== */
+    footer.audio-player-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: rgba(10, 15, 28, 0.96);
+      border-top: 1px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .player-thumb {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .player-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .player-track-info {
+      display: flex;
+      flex-direction: column;
+      width: 220px;
+      cursor: pointer;
+    }
+    .player-track-title {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .player-track-artist {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .audio-time-slider {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .time-seek {
+      flex: 1;
+      height: 5px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .time-txt {
+      font-size: 0.78rem;
+      font-family: monospace;
+      color: var(--text-muted);
+    }
+
+    .volume-ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 140px;
+    }
+    .vol-btn {
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+    .vol-slider {
+      width: 75px;
+      height: 4px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .vol-txt {
+      font-size: 0.75rem;
+      font-family: monospace;
+      color: var(--text-muted);
+      min-width: 32px;
+    }
+
+    .player-ctrls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ctrl-btn-mini {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--card-border);
+      color: #ffffff;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .ctrl-btn-mini:hover {
+      background: var(--primary);
+      color: #0f172a;
+    }
+    .play-pause-btn {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      border: none;
+      border-radius: 50%;
+      color: #0f172a;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+    }
+
+    /* Lyrics Modal */
+    .lyrics-modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lyrics-modal-overlay.open { display: flex; }
+    .lyrics-modal-card {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 28px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+      overflow: hidden;
+    }
+    .lyrics-modal-header {
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .lyrics-modal-body {
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      line-height: 1.8;
+      font-size: 1.05rem;
+    }
+
+    /* Settings Modal */
+    .settings-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .settings-overlay.open { display: flex; }
+    .settings-box {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 24px;
+      max-width: 460px;
+      width: 100%;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (max-width: 900px) {
+      .slide-card {
+        flex-direction: column;
+        height: auto;
+        max-height: none;
+      }
+      .slide-cover-col {
+        width: 100%;
+        min-width: 0;
+        border-right: none;
+        border-bottom: 1px solid var(--card-border);
+        padding: 20px;
+      }
+      .slide-stage {
+        height: auto;
+        min-height: 720px;
+      }
+      .volume-ctrl-group { display: none; }
+      .section-hero { flex-direction: column; }
+    }
+  
+    /* Active Playing Gallery Card Glow */
+    .gallery-card.playing {
+      border: 2.5px solid #38bdf8 !important;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.55), inset 0 0 12px rgba(56, 189, 248, 0.2) !important;
+      background: rgba(14, 165, 233, 0.08) !important;
+      transform: translateY(-4px) scale(1.015);
+    }
+    .gallery-card.playing.active-pulse {
+      animation: cardPlayingGlow 2.5s infinite alternate;
+    }
+    @keyframes cardPlayingGlow {
+      0% {
+        box-shadow: 0 0 15px rgba(56, 189, 248, 0.4), inset 0 0 8px rgba(56, 189, 248, 0.15);
+        border-color: #38bdf8;
+      }
+      100% {
+        box-shadow: 0 0 35px rgba(56, 189, 248, 0.8), inset 0 0 18px rgba(56, 189, 248, 0.35);
+        border-color: #7dd3fc;
+      }
+    }
+    .playing-live-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 9999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      z-index: 10;
+    }
+
+    /* Player Bottom Bar - Center Column & Real-Time Live Lyrics */
+    .player-center-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      gap: 3px;
+    }
+    .player-live-lyric {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #38bdf8;
+      min-height: 20px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      transition: all 0.2s;
+      padding: 0 8px;
+    }
+    .player-live-lyric:hover {
+      color: #fde047;
+    }
+    .lyric-icon {
+      font-size: 0.84rem;
+      opacity: 0.9;
+    }
+    .lyric-live-text {
+      text-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+    }
+
+  
+    /* V9-FIX: 슬라이드·포스터 원본 비율 유지, 카드 전체 클릭 */
+    .slide-card-preview-thumb { height:auto; aspect-ratio:1376/768; }
+    .slide-card-preview-thumb img { object-fit:contain; }
+    a.slide-student-card { color:inherit; text-decoration:none; cursor:pointer; }
+    .slide-open-hint { position:absolute; right:10px; bottom:10px; background:rgba(2,132,199,.92); color:#fff;
+                       font-size:.78rem; font-weight:800; padding:4px 10px; border-radius:8px; }
+    .slide-open-btn { display:flex; width:100%; justify-content:center; font-size:.88rem; }
+    .poster-img-wrap img { object-fit:contain; }
+    .p-msg-box { font-size:.86rem; line-height:1.45; border-radius:8px; padding:8px 12px; margin-top:auto; }
+    .p-msg-lbl { font-size:.76rem; font-weight:800; margin-bottom:2px; }
+</style>
+  <style id="responsive-grid">
+    /* RESPONSIVE-GRID */
+    /* 화면 폭·방향에 따라 열 수를 최대한 늘림. 표지 1:1, 슬라이드 16:9, 포스터 A4 비율은 유지 */
+    #galleryView, #tabSlides, #tabEthics {
+      max-width: none; width: 100%; box-sizing: border-box;
+      padding-left: clamp(10px, 2vw, 36px); padding-right: clamp(10px, 2vw, 36px);
+    }
+    .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 14vw, 250px), 1fr)); gap: clamp(10px, 1.2vw, 20px); }
+    .slides-grid-container { grid-template-columns: repeat(auto-fill, minmax(clamp(260px, 21vw, 380px), 1fr)); gap: clamp(12px, 1.3vw, 22px); }
+    .posters-grid-container { grid-template-columns: repeat(auto-fill, minmax(clamp(165px, 16vw, 300px), 1fr)); gap: clamp(10px, 1.2vw, 22px); }
+    .gallery-card-body .action-btn { white-space: nowrap; }
+
+    /* 가로로 넓고 세로가 낮은 화면(가로 모드 태블릿·노트북): 카드 높이를 줄여 한 화면에 더 많이 */
+    @media (orientation: landscape) and (max-height: 820px) {
+      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 12vw, 220px), 1fr)); }
+      .posters-grid-container { grid-template-columns: repeat(auto-fill, minmax(clamp(160px, 14vw, 260px), 1fr)); }
+    }
+
+    /* 좁은 화면(휴대폰 세로): 음악·포스터 2열, 글자와 여백 축소 */
+    @media (max-width: 600px) {
+      .gallery-card-body, .poster-card-body { padding: 10px; gap: 6px; font-size: 0.86rem; }
+      .gallery-card-body h3, .gallery-card-body [class*="title"] { font-size: 0.98rem; }
+      .gallery-card-body .action-btn { padding: 8px 6px; font-size: 0.8rem; }
+      .gallery-card-body > div:last-child { gap: 6px; }
+      .gallery-play-btn { width: 38px; height: 38px; font-size: 1.1rem; bottom: 8px; right: 8px; }
+      .poster-card-body .p-analysis-box { display: none; }
+      .poster-card-body > div { font-size: 0.8rem !important; }
+      .poster-card-body > div:first-child span:first-child { font-size: 0.95rem !important; }
+      .slide-card-meta-wrap { padding: 12px 14px; }
+      .section-hero, .ethics-charter-box { padding: 16px; }
+    }
+    /* 휴대폰 세로: 머리말·탭 압축 */
+    @media (max-width: 600px) {
+      .global-nav { padding-top: 8px !important; padding-bottom: 8px !important; }
+      .nav-title { font-size: 0.95rem !important; }
+      #viewLabel { display: none; }
+      nav.master-tabs-bar { padding: 8px 10px; gap: 8px; }
+      .master-tab { padding: 8px 12px; font-size: 0.88rem; gap: 6px; }
+      .master-tab .tab-badge { display: none; }
+      .sub-filter-bar { padding: 8px 10px; }
+      .nav-badge { font-size: 0.7rem !important; padding: 4px 8px !important; white-space: nowrap; }
+      .nav-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .nav-brand { min-width: 0; flex: 1; }
+      .nav-actions { gap: 6px !important; flex-shrink: 0; }
+      .nav-actions .action-btn, .nav-actions .icon-btn { white-space: nowrap; padding: 6px 8px !important; }
+      #autoPlayBtn { font-size: 0 !important; }
+      #autoPlayBtn::before { content: "⏯"; font-size: 1rem; }
+      .audio-player-bar { gap: 8px !important; padding-left: 10px !important; padding-right: 10px !important; }
+      .player-track-info { min-width: 0; flex: 1; }
+      .player-center-column .time-txt, .player-live-lyric { display: none !important; }
+      .player-center-column { flex: 0 0 72px !important; min-width: 0 !important; }
+      .player-ctrls { flex-shrink: 0; gap: 6px !important; }
+    }
+    /* 가로로 눕힌 휴대폰(세로 높이 520px 이하): 머리말·탭은 스크롤과 함께 올라가게, 재생바 압축 */
+    @media (orientation: landscape) and (max-height: 520px) {
+      .global-nav, nav.master-tabs-bar { position: static !important; }
+      .global-nav { padding-top: 6px !important; padding-bottom: 6px !important; }
+      nav.master-tabs-bar { padding: 6px 12px; }
+      .master-tab { padding: 6px 14px; font-size: 0.9rem; }
+      .audio-player-bar { padding-top: 4px !important; padding-bottom: 4px !important; }
+      .gallery-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+      .posters-grid-container { grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); }
+      .slides-grid-container { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Global Header -->
+  <header class="global-nav">
+    <div class="nav-brand" onclick="jumpToCurrentPlayingSlide()">
+      <span class="nav-badge">2026 옥길중학교</span>
+      <span class="nav-title">인공지능 메이킹반 학기말 전시회</span>
+    </div>
+
+    <div class="nav-actions">
+      <!-- Slider / Gallery Toggle for Tab 1 -->
+      <button class="action-btn" id="viewToggleBtn" onclick="toggleMusicView()" style="font-size: 0.85rem; padding: 6px 14px;">
+        <span id="viewIcon">▤</span>
+        <span id="viewLabel">슬라이더 뷰로 보기</span>
+      </button>
+
+      <!-- Auto Play Timer -->
+      <button class="action-btn" id="autoPlayBtn" onclick="toggleAutoPlay()" style="font-size: 0.85rem; padding: 6px 14px;">
+        ⏱️ 자동 넘김
+      </button>
+
+      <!-- Fullscreen & Settings -->
+      <button class="icon-btn" onclick="toggleFullscreen()" title="전체화면 토글">⛶</button>
+      <button class="icon-btn" onclick="openSettings()" title="환경설정">⚙️</button>
+    </div>
+  </header>
+
+  <!-- 3 MASTER TABS -->
+  <nav class="master-tabs-bar">
+    <button class="master-tab active" id="tabBtnMusic" onclick="switchMasterTab('music')">
+      <span>🎵 음악 만들기</span>
+      <span class="tab-badge">18곡 전곡</span>
+    </button>
+    <button class="master-tab" id="tabBtnSlides" onclick="switchMasterTab('slides')">
+      <span>📊 슬라이드 만들기</span>
+      <span class="tab-badge">2Slides 1쪽</span>
+    </button>
+    <button class="master-tab" id="tabBtnEthics" onclick="switchMasterTab('ethics')">
+      <span>🎨 AI윤리 포스터 만들기</span>
+      <span class="tab-badge">20인 전원 수록</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 1: 🎵 음악 만들기 (AI 사운드 & 멀티모달 창작관) -->
+  <!-- ========================================================================= -->
+  <section id="tabMusic">
+    <!-- Genre Filter Pills -->
+    <div class="sub-filter-bar">
+      <button class="filter-pill active" onclick="filterMusicGenre('all', this)">전체보기 (18)</button>
+      <button class="filter-pill" onclick="filterMusicGenre('rock', this)">🎸 락 & 하이퍼팝 (4)</button>
+      <button class="filter-pill" onclick="filterMusicGenre('synth', this)">🎹 신스웨이브 & 댄스 (4)</button>
+      <button class="filter-pill" onclick="filterMusicGenre('lofi', this)">☕ 로파이 & 어쿠스틱 & 피아노 (5)</button>
+      <button class="filter-pill" onclick="filterMusicGenre('cinematic', this)">🎬 시네마틱 & 감성 팝 (5)</button>
+    </div>
+
+    <!-- Mode 1A: Slider View -->
+    <div id="sliderView" style="display: none;">
+      <button class="nav-arrow left" onclick="changeSlide(-1)" title="이전 곡 (왼쪽 화살표 키)">◀</button>
+      <button class="nav-arrow right" onclick="changeSlide(1)" title="다음 곡 (오른쪽 화살표 키)">▶</button>
+
+      <div class="slide-stage" id="slideStage"></div>
+
+      <!-- HUD Bar -->
+      <div class="hud-bar">
+        <div class="hud-progress" id="hudProgress" style="width: 10%;"></div>
+        <div class="hud-nav-btns">
+          <button class="hud-btn" onclick="changeSlide(-1)">◀ 이전</button>
+          <div class="hud-counter" id="hudCounter">01 / 18</div>
+          <button class="hud-btn" onclick="changeSlide(1)">다음 ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mode 1B: Gallery View -->
+    <div id="galleryView" style="display: block;">
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 2: 📊 슬라이드 만들기 (2Slides 인공지능 역사 협동 슬라이드관) -->
+  <!-- ========================================================================= -->
+  <section id="tabSlides">
+    <div class="section-hero">
+      <img src="images/2slides/slide_page_1.jpg" alt="2Slides 발표관" class="section-hero-img">
+      <div>
+        <div style="font-size: 0.85rem; font-weight: 800; color: #38bdf8; margin-bottom: 4px;">2Slides AI COOPERATIVE PROJECT</div>
+        <h2 style="font-size: 1.8rem; font-weight: 900; color: #ffffff; margin-bottom: 8px;">인공지능 역사 & 발전 과정 협동 슬라이드 발표관</h2>
+        <p style="font-size: 1rem; color: var(--text-sub); line-height: 1.5;">
+          부원 12명이 생성형 AI 슬라이드 저작 도구 <b>2Slides.com</b>을 활용하여 튜링 기계부터 AGI까지 직접 연구하고 제작한 발표 자료입니다.<br>
+          각 학생의 <b>실제 슬라이드 1쪽 캡처 이미지</b>와 <b>온라인 바로보기 QR 코드</b>를 함께 탑재하였습니다.
+        </p>
+      </div>
+    </div>
+
+    <div class="slides-grid-container" id="slidesGrid"></div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- TAB 3: 🎨 AI윤리 포스터 만들기 (공익 캠페인 포스터관) -->
+  <!-- ========================================================================= -->
+  <section id="tabEthics">
+    <div class="ethics-charter-box">
+      <div style="font-size: 0.85rem; font-weight: 800; color: #f43f5e; margin-bottom: 4px;">AI ETHICS CHARTER & PUBLIC CAMPAIGN</div>
+      <h2 style="font-size: 1.8rem; font-weight: 900; color: #ffffff; margin-bottom: 12px;">옥길중 인공지능 윤리 헌장 & 학생 공익 포스터 갤러리</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px;">
+        <div style="background: rgba(0,0,0,0.3); padding: 12px 16px; border-radius: 12px; border-left: 3px solid #38bdf8;">
+          <h4 style="font-size: 1.05rem; font-weight: 900; color: #38bdf8;">1. 투명성과 출처 표기</h4>
+          <p style="font-size: 0.85rem; color: #cbd5e1;">생성형 AI 산출물에는 워터마크와 프롬프트를 명시하여 대중의 신뢰를 확보합니다.</p>
+        </div>
+        <div style="background: rgba(0,0,0,0.3); padding: 12px 16px; border-radius: 12px; border-left: 3px solid #f43f5e;">
+          <h4 style="font-size: 1.05rem; font-weight: 900; color: #f43f5e;">2. 공정성과 차별 차단</h4>
+          <p style="font-size: 0.85rem; color: #cbd5e1;">데이터 편향으로 인한 차별을 방지하고 모두가 안전하게 사용하는 AI를 지향합니다.</p>
+        </div>
+        <div style="background: rgba(0,0,0,0.3); padding: 12px 16px; border-radius: 12px; border-left: 3px solid #10b981;">
+          <h4 style="font-size: 1.05rem; font-weight: 900; color: #10b981;">3. 인간 존엄과 최종 책임</h4>
+          <p style="font-size: 0.85rem; color: #cbd5e1;">AI는 인간의 창의성을 돕는 조력자이며, 생명과 안전의 최종 판단은 인간이 가집니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 1.4rem; font-weight: 900; margin-bottom: 16px; display: flex; align-items: center; gap: 10px;">
+      <span>🎨 부원 창작 공익 캠페인 포스터 (20인 전원 수록 & 팩트체크)</span>
+    </h3>
+        <!-- Topic Filter Pills for Ethics Posters -->
+    <div class="sub-filter-bar" style="margin-bottom: 20px; background: rgba(244, 63, 94, 0.08); border-color: rgba(244, 63, 94, 0.25); border-radius: 12px;">
+      <button class="filter-pill active" onclick="filterEthicsCategory('all', this)" style="border-color: #f43f5e;">전체 포스터 (20)</button>
+      <button class="filter-pill" onclick="filterEthicsCategory('factcheck', this)">🔍 허위정보·팩트체크 (6)</button>
+      <button class="filter-pill" onclick="filterEthicsCategory('deepfake', this)">⚖️ 딥페이크·성범죄근절 (2)</button>
+      <button class="filter-pill" onclick="filterEthicsCategory('privacy', this)">🔒 개인정보·초상권보호 (4)</button>
+      <button class="filter-pill" onclick="filterEthicsCategory('ethics', this)">📚 AI과의존·학습윤리 (5)</button>
+      <button class="filter-pill" onclick="filterEthicsCategory('copyright', this)">🤝 저작권·상생창작 (3)</button>
+    </div>
+    <div class="posters-grid-container" id="postersGrid"></div>
+  </section>
+
+  <!-- ========================================================================= -->
+  <!-- PERSISTENT BOTTOM AUDIO PLAYER BAR (Across All 3 Tabs!) -->
+  <!-- ========================================================================= -->
+  <footer class="audio-player-bar">
+    <div class="player-thumb" onclick="jumpToCurrentPlayingSlide()" title="재생 중인 슬라이드로 이동">
+      <img id="playerCover" src="images/cover_31015.jpg" alt="Cover">
+    </div>
+    <div class="player-track-info" onclick="jumpToCurrentPlayingSlide()" title="재생 중인 슬라이드로 이동">
+      <div class="player-track-title" id="playerTitle">나만의 스텝으로</div>
+      <div class="player-track-artist" id="playerArtist">31015 이채원 • Energetic Punk Rock</div>
+    </div>
+
+    <!-- Center Column: Seek Gauge + Real-Time Live Lyrics Directly Below Gauge -->
+    <div class="player-center-column">
+      <div class="audio-time-slider">
+        <span class="time-txt" id="curTime">0:00</span>
+        <input type="range" class="time-seek" id="timeSeek" min="0" max="100" value="0" oninput="seekAudio(this.value)">
+        <span class="time-txt" id="totalTime">0:00</span>
+      </div>
+      <div class="player-live-lyric" id="playerLiveLyric" onclick="openLyricsForCurrentTrack()" title="클릭하여 가사 전문 열람">
+        <span class="lyric-icon" id="liveLyricIcon">🎙️</span>
+        <span class="lyric-live-text" id="liveLyricText">음악을 재생하면 실시간 가사가 표시됩니다.</span>
+      </div>
+    </div>
+
+    <!-- Full Volume Widget -->
+    <div class="volume-ctrl-group">
+      <button class="vol-btn" id="volBtn" onclick="toggleMute()" title="음소거 토글 (단축키: M)">🔊</button>
+      <input type="range" class="vol-slider" id="volSlider" min="0" max="1" step="0.02" value="0.8" oninput="setVolume(this.value)" title="음량 조절 (단축키: 위/아래 화살표)">
+      <span class="vol-txt" id="volTxt">80%</span>
+    </div>
+
+    <div class="player-ctrls">
+      <button class="ctrl-btn-mini" onclick="changeSlide(-1)" title="이전 곡 재생 (왼쪽 화살표)">⏮</button>
+      <button class="play-pause-btn" id="playPauseBtn" onclick="togglePlayPause()" title="재생 / 일시정지 (스페이스바)">▶</button>
+      <button class="ctrl-btn-mini" onclick="changeSlide(1)" title="다음 곡 재생 (오른쪽 화살표)">⏭</button>
+    </div>
+    <audio id="mainAudio" preload="metadata"></audio>
+  </footer>
+
+  <!-- 📜 Full Synced Lyrics Modal -->
+  <div class="lyrics-modal-overlay" id="lyricsModal" onclick="closeLyricsOnBack(event)">
+    <div class="lyrics-modal-card">
+      <div class="lyrics-modal-header">
+        <div>
+          <h3 style="font-size: 1.25rem; font-weight: 900;" id="modalLyricsTitle">가사 전문</h3>
+          <span style="font-size: 0.85rem; color: var(--primary);" id="modalLyricsSub">실시간 음성 연동</span>
+        </div>
+        <button class="icon-btn" onclick="closeLyrics()">&times;</button>
+      </div>
+      <div class="lyrics-modal-body" id="modalLyricsBody"></div>
+    </div>
+  </div>
+
+  <!-- ⚙️ Integrated Settings Modal -->
+  <div class="settings-overlay" id="settingsModal" onclick="closeSettingsOnBack(event)">
+    <div class="settings-box">
+      <div class="settings-header" style="display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="font-size: 1.2rem; font-weight: 900;">⚙️ 전시관 통합 환경설정</h3>
+        <button class="icon-btn" onclick="closeSettings()">&times;</button>
+      </div>
+
+      <!-- Font Size Slider -->
+      <div>
+        <label style="font-size: 0.95rem; font-weight: 800; display: block; margin-bottom: 8px;">
+          글자 크기 조절: <span id="fontScaleVal" style="color: var(--primary);">100%</span>
+        </label>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <button class="action-btn" onclick="adjustFont(-0.1)" style="padding: 6px 12px;">가-</button>
+          <input type="range" id="fontSlider" min="0.8" max="1.5" step="0.05" value="1.0" oninput="updateFontScale(this.value)" style="flex: 1; accent-color: var(--primary);">
+          <button class="action-btn" onclick="adjustFont(0.1)" style="padding: 6px 12px;">가+</button>
+        </div>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div>
+        <label style="font-size: 0.95rem; font-weight: 800; display: block; margin-bottom: 8px;">테마 설정</label>
+        <div style="display: flex; gap: 10px;">
+          <button class="action-btn primary" id="themeDark" onclick="setTheme('dark')" style="flex: 1; justify-content: center;">다크 (기본)</button>
+          <button class="action-btn" id="themeCyber" onclick="setTheme('cyber')" style="flex: 1; justify-content: center;">사이버네온</button>
+          <button class="action-btn" id="themeLight" onclick="setTheme('light')" style="flex: 1; justify-content: center;">라이트</button>
+        </div>
+      </div>
+
+      <!-- Volume Preset -->
+      <div>
+        <label style="font-size: 0.95rem; font-weight: 800; display: block; margin-bottom: 8px;">기본 음량 설정</label>
+        <input type="range" id="modalVolSlider" min="0" max="1" step="0.05" value="0.8" oninput="setVolume(this.value)" style="width: 100%; accent-color: var(--primary);">
+        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">
+          <span>음소거</span>
+          <span id="modalVolVal">80%</span>
+          <span>최대</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT APP LOGIC -->
+  <script>
+    const trackList = [
+    {
+        "id": "31015",
+        "name": "31015 이채원",
+        "title": "나만의 스텝으로",
+        "genre": "Energetic Punk Rock",
+        "category": "rock",
+        "cat_name": "🎸 락 & 하이퍼팝",
+        "audio": "audio/31015 이채원-나만의 스텝으로.mp3",
+        "cover": "images/cover_31015.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "시끄러운 알람 소리에 눈을 뜨고"
+            },
+            {
+                "time": 4,
+                "text": "지옥철에 몸을 싣고 회색 도시 속 하루"
+            },
+            {
+                "time": 9,
+                "text": "하지만 오늘만큼은 다르게 살고 말겠어!"
+            },
+            {
+                "time": 14,
+                "text": "나만의 스텝으로 당차게 걸어가!"
+            },
+            {
+                "time": 19,
+                "text": "세상이 정해준 길 대신 내 길을 달릴 거야"
+            },
+            {
+                "time": 24,
+                "text": "터질 듯한 기타 소리에 맞춰 힘차게 외쳐봐!"
+            }
+        ],
+        "intent": "매일 똑같은 지루한 일상과 꽉 막힌 만원 버스를 벗어나 세상이 정해준 길 대신 당차게 내 길을 달리는 청소년의 해방감과 에너지를 폭발적인 샤우팅으로 표현.",
+        "is_instrumental": false
+    },
+    {
+        "id": "30502",
+        "name": "30502 구다우",
+        "title": "가방 메고 Go Home",
+        "genre": "Rage Pop / Hi-Energy",
+        "category": "rock",
+        "cat_name": "🎸 락 & 하이퍼팝",
+        "audio": "audio/가방_메고_Go_Home_.mp3",
+        "cover": "images/cover_30502.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "학교 종이 땡땡땡 기다리던 하교 시간!"
+            },
+            {
+                "time": 4,
+                "text": "가방 메고 Go Home! 안전하게 조심히 가!"
+            },
+            {
+                "time": 10,
+                "text": "멋쟁이 우리 친구들 교실 정리 매너 있게"
+            },
+            {
+                "time": 16,
+                "text": "엄마 아빠께 연락하고 문자 하나 띡 보내고 출발해~"
+            },
+            {
+                "time": 22,
+                "text": "오늘 하루도 우린 갓생 살았잖아, 내일 또 신나게 만나자!"
+            }
+        ],
+        "intent": "기다리던 방과 후 하교 시간의 유쾌하고 폭발적인 해방감을 위트 있는 하이퍼팝 비트로 생생하게 구현.",
+        "is_instrumental": false
+    },
+    {
+        "id": "30721",
+        "name": "30721 이진우",
+        "title": "가방을 던져",
+        "genre": "Teen Pop Punk",
+        "category": "rock",
+        "cat_name": "🎸 락 & 하이퍼팝",
+        "audio": "audio/30721_이진우_가방을_던져.mp3",
+        "cover": "images/cover_30721.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "아 드디어 종이 울렸다! 학교 끝났다!"
+            },
+            {
+                "time": 5,
+                "text": "이제 집에 가서 신나게 놀 수 있어요!"
+            },
+            {
+                "time": 11,
+                "text": "가방을 집어던져, 저 멀리 날려버려!"
+            },
+            {
+                "time": 17,
+                "text": "지금 이 순간만큼은 자유로운 락스타"
+            },
+            {
+                "time": 22,
+                "text": "누구도 날 막을 수 없어, 신나게 소리 질러!"
+            }
+        ],
+        "intent": "주말 종소리가 울리는 순간 가방을 던지고 친구들과 자유를 만끽하는 중학생의 솔직하고 유쾌한 일상 표현.",
+        "is_instrumental": false
+    },
+    {
+        "id": "30631",
+        "name": "30631 황인환",
+        "title": "마지막 종소리",
+        "genre": "Alternative Rock",
+        "category": "rock",
+        "cat_name": "🎸 락 & 하이퍼팝",
+        "audio": "audio/마지막_종소리_30631황인환.mp3",
+        "cover": "images/art_30308_doyoon.png",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "마지막 종소리가 울려 퍼져"
+            },
+            {
+                "time": 4,
+                "text": "가벼워진 발걸음 구름 위를 걷는 듯"
+            },
+            {
+                "time": 9,
+                "text": "시작된 Freedom! 빛나는 Vacation"
+            },
+            {
+                "time": 15,
+                "text": "우리만의 여름 스토리 Now Loading"
+            },
+            {
+                "time": 20,
+                "text": "하늘을 봐, Dazzling Blue! 멋진 날들이 우릴 기다려"
+            },
+            {
+                "time": 25,
+                "text": "Ready Get Set Go! Freedom Summer Let's go!"
+            }
+        ],
+        "intent": "수업 종료와 함께 터져 나오는 기쁨을 드라이브감 넘치는 얼터너티브 락 비트로 표현.",
+        "is_instrumental": false
+    },
+    {
+        "id": "30908",
+        "name": "30908 백유빈",
+        "title": "엑셀을 밟아",
+        "genre": "Synth Pop / Driving Wave",
+        "category": "synth",
+        "cat_name": "🎹 신스웨이브 & 댄스",
+        "audio": "audio/30908백유빈-엑셀을_밟아.mp3",
+        "cover": "images/cover_30908.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "🎵 (질주감 넘치는 신스웨이브 인트로)"
+            },
+            {
+                "time": 3,
+                "text": "창밖의 도시가 꿈을 꾸는 듯"
+            },
+            {
+                "time": 7,
+                "text": "졸음은 이제 모두 날려버려!"
+            },
+            {
+                "time": 11,
+                "text": "네온빛 파도 속을 가로질러"
+            },
+            {
+                "time": 14,
+                "text": "엑셀을 밟아 Feel the light!"
+            },
+            {
+                "time": 18,
+                "text": "리듬에 맞춰 Drive! 리듬에 맞춰 Drive!"
+            }
+        ],
+        "intent": "자율주행 기술과 AI의 빠른 발전 속도를 청소년들의 거침없는 꿈과 질주에 비유하여 질주감 넘치는 신스웨이브 비트로 작곡.",
+        "is_instrumental": false,
+        "full_lyrics": "(도입부 - 감각적인 신스팝 비트)\n창밖의 도시가 꿈을 꾸는 듯\n졸음은 이제 모두 날려버려!\n네온빛 파도 속을 가로질러\n\n(후렴구 - 청량하고 시원한 보컬)\n엑셀을 밟아 Feel the light!\n리듬에 맞춰 Drive!\n리듬에 맞춰 Drive!"
+    },
+    {
+        "id": "30526",
+        "name": "30526 장주원",
+        "title": "심장이 터질 듯",
+        "genre": "Dance EDM / Electro House",
+        "category": "synth",
+        "cat_name": "🎹 신스웨이브 & 댄스",
+        "audio": "audio/30526장주원심장이_터질_듯 (1).mp3",
+        "cover": "images/cover_30526.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "트랙 위를 달려와! 하나 된 우리만의 색깔"
+            },
+            {
+                "time": 6,
+                "text": "넘어져도 괜찮아, 헤이! 찬란한 이 순간을 믿어봐"
+            },
+            {
+                "time": 13,
+                "text": "심장이 터질 듯 소리쳐, 우린 빛날 테니까!"
+            },
+            {
+                "time": 20,
+                "text": "푸른 하늘 아래 와! 멈추지 말고 뛰어올라"
+            },
+            {
+                "time": 25,
+                "text": "우리가 주인공인 세상, 우린 빛날 테니까!"
+            }
+        ],
+        "intent": "메이킹 활동에 몰입하며 느낀 짜릿한 성취감을 심장 박동처럼 강렬한 일렉트로닉 댄스 드롭으로 완성.",
+        "is_instrumental": false
+    },
+    {
+        "id": "30729",
+        "name": "30729 하승현",
+        "title": "오늘의 첫 발걸음",
+        "genre": "Future Bass / Melodic EDM",
+        "category": "synth",
+        "cat_name": "🎹 신스웨이브 & 댄스",
+        "audio": "audio/오늘의_첫_발걸음_30729하승현.mp3",
+        "cover": "images/art_30721_jinwoo.png",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "Hey! 빛나는 새내기들 떨리는 발걸음 이제 시작이야"
+            },
+            {
+                "time": 7,
+                "text": "우리 학교에서 꿈을 펼쳐봐, 환영해 얘들아"
+            },
+            {
+                "time": 14,
+                "text": "가장 멋진 우리 학교 모두 함께 만들어 가"
+            },
+            {
+                "time": 21,
+                "text": "기분 좋은 예감으로 가득 채운 나의 발걸음"
+            },
+            {
+                "time": 26,
+                "text": "자 힘차게 외쳐봐, 우리 학교 최고!"
+            }
+        ],
+        "intent": "인간과 인공지능이 서로의 한계를 채우며 상생해 나가는 희망찬 조화를 세련된 퓨처베이스 사운드로 형상화.",
+        "is_instrumental": false
+    },
+    {
+        "id": "30806",
+        "name": "30806 김민",
+        "title": "아주 힘내라",
+        "genre": "K-Pop Dance EDM",
+        "category": "synth",
+        "cat_name": "🎹 신스웨이브 & 댄스",
+        "audio": "audio/아주 힘내라 30806김민.mp3",
+        "cover": "images/art_30104_minjun.png",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "이 순간을 느껴봐, 너의 모든 노력은 빛나고 있어"
+            },
+            {
+                "time": 7,
+                "text": "마음속의 평온이 널 이끌 거야"
+            },
+            {
+                "time": 14,
+                "text": "자신을 믿어, 넌 이미 충분해"
+            },
+            {
+                "time": 20,
+                "text": "아주 힘내라! 두 주먹 불끈 쥐고 외쳐봐"
+            },
+            {
+                "time": 25,
+                "text": "온 마음 다해 널 응원할게, 파이팅!"
+            }
+        ],
+        "intent": "지친 일상에 유쾌하고 파워풀한 에너지를 불어넣는 응원 댄스 트랙.",
+        "is_instrumental": false
+    },
+    {
+        "id": "30104",
+        "name": "30104 김민준",
+        "title": "waiting for the bloom",
+        "genre": "Lo-Fi Acoustic / Piano",
+        "category": "lofi",
+        "cat_name": "☕ 로파이 & 어쿠스틱",
+        "audio": "audio/30104김민준 waiting for the bloom.mp3",
+        "cover": "images/cover_30104.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "🎹 [순수 연주곡] 서정적인 로파이 칠(Lofi Chill) 힐링 멜로디"
+            },
+            {
+                "time": 8,
+                "text": "🌱 작은 씨앗이 조용히 숨 쉬며 계절을 건너가는 평온함"
+            },
+            {
+                "time": 18,
+                "text": "🌸 따스한 피아노 선율과 로파이 비트의 감성 조화"
+            },
+            {
+                "time": 25,
+                "text": "✨ 눈부시게 피어날 내일을 기다리는 설렘 (보컬 없음)"
+            }
+        ],
+        "intent": "메이킹 프로젝트 과정에서 겪는 수많은 시행착오와 고민을 극복하는 과정을 차분한 어쿠스틱 기타와 서정적 보컬로 작곡.",
+        "is_instrumental": true,
+        "full_lyrics": "[ 🎹 순수 연주곡 (Instrumental) ]\n\n본 곡은 보컬(가사)이 없는 순수 로파이 팝(Lofi Pop) 힐링 연주곡입니다.\n꽃이 피어나기를 기다리는 차분하고 설레는 마음을 서정적인 멜로디와 로파이 비트 선율에 담았습니다."
+    },
+    {
+        "id": "30107",
+        "name": "30107 남희승",
+        "title": "어제보다 따뜻한",
+        "genre": "Acoustic Pop Ballad",
+        "category": "lofi",
+        "cat_name": "☕ 로파이 & 어쿠스틱",
+        "audio": "audio/어제보다_따뜻한_30107남희승.mp3",
+        "cover": "images/cover_30107.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "복잡한 생각은 모두 내려놓고"
+            },
+            {
+                "time": 7,
+                "text": "밤하늘 별처럼 편히 눈을 감아요"
+            },
+            {
+                "time": 14,
+                "text": "어제보다 더 따뜻한 꿈을 꾸길"
+            },
+            {
+                "time": 21,
+                "text": "서로를 감싸주는 포근한 온기가 되어"
+            },
+            {
+                "time": 26,
+                "text": "잘 자요, 소중한 그대"
+            }
+        ],
+        "intent": "포근한 어쿠스틱 선율로 듣는 이에게 온기와 힐링을 건네는 따뜻한 자장가.",
+        "is_instrumental": false
+    },
+    {
+        "id": "30205",
+        "name": "30205 김예림",
+        "title": "내일의 풍경",
+        "genre": "Lofi Chillhop / Cozy Jazz",
+        "category": "lofi",
+        "cat_name": "☕ 로파이 & 어쿠스틱",
+        "audio": "audio/내일의_풍경_30205김예림.mp3",
+        "cover": "images/cover_30205.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "교실 창가에 내려앉던 오후의 조각들"
+            },
+            {
+                "time": 5,
+                "text": "서툴게 나누던 인사와 그늘진 온도"
+            },
+            {
+                "time": 10,
+                "text": "옥길의 바람을 등지고 이제는 건네"
+            },
+            {
+                "time": 15,
+                "text": "우리가 써내려간 시간 그 너머로"
+            },
+            {
+                "time": 20,
+                "text": "눈부신 계절은 다시 또 오고, 새롭게 그릴 거야"
+            },
+            {
+                "time": 25,
+                "text": "내일의 풍경은 영원히 빛날 테니까"
+            }
+        ],
+        "intent": "방과 후 노을이 스며드는 텅 빈 교실에서 혼자만의 생각을 정리하는 아늑하고 따뜻한 여운을 로우파이 재즈 힙합으로 담아냄.",
+        "is_instrumental": false
+    },
+    {
+        "id": "30308",
+        "name": "30308 박도윤",
+        "title": "파란 내일",
+        "genre": "City Pop / Warm Breeze",
+        "category": "lofi",
+        "cat_name": "☕ 로파이 & 어쿠스틱",
+        "audio": "audio/파란_내일30308박도윤.mp3",
+        "cover": "images/cover_30308.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "창문 너머 빛이 부서져, 가벼운 발걸음 리듬에 맞춰"
+            },
+            {
+                "time": 6,
+                "text": "숨겨둔 꿈을 가방에 넣고 힘찬 발걸음 크게 걸어가"
+            },
+            {
+                "time": 13,
+                "text": "파란 하늘 너머 빛나는 내일, 다시 힘껏 달려보자"
+            },
+            {
+                "time": 20,
+                "text": "O-N-E-D-O-Y-T! 망설이지 말고 꿈을 펼쳐봐"
+            },
+            {
+                "time": 25,
+                "text": "Let's go! 푸른빛 가득한 우리의 미래로"
+            }
+        ],
+        "intent": "학업 스트레스를 잊고 파란 하늘 아래 자전거를 달리며 느끼는 청량한 시티팝 감성.",
+        "is_instrumental": false
+    },
+    {
+        "id": "30320",
+        "name": "30320 이서준",
+        "title": "Open Glass Atrium",
+        "genre": "Electro Ambient / Wave",
+        "category": "lofi",
+        "cat_name": "☕ 로파이 & 어쿠스틱",
+        "audio": "audio/Open_Glass_Atrium_30320이서준.mp3",
+        "cover": "images/cover_30320.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "🎹 [순수 연주곡] 미래지향적 일렉트로 앰비언트 사운드스케이프"
+            },
+            {
+                "time": 8,
+                "text": "✨ 높은 통유리 천장에 쏟아지는 햇살의 현대적 공간감"
+            },
+            {
+                "time": 18,
+                "text": "🌌 몽환적인 신디사이저 패드와 일렉트로닉 웨이브의 조화"
+            },
+            {
+                "time": 28,
+                "text": "💫 알고리즘의 꿈을 형상화한 사운드 아트 (보컬 없음)"
+            }
+        ],
+        "intent": "단순 연산을 넘어 인간의 창의성을 돕는 인공지능의 진화 과정을 섬세한 일렉트로 앰비언트 비트로 전개.",
+        "is_instrumental": true,
+        "full_lyrics": "[ 🎹 순수 연주곡 (Instrumental) ]\n\n본 곡은 보컬(가사)이 없는 순수 일렉트로닉 앰비언트 연주곡입니다.\n높은 통유리 천장의 개방감과 투명한 현대 건축 공간을 몽환적인 신디사이저 패드로 표현하여 인공지능 알고리즘의 꿈을 형상화했습니다."
+    },
+    {
+        "id": "31025",
+        "name": "31025 한예은",
+        "title": "눈부신 하루를 향해",
+        "genre": "Dream Pop / Soft R&B",
+        "category": "cinematic",
+        "cat_name": "🎬 시네마틱 & 감성 팝",
+        "audio": "audio/31025한예은 눈부신 하루를 향해.mp4",
+        "cover": "images/cover_31025.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "🎬 [시네마틱 영상 BGM] 멀티모달 미디어 배경 연주곡"
+            },
+            {
+                "time": 8,
+                "text": "✨ 시각과 청각을 깨우는 역동적인 신스 비트와 공간감"
+            },
+            {
+                "time": 18,
+                "text": "🌅 어두운 터널을 지나 눈부신 하루를 향해 달리는 에너지"
+            },
+            {
+                "time": 25,
+                "text": "🌟 감각적인 영상과 함께 완성된 미디어 작품 (보컬 없음)"
+            }
+        ],
+        "intent": "새벽 감성 속에서 나 자신과 마주하며 스스로를 격려하는 따스한 위로를 감성적인 드림팝 사운드로 구현.",
+        "is_instrumental": true,
+        "full_lyrics": "[ 🎬 시네마틱 영상 BGM (Instrumental) ]\n\n본 작품은 영상과 함께 감상하는 순수 시네마틱 BGM 연주곡입니다.\n희망찬 내일을 향해 거침없이 달려가는 학생들의 역동적인 에너지를 감각적인 영상과 웅장한 신스 비트로 결합했습니다."
+    },
+    {
+        "id": "30420",
+        "name": "30420 이시우",
+        "title": "집가는나",
+        "genre": "Indie Folk / Warm Breeze",
+        "category": "cinematic",
+        "cat_name": "🎬 시네마틱 & 감성 팝",
+        "audio": "audio/집가는나30420이시우.mp3",
+        "cover": "images/cover_30420.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "후후후 드디어 학교 끝났다!"
+            },
+            {
+                "time": 5,
+                "text": "무거운 가방 내려놓고 집으로 뛰어갈 시간이야"
+            },
+            {
+                "time": 11,
+                "text": "따뜻한 이불 속으로 쏙 들어가자"
+            },
+            {
+                "time": 17,
+                "text": "숙제는 내일의 나에게, 오늘은 마음껏 놀아야지!"
+            },
+            {
+                "time": 23,
+                "text": "발걸음도 가볍게 룰루랄라, 세상에서 가장 행복한 시간"
+            }
+        ],
+        "intent": "학습 스트레스 속에서 잠시 창밖 하늘을 바라보며 마주하는 여유와 재충전의 순간을 포근한 인디포크 스타일로 노래함.",
+        "is_instrumental": false
+    },
+    {
+        "id": "30608",
+        "name": "30608 김지안",
+        "title": "오늘의 색깔",
+        "genre": "Neo Soul / Rain Sound",
+        "category": "cinematic",
+        "cat_name": "🎬 시네마틱 & 감성 팝",
+        "audio": "audio/오늘의_색깔(30608김지안).mp3",
+        "cover": "images/cover_30420.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "시계 소리도 오늘은 쉬게 두고"
+            },
+            {
+                "time": 9,
+                "text": "멀리 있던 내일은 잠시 접어둘게"
+            },
+            {
+                "time": 19,
+                "text": "지금 이 방 안의 공기만 느껴봐"
+            },
+            {
+                "time": 29,
+                "text": "아무것도 안 해도 괜찮은 이 순간"
+            },
+            {
+                "time": 39,
+                "text": "아아... 그래 그래, 지금은 그냥 편히 쉬어"
+            },
+            {
+                "time": 50,
+                "text": "너와 내가 섞여 만들어갈 다채로운 우리 이야기"
+            },
+            {
+                "time": 61,
+                "text": "어떤 색깔이든 다 아름다워, 나의 소중한 날들"
+            }
+        ],
+        "intent": "비 내리는 오후 컴퓨터실에서 차분하게 알고리즘을 코딩하며 느끼는 몰입의 평온함을 감미로운 네오소울 선율로 묘사.",
+        "is_instrumental": false
+    },
+    {
+        "id": "30810",
+        "name": "30810 박하진",
+        "title": "나를 위한 선물",
+        "genre": "Funky Commercial Pop",
+        "category": "cinematic",
+        "cat_name": "🎬 시네마틱 & 감성 팝",
+        "audio": "audio/30810박하진_나를_위한_선물(팝인쇼핑).mp3",
+        "cover": "images/art_30908_yoobin.png",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "새로운 색깔이 나를 부르네"
+            },
+            {
+                "time": 8,
+                "text": "터지는 아이디어 Poppin' Shopping!"
+            },
+            {
+                "time": 17,
+                "text": "무거운 기분은 저 멀리 던져버려"
+            },
+            {
+                "time": 25,
+                "text": "빛나는 상품들, 나를 위한 선물"
+            },
+            {
+                "time": 34,
+                "text": "가슴 뛰는 리듬 속에 춤춰봐, 춤춰봐!"
+            },
+            {
+                "time": 43,
+                "text": "눈부신 진열대, 마법 같은 순간"
+            },
+            {
+                "time": 52,
+                "text": "손끝에 닿는 기분 좋은 설렘들"
+            },
+            {
+                "time": 60,
+                "text": "에스컬레이터 따라 꿈을 꾸듯"
+            },
+            {
+                "time": 69,
+                "text": "다시 힘이 솟아나는 이 기분!"
+            },
+            {
+                "time": 78,
+                "text": "터지는 아이디어 Poppin' Shopping!"
+            },
+            {
+                "time": 87,
+                "text": "당신의 하루에 색을 더해, 지금 바로 시작해!"
+            }
+        ],
+        "intent": "자신을 아끼고 격려하는 소비와 힐링의 순간을 통통 튀는 펑키 팝으로 구현.",
+        "is_instrumental": false
+    },
+    {
+        "id": "30919",
+        "name": "30919 정예빈",
+        "title": "무거운 이불 걷어차",
+        "genre": "Morning Upbeat Pop",
+        "category": "cinematic",
+        "cat_name": "🎬 시네마틱 & 감성 팝",
+        "audio": "audio/30919정예빈무거운_이불_걷어차.mp3",
+        "cover": "images/cover_30908.jpg",
+        "synced_lyrics": [
+            {
+                "time": 0,
+                "text": "Hey Hey! 어서 일어나봐"
+            },
+            {
+                "time": 5,
+                "text": "무거운 이불을 걷어차고 새로운 아침을 향해 힘껏!"
+            },
+            {
+                "time": 11,
+                "text": "찬란한 햇살이 우릴 불러, 심장이 터질 듯 달려가"
+            },
+            {
+                "time": 17,
+                "text": "망설일 시간은 이제 없어, 온 세상을 다 Shake it up!"
+            },
+            {
+                "time": 22,
+                "text": "자 모두 함께 외쳐, Oh we gotta get up!"
+            },
+            {
+                "time": 26,
+                "text": "후회 없이 One more time! 오늘 하루도 파이팅!"
+            }
+        ],
+        "intent": "상쾌한 아침 잠을 깨우며 힘찬 하루를 다짐하는 활기찬 업비트 팝송.",
+        "is_instrumental": false
+    }
+];
+    const slideList = [{"id": "30320", "name": "30320 이서준", "role": "4모둠 AI 프롬프트 담당", "topic": "1950년대 인공지능의 서막과 튜링 테스트", "prompt": "https://2slides.com/share/YnJ3Alk6U2 (직접 공유 링크 제출)", "url": "https://2slides.com/share/YnJ3Alk6U2", "thumb": "assets_images/2slides/slide_page_1.jpg", "qr": "qr/qr_slide_30320.png", "desc": "앨런 튜링의 튜링 테스트(1950)와 다트머스 컨퍼런스(1956) 등 인공지능 학문의 태동기를 2Slides 템플릿으로 정밀 제작.", "slide_img": "images/2slides/slide_page_1.jpg"}, {"id": "30608", "name": "30608 김지안", "role": "1모둠 이끄미", "topic": "역사적 사실 검증 및 정밀 연도 중심 AI 타임라인", "prompt": "중학생이 쓸만한 글로 쓰고, 역사적으로 사실이 확인되어 있어야하며, 시기와 연도를 자세히 써줘", "url": "https://2slides.com/share/YnJ3Alk6U2", "thumb": "assets_images/2slides/slide_page_1.jpg", "qr": "qr/qr_slide_30608.png", "desc": "역사적 사실 확인과 상세 연도 표기를 조건화하여 생성형 AI의 환각을 방지하고 정밀한 연대기 슬라이드 조판 완성.", "slide_img": "images/2slides/slide_page_1.jpg"}, {"id": "30908", "name": "30908 백유빈", "role": "5모둠 이끄미", "topic": "청소년 관심사 기반 비주얼 연표 & MZ 감성 인포그래픽", "prompt": "역사적으로 중요한 시점과 연도, 관련 인물 등을 간결하게 표시할 것. 중학교 3학년 수준에서 이해하기 쉬운 용어와 내용으로 할 것. 어려운 용어는 추가 설명을 덧붙여 넣을 것. 그림 스타일은 중학생과 mz세대에서 관심을 가질 만한 좋은 느낌으로 적용할 것.", "url": "https://2slides.com/share/YnJ3Alk6U2", "thumb": "assets_images/2slides/slide_page_5.png", "qr": "qr/qr_slide_30908.png", "desc": "MZ세대 눈높이에 맞춘 트렌디한 비주얼 스타일과 중3 맞춤형 용어 해설을 결합하여 가독성 높은 현대 AI 슬라이드 구축.", "slide_img": "images/2slides/slide_page_5.png"}, {"id": "30502", "name": "30502 구다우", "role": "2모둠 부원", "topic": "역사적 주요 시점과 인물 중심 사건 계보", "prompt": "역사적으로 중요한 시점과 연도,관련 인물 등을 간결하게 표시할것.중학교 3학년 수준에서 이해하기 쉬운 용어와 내용을 으로 할것.어려운 용어는 추가 설명을 덧붙여 넣을것.그림 스타일은 중학생과 MZ세대 관심갖기 좋은 느낌을 적용할것", "url": "https://2slides.com/share/YnJ3Alk6U2", "thumb": "assets_images/2slides/slide_page_1.jpg", "qr": "qr/qr_slide_30502.png", "desc": "연도와 주요 인물(튜링, 매카시 등)을 간결하게 구조화하고, 어려운 용어 정의 상자를 배치하여 학습자 친화적 슬라이드 완성.", "slide_img": "images/2slides/slide_page_1.jpg"}, {"id": "30420", "name": "30420 이시우", "role": "3모둠 부원", "topic": "핵심 연표와 요약형 인공지능 발전사", "prompt": "역사적으로 중요한 시점과 연도, 그리고 관련 인물들을 간결하게 표시, 중학교 3학년 수준에서 이해하기 쉬운 용어와 내용으로 할것, 어려운 용어는 추가설명을 덧붙여 넣을것, 그림 스타일은 중학생과 Mz 세대에서 관심갖기 좋은 느낌을 적용할 것", "url": "https://2slides.com/share/YnJ3Alk6U2", "thumb": "assets_images/2slides/slide_page_4.png", "qr": "qr/qr_slide_30420.png", "desc": "방대한 인공지능 역사 중 핵심 마일스톤을 3대 카드로 요약하고, 용어 정의 돋보기 박스를 배치한 깔끔한 레이아웃 구성.", "slide_img": "images/2slides/slide_page_4.png"}, {"id": "30104", "name": "30104 김민준", "role": "4모둠 이끄미", "topic": "스토리텔링형 인공지능 역사 서술", "prompt": "인공지능의 역사적으로 중요한 사건과 사건에 관련된 인물을 설명하듯이 써줘.이 모든건 중학교 3학년의 수준으로 풀어 써줘", "url": "https://2slides.com/share/YnJ3Alk6U2", "thumb": "assets_images/2slides/slide_page_2.png", "qr": "qr/qr_slide_30104.png", "desc": "딱딱한 연도 나열 대신 한 편의 이야기처럼 인물과 사건의 맥락을 풀어내어 청중의 몰입감을 극대화한 서사형 슬라이드.", "slide_img": "images/2slides/slide_page_2.png"}, {"id": "30205", "name": "30205 김예림", "role": "3모둠 이끄미", "topic": "인공지능의 첫 번째 겨울과 심볼릭 AI의 한계", "prompt": "역사적으로 중요한 시점과 연도, 관련 인물 등을 간결하게 표시하고 중학교 3학년 수준에 이해하기 쉬운 용어와 내용으로 만들어줘 어려운 용어는 추가 설명을 덧붙여주고 중학교 mz 세대에 관심가기 좋게 만들어줘", "url": "https://2slides.com/share/YnJ3Alk6U2", "thumb": "assets_images/2slides/slide_page_2.png", "qr": "qr/qr_slide_30205.png", "desc": "기호 논리와 탐색 알고리즘의 한계로 맞이했던 1970년대 AI 겨울을 조명하며 기술적 극복 과정을 체계적으로 정리.", "slide_img": "images/2slides/slide_page_2.png"}, {"id": "30308", "name": "30308 박도윤", "role": "2모둠 이끄미", "topic": "전문가 시스템과 지식 기반 AI의 등장", "prompt": "인공지능 역사에서 특정 분야 전문 지식을 컴퓨터에 주입하여 문제를 해결한 전문가 시스템의 명암을 분석할 것", "url": "https://2slides.com/share/YnJ3Alk6U2", "thumb": "assets_images/2slides/slide_page_3.png", "qr": "qr/qr_slide_30308.png", "desc": "1980년대 기업의 의사결정을 도운 지식 기반 시스템의 부흥과 규칙 유지보수의 한계로 인한 2차 겨울을 대조적으로 분석.", "slide_img": "images/2slides/slide_page_3.png"}, {"id": "30631", "name": "30631 황인환", "role": "1모둠 부원", "topic": "데이터 기반 패러다임 전환과 딥러닝 혁명", "prompt": "인공지능의 발전에 역사적으로 중요한 년도를 포함하여 중학교 3학년 학생이 이해하기 쉽게 만들어줘.", "url": "https://2slides.com/share/YnJ3Alk6U2", "thumb": "assets_images/2slides/slide_page_4.png", "qr": "qr/qr_slide_30631.png", "desc": "규칙 기반에서 데이터 기반 학습으로의 대전환, 빅데이터 축적과 GPU 하드웨어 가속이 촉발한 2000년대 딥러닝 도약 서술.", "slide_img": "images/2slides/slide_page_4.png"}, {"id": "30721", "name": "30721 이진우", "role": "5모둠 부원", "topic": "일반인 대중의 눈높이에 맞춘 AI 발전과 역사", "prompt": "인공지능의 역사와 발전에대해 설명해줘 일반인이 이해할수 있는 난이도로 설명해줘", "url": "https://2slides.com/share/YnJ3Alk6U2", "thumb": "assets_images/2slides/slide_page_1.jpg", "qr": "qr/qr_slide_30721.png", "desc": "전문적인 컴퓨터 과학 지식이 없는 일반 청중도 쉽게 이해할 수 있도록 일상적 비유와 직관적 인포그래픽을 적극 활용.", "slide_img": "images/2slides/slide_page_1.jpg"}, {"id": "31015", "name": "31015 이채원", "role": "2모둠 부원", "topic": "기술 발전의 역사와 인간 사회 기여도 고찰", "prompt": "역사적으로 인공지능은 앨런튜링의 발견부터 쭉 발전해왔고 인간의 쓰임에 좋은 역할을 수행해왔고 인공지능은 근시대의 사람들에게 도움이 되었다.", "url": "https://2slides.com/share/YnJ3Alk6U2", "thumb": "assets_images/2slides/slide_page_5.png", "qr": "qr/qr_slide_31015.png", "desc": "튜링의 발견부터 현대 생성형 AI까지 기술이 인류의 삶의 질 향상과 문제 해결에 기여해 온 긍정적 역사적 가치를 조명.", "slide_img": "images/2slides/slide_page_5.png"}, {"id": "31025", "name": "31025 한예은", "role": "4모둠 부원", "topic": "생성형 AI 시대와 트랜스포머 아키텍처의 혁신", "prompt": "역사적으로 인공지능에 어려운 용어를 추가해 덧붙여 설명한다.", "url": "https://2slides.com/share/YnJ3Alk6U2", "thumb": "assets_images/2slides/slide_page_5.png", "qr": "qr/qr_slide_31025.png", "desc": "트랜스포머 아키텍처 혁신을 통해 텍스트와 멀티모달 창작으로 확장된 챗GPT 시대의 현주소를 정밀 분석.", "slide_img": "images/2slides/slide_page_5.png"}];
+    const ethicsList = [{"id": "30502", "name": "30502 구다우", "title": "딥페이크 성범죄, 그것은 범죄입니다!", "tag": "딥페이크 근절 & 초상권 보호", "category": "deepfake", "color": "#ef4444", "visual": "images/posters/30502_구다우.png", "message": "ai로 딥페이크를 보거나 만들거나 유포하는것도 디지털 성범죄이다", "slogan": "\"당신의 호기심이 누군가의 악몽이 됩니다. 보는 것도, 유포하는 것도 처벌 대상! 발견 즉시 112 신고하세요.\"", "analysis": "타인의 얼굴을 무단 합성하는 딥페이크는 장난이 아닌 중대 디지털 성범죄임을 스마트폰 쇠사슬 메타포로 강력하게 고발하고 형사 처벌의 엄중함을 경고함."}, {"id": "30806", "name": "30806 김민", "title": "중학생 눈높이 일상 AI 윤리 5대 핵심 수칙", "tag": "일상 윤리 & 5대 실천 수칙", "category": "ethics", "color": "#3b82f6", "visual": "images/posters/30806_김민.png", "message": "중학생 눈높이에 맞춘 직관적인 시각 요소와 5가지 핵심 수칙을 통해, 일상 속 AI 윤리 실천을 자연스럽게 유도하고자 제작했습니다.", "slogan": "\"내가 만드는 작은 실천, 안전하고 투명한 AI 사회의 초석이 됩니다.\"", "analysis": "개인정보 보호, 팩트체크, 저작권 준수, 과제의존 방지, 편향 주의 등 일상에서 바로 실천할 수 있는 5대 핵심 가이드를 한눈에 보기 쉽게 정리함."}, {"id": "30205", "name": "30205 김예림", "title": "데이터 주권과 창작자 권리 보호", "tag": "저작권 준수 & 창작자 권익", "category": "copyright", "color": "#8b5cf6", "visual": "images/posters/30205_김예림.png", "message": "창작자의 권익 보장과 공정한 데이터 학습, AI 창작물에 대한 투명한 책임성 확립", "slogan": "\"원작자의 땀방울을 존중하는 정직한 AI 창작 문화\"", "analysis": "AI 학습 데이터 속 창작자의 권리를 인정하고 무단 도용을 방지하여 인간과 AI가 공존하는 공정한 창작 생태계를 구축해야 함을 역설함."}, {"id": "30608", "name": "30608 김지안", "title": "AI를 똑똑하게 쓰는 첫걸음, 개인정보 보호", "tag": "프라이버시 & 공정성·투명성", "category": "privacy", "color": "#10b981", "visual": "images/posters/30608_김지안.png", "message": "개인정보 보호, AI 윤리로 신뢰와 책임의 문화를 세웁니다. 공정한 혜택, 투명한 결정, 데이터 안전 보장!", "slogan": "\"개인정보 보호, AI 윤리로 신뢰와 책임의 문화를 세웁니다.\"", "analysis": "알고리즘의 공정한 대우, 의사결정 과정의 투명성, 데이터 무단 유출 방지 및 침해 시 보상 체계를 4분할 격자 아이콘으로 체계화하여 전문성을 드러냄."}, {"id": "30810", "name": "30810 박하진", "title": "중학생을 위한 올바른 AI 활용 가이드", "tag": "중학생 AI 실천 4대 약속", "category": "ethics", "color": "#84cc16", "visual": "images/posters/30810_박하진.png", "message": "AI를 사용할 때는 개인정보를 보호하고, 사실 여부를 직접 확인하며, 타인의 권리를 침해하지 말아야 합니다", "slogan": "\"장난이라도 합성 금지! 숙제는 내 머리로! 개인정보 입력 금지! 진짜인지 한 번 더 의심하기!\"", "analysis": "친구 얼굴 합성 금지, AI 힌트만 참고하기, 개인정보 보안, 출처 확인 등 중학교 교실에서 즉시 적용 가능한 4대 황금 약속을 웹툰 스타일로 친근하게 구성함."}, {"id": "30908", "name": "30908 백유빈", "title": "올바른 AI 사용, 상처 대신 신뢰를 만드는 우리의 첫걸음", "tag": "출처 투명성 & 정직한 창작", "category": "copyright", "color": "#10b981", "visual": "images/posters/30908_백유빈.png", "message": "올바른 AI 사용, 상처 대신 신뢰를 만드는 우리의 첫걸음입니다.", "slogan": "\"내가 만든 것처럼 속이지 않아요! 개인정보를 지키고 답을 믿기 전에 확인하는 정직한 디지털 시민\"", "analysis": "AI 생성 콘텐츠를 무단 표절하거나 본인의 저작물인 양 속이는 비윤리적 행위를 경계하고, 정직한 출처 표기와 프롬프트 공개 문화를 선도하는 시민의식을 역설함."}, {"id": "30418", "name": "30418 이동하", "title": "AI는 도구일 뿐, 책임 있는 선택은 우리에게 있습니다", "tag": "인간 최종 책임성 & 저작권", "category": "ethics", "color": "#14b8a6", "visual": "images/posters/30418_이동하.png", "message": "AI는 도구일 뿐, 책임 있는 선택은 우리에게 있습니다. 얼굴·목소리 합성하지 않기, 개인정보 보호 및 저작권 준수!", "slogan": "\"얼굴·목소리 합성 금지, 내 생각과 저작권 지키기!\"", "analysis": "음성·얼굴 딥페이크 복제 방지와 지적재산권 존중을 명시하고, 인공지능 결과물에 대한 궁극적인 윤리적 책임은 기계가 아닌 인간에게 있음을 명쾌하게 선언함."}, {"id": "30320", "name": "30320 이서준", "title": "AI의 그럴듯한 거짓말, 그대로 믿으시겠습니까?", "tag": "AI 환각 검증 캠페인", "category": "factcheck", "color": "#06b6d4", "visual": "images/posters/30320_이서준.png", "message": "Ai가 그럴듯하게 한 답변을 출처를 확인하고 사용해야한다", "slogan": "\"출처 재확인, 개인정보 입력 금지, 사실 정보 확인하기! AI를 알맞게 사용하는 올바른 방법입니다.\"", "analysis": "체크 마크와 경고 심볼의 대비를 통해 허위 정보의 위험성을 시각화하고, 팩트체크와 보안 수칙을 3대 행동 요령으로 정돈하여 강렬한 경각심을 부여함."}, {"id": "30420", "name": "30420 이시우", "title": "AI 대답은 참고용, 진짜 사실은 직접 확인!", "tag": "AI 환각 방지 & 팩트체크", "category": "factcheck", "color": "#38bdf8", "visual": "images/posters/30420_이시우.png", "message": "ΑI가 해주는 답은 쉽고 빠르니 쉽게 믿는 사람들이 많은데, 거짓 정보일 수도 잇으니 잘 확인하고 사용해야한다", "slogan": "\"믿을 수 있는 자료로 다시 확인하세요! 교과서·공식자료 확인, 신뢰할 수 있는 뉴스와 대조, 출처와 날짜 확인\"", "analysis": "인공지능이 생성한 그럴듯한 답변을 맹신하지 않고 교과서와 공인 뉴스를 통해 교차 검증하는 3단계 팩트체크 수칙을 명확한 인포그래픽으로 제시함."}, {"id": "30721", "name": "30721 이진우", "title": "AI를 쓸 때, 한 번 더 생각해요!", "tag": "청소년 디지털 시민의식", "category": "ethics", "color": "#ec4899", "visual": "images/posters/30721_이진우.png", "message": "AI를 사용할때는 개인정보 보호 , 저작권 준수등 윤리적인 문제를 생각하는 책임감있는 사용태도를 가져야한다", "slogan": "\"생각하는 사용자가 세상을 바꿔요! 내 개인정보는 소중히, 가짜 정보는 의심하고, 출처는 꼼꼼히 확인!\"", "analysis": "청소년의 일상적인 AI 노트북 활용 상황을 따뜻한 일러스트로 표현하며, 개인정보 미입력과 딥페이크 판별 등 일상 속 안전 실천 수칙을 다정하게 전달함."}, {"id": "31015", "name": "31015 이채원", "title": "출처 표기와 개인정보·초상권 보호", "tag": "초상권 보호 & 출처 명시", "category": "privacy", "color": "#a855f7", "visual": "images/posters/31015_이채원.png", "message": "AI를 사용할 때 사용확인과 출처 표시를 꼭 하고 AI에게 노출되지 않게 개인정보와 초상권을 보호해야 한다", "slogan": "\"내 얼굴과 정보를 소중히, AI의 출처는 투명하게!\"", "analysis": "AI 프롬프트에 타인의 사진이나 민감한 개인정보를 입력하지 않고, AI 저작물 활용 시 정직하게 출처를 밝혀 건전한 인터넷 환경을 지키자는 캠페인."}, {"id": "30526", "name": "30526 장주원", "title": "함께 만드는 바른 미래! AI 핵심 4대 원칙", "tag": "국가 인공지능 윤리 기준", "category": "ethics", "color": "#3b82f6", "visual": "images/posters/30526_장주원.png", "message": "ai 4대원칙을 준수하며 ai를 사용해야  한다", "slogan": "\"인간 중심 원칙, 공정성 원칙, 안전성 원칙, 투명성 원칙! 더 스마트한 미래를 위해 지금 실천해요.\"", "analysis": "과기정통부 인공지능 윤리 기준의 4대 원칙(인간의 존엄성, 공정성, 안전성, 투명성)을 중학생 눈높이 해설로 번역하여 체계적인 제도적 윤리관을 확립함."}, {"id": "30919", "name": "30919 정예빈", "title": "알고리즘 웰빙과 안전한 디지털 생활", "tag": "디지털 웰빙 & 과몰입 방지", "category": "ethics", "color": "#06b6d4", "visual": "images/posters/30919_정예빈.png", "message": "청소년의 건강한 디지털 웰빙과 알고리즘 과몰입 방지, 안전하고 유익한 AI 생활", "slogan": "\"화면 너머 진짜 일상과 균형을 맞추는 슬기로운 AI 활용\"", "analysis": "추천 알고리즘의 도파민 자극과 숏폼 과몰입을 경계하고, 스스로 사용 시간을 조절하며 건강한 일상과 학습의 조화를 유지해야 함을 호소함."}, {"id": "31025", "name": "31025 한예은", "title": "올리기 전 개인정보부터 확인하는 보안 습관", "tag": "개인정보 보호 & 입력 주의", "category": "privacy", "color": "#f43f5e", "visual": "images/posters/31025_한예은.png", "message": "Al한테 물어보기 전 개인정보 부터 확인을 한다", "slogan": "\"이름, 전화번호, 학교 정보는 절대 입력하지 마세요!\"", "analysis": "AI 대화창에 무심코 입력한 개인정보가 서버에 학습 데이터로 남아 유출될 위험성을 지적하고, 사전 점검 체크리스트를 알기 쉽게 제시함."}, {"id": "30631", "name": "30631 황인환", "title": "AI 시대 똑똑하게 사용하기: 도구일 뿐, 판단은 나의 몫", "tag": "학습 윤리 & AI 과의존 방지", "category": "ethics", "color": "#8b5cf6", "visual": "images/posters/30631_황인환.png", "message": "AI를 사용할 때에는 과제를 모두 맡기지 말고, 개인정보를 AI에게 제공하지 말아야 하며, 출처와 저작권을 지키는 디지털 윤리를 적극 실천해야 한다.", "slogan": "\"과제를 통째로 맡기지 않기! 확인 없이 믿지 않기! 개인정보 입력하지 않기! 출처와 저작권 지키기!\"", "analysis": "숙제나 과제를 AI에 통째로 맡기는 행위를 경계하고, AI가 가진 환각과 편향성을 인지하여 학습의 주도권을 학생 스스로 지켜야 함을 직관적 픽토그램으로 조판함."}, {"id": "30531", "name": "30531 강주원", "title": "AI의 답, 한 번 더 확인! 사실부터 살펴보자", "tag": "비판적 사실 검증 & 리터러시", "category": "factcheck", "color": "#f97316", "visual": "images/posters/30531_강주원.png", "message": "AI의 답변을 그대로 믿기전에 사실을 확인해야한다.", "slogan": "\"그대로 믿기 전에 사실부터 살펴보자! AI 답변의 맹신을 멈추고 객관적 출처를 대조하세요.\"", "analysis": "검색창과 확인 마크를 메인 비주얼로 삼아, 인공지능이 생성한 텍스트에 대한 의심 없는 수용을 경계하고 비판적 미디어 리터러시를 실천할 것을 직관적으로 촉구함."}, {"id": "30104", "name": "30104 김민준", "title": "AI 답변, 사실일까? 생각하는 습관이 세상을 바꾼다", "tag": "허위정보 검증 & 비판적 사고", "category": "factcheck", "color": "#f59e0b", "visual": "images/posters/30104_김민준.png", "message": "ai가 답변한 정보를 무조건적으로 믿지 말자", "slogan": "\"AI의 답이 항상 맞는 것은 아니에요! 중요한 정보는 신뢰 가능한 자료와 비교하고 출처를 확인하세요.\"", "analysis": "AI가 지구를 네모 모양으로 돌게 하거나 해변의 펭귄을 그리는 등 그럴듯한 오류를 일으키는 사례를 들어, 주체적인 비판적 검증 습관의 필요성을 강조함."}, {"id": "30107", "name": "30107 남희승", "title": "인간 중심 협업과 따뜻한 인공지능 상생", "tag": "인간 중심 상생 & 안전 활용", "category": "ethics", "color": "#10b981", "visual": "images/posters/30107_남희승.png", "message": "인간 중심의 따뜻한 상생, AI의 안전하고 책임감 있는 일상 활용", "slogan": "\"기술을 넘어 사람을 향하는 따뜻한 인공지능\"", "analysis": "기술의 발전이 인간을 소외시키지 않고 공동체의 행복과 복지를 증진하는 도구로 올바르게 사용되어야 함을 조화로운 비주얼로 표현함."}, {"id": "30308", "name": "30308 박도윤", "title": "청소년이 지켜야 할 AI 기본 윤리 수칙", "tag": "청소년 실천 수칙 & 안전 가이드", "category": "ethics", "color": "#38bdf8", "visual": "images/posters/30308_박도윤.png", "message": "인공지능을 사용할때 기본적으로 지켜야 할 수칙을 전달하려고 만들었습니다", "slogan": "\"우리가 함께 지키는 건강한 AI 교실 환경\"", "analysis": "AI 도구를 학업과 취미에 활용할 때 학생 개개인이 실천할 수 있는 기본 에티켓을 일목요연하게 정리하여 안전한 교실 AI 문화를 제안함."}, {"id": "30729", "name": "30729 하승현", "title": "신뢰성 있는 출처 대조와 건강한 AI 실천", "tag": "팩트체크 & 출처 대조", "category": "factcheck", "color": "#6366f1", "visual": "images/posters/30729_하승현.png", "message": "신뢰할 수 있는 출처와 팩트체크를 바탕으로 한 건강한 인공지능 윤리 실천", "slogan": "\"확인된 정보만이 진짜 지식이 됩니다!\"", "analysis": "인터넷 속 수많은 AI 생성 정보 중 신뢰할 수 있는 공인 기관 출처를 찾아 대조하는 팩트체킹 습관의 중요성을 시각적으로 설득력 있게 전달함."}];
+
+    // Master Navigation & Synchronized State
+    let currentMasterTab = 'music'; // 'music' | 'slides' | 'ethics'
+    let musicViewMode = 'gallery';    // 'slider' | 'gallery'
+    let curSlideIndex = 0;          // Currently visible slide in music carousel
+    let playingTrackId = null;      // Track ID currently loaded/playing
+    let isPlaying = false;          // Audio playback status
+    let autoPlayTimer = null;
+    let filteredList = [...trackList];
+
+    // Volume State
+    let currentVolume = 0.8;
+    let previousVolume = 0.8;
+    let isMuted = false;
+
+    const audio = document.getElementById('mainAudio');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const playerCover = document.getElementById('playerCover');
+    const playerTitle = document.getElementById('playerTitle');
+    const playerArtist = document.getElementById('playerArtist');
+    const curTime = document.getElementById('curTime');
+    const totalTime = document.getElementById('totalTime');
+    const timeSeek = document.getElementById('timeSeek');
+    const hudCounter = document.getElementById('hudCounter');
+    const hudProgress = document.getElementById('hudProgress');
+
+    // Volume UI Elements
+    const volSlider = document.getElementById('volSlider');
+    const volBtn = document.getElementById('volBtn');
+    const volTxt = document.getElementById('volTxt');
+    const modalVolSlider = document.getElementById('modalVolSlider');
+    const modalVolVal = document.getElementById('modalVolVal');
+
+    function init() {
+      audio.volume = currentVolume;
+      updateVolumeUI();
+
+      renderSlider();
+      renderGallery();
+      renderSlidesGrid();
+      renderEthicsPosters();
+      syncEthicsFilterCounts();
+      setupAudioListeners();
+      setupKeyboardAndSwipe();
+
+      // Initial setup: Track 0
+      const initialTrack = filteredList[0];
+      if (initialTrack) {
+        audio.src = initialTrack.audio;
+        playerCover.src = initialTrack.cover;
+        playerTitle.textContent = initialTrack.title;
+        playerArtist.textContent = `${initialTrack.name} • ${initialTrack.genre}`;
+        playingTrackId = initialTrack.id;
+      }
+      // 음악 듣기 기본값: 갤러리 뷰
+      musicViewMode = 'gallery';
+      document.getElementById('sliderView').style.display = 'none';
+      document.getElementById('galleryView').style.display = 'block';
+      document.getElementById('viewIcon').textContent = '▤';
+      document.getElementById('viewLabel').textContent = '슬라이더 뷰로 보기';
+      showSlide(0, false);
+    }
+
+    // Master Tab Switching with Unique Colors
+    function switchMasterTab(tabName) {
+      currentMasterTab = tabName;
+      document.getElementById('tabMusic').style.display = (tabName === 'music') ? 'flex' : 'none';
+      document.getElementById('tabSlides').style.display = (tabName === 'slides') ? 'block' : 'none';
+      document.getElementById('tabEthics').style.display = (tabName === 'ethics') ? 'block' : 'none';
+
+      document.getElementById('tabBtnMusic').classList.toggle('active', tabName === 'music');
+      document.getElementById('tabBtnSlides').classList.toggle('active', tabName === 'slides');
+      document.getElementById('tabBtnEthics').classList.toggle('active', tabName === 'ethics');
+
+      const viewToggle = document.getElementById('viewToggleBtn');
+      if (tabName === 'music') {
+        viewToggle.style.display = 'flex';
+      } else {
+        viewToggle.style.display = 'none';
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMusicView() {
+      const sView = document.getElementById('sliderView');
+      const gView = document.getElementById('galleryView');
+      const icon = document.getElementById('viewIcon');
+      const label = document.getElementById('viewLabel');
+
+      if (musicViewMode === 'gallery') {
+        musicViewMode = 'slider';
+        sView.style.display = 'flex';
+        gView.style.display = 'none';
+        icon.textContent = '▦';
+        label.textContent = '갤러리 뷰로 보기';
+        showSlide(curSlideIndex, false);
+      } else {
+        musicViewMode = 'gallery';
+        sView.style.display = 'none';
+        gView.style.display = 'block';
+        icon.textContent = '▤';
+        label.textContent = '슬라이더 뷰로 보기';
+      }
+      updateAllPlayButtons();
+    }
+
+    function filterMusicGenre(cat, btn) {
+      document.querySelectorAll('.sub-filter-bar .filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      if (cat === 'all') {
+        filteredList = [...trackList];
+      } else {
+        filteredList = trackList.filter(t => t.category === cat);
+      }
+      renderSlider();
+      renderGallery();
+      // 장르 전환 시 해당 카테고리 첫 곡으로 자동 변경 및 자동 재생!
+      playTrack(0);
+    }
+
+    function renderSlider() {
+      const stage = document.getElementById('slideStage');
+      stage.innerHTML = '';
+      filteredList.forEach((t, i) => {
+        // Build Synced Lyrics Lines HTML
+        const syncedLinesHtml = t.synced_lyrics.map((l, lIdx) => `
+          <div class="lyric-line" id="lyric-${i}-${lIdx}" data-time="${l.time}" onclick="event.stopPropagation(); seekAudioTo(${l.time})">
+            <span class="lyric-time">${formatTime(l.time)}</span>
+            <span class="lyric-text">${l.text}</span>
+            <span class="lyric-playing-marker">▶</span>
+          </div>
+        `).join('');
+
+        const card = document.createElement('div');
+        card.className = `slide-card ${i === 0 ? 'active' : ''}`;
+        card.id = `slide-${i}`;
+        card.innerHTML = `
+          <!-- LEFT COLUMN: Album Art with Generous Margins & HTML Pill -->
+          <div class="slide-cover-col" onclick="togglePlayOnSlide(${i})">
+            <div class="album-art-wrapper">
+              <img src="${t.cover}" alt="${t.title}" class="album-art-img">
+              <button class="center-play-btn" id="centerBtn-${i}" onclick="event.stopPropagation(); togglePlayOnSlide(${i})" title="재생 / 일시정지">
+                ▶
+              </button>
+            </div>
+            <div class="album-meta-pill">
+              <span class="album-meta-tag">${t.cat_name}</span>
+              <div class="album-meta-title">🎵 ${t.title}</div>
+              <div class="album-meta-artist">${t.name} • ${t.genre}</div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Synced Lyrics, Story, Actions -->
+          <div class="slide-content-col" onclick="playTrack(${i})" style="cursor: pointer;">
+            <div>
+              <div class="slide-badge-row">
+                <span class="slide-cat-badge">${t.cat_name}</span>
+                <span class="slide-student-tag">${t.name}</span>
+                <span class="playing-live-pill" id="playingBadge-${i}" style="display:none;">
+                  <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span> ON AIR
+                </span>
+                <span class="slide-genre-pill">${t.genre}</span>
+              </div>
+              <h2 class="slide-song-title">🎵 &lt;${t.title}&gt;</h2>
+
+              <!-- Real-time Synced Lyrics Viewport -->
+              <div class="synced-lyrics-wrapper">
+                <div class="synced-lyrics-header">
+                  <span>🎙️ 실시간 싱크 가사 (재생에 맞춰 자동 이동)</span>
+                  <span class="click-hint-badge">클릭 시 해당 구간 이동</span>
+                </div>
+                <div class="synced-lyrics-scroller" id="syncedLyrics-${i}">
+                  ${syncedLinesHtml}
+                </div>
+              </div>
+
+              <!-- Intent & Story -->
+              <p class="slide-intent-box">
+                <b>💡 창작 의도:</b> ${t.intent}
+              </p>
+            </div>
+
+            <div class="slide-action-row">
+              <button class="action-btn primary" onclick="event.stopPropagation(); togglePlayOnSlide(${i})" id="actionPlayBtn-${i}">
+                <span id="actionBtnLabel-${i}">▶ 들어보기</span>
+              </button>
+              <button class="action-btn" onclick="event.stopPropagation(); openLyrics(${i})">📜 가사 전문 보기</button>
+            </div>
+          </div>
+        `;
+        stage.appendChild(card);
+      });
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = '';
+      filteredList.forEach((t, i) => {
+        const isThisSelected = (t.id === playingTrackId);
+        const isThisPlaying = (isThisSelected && isPlaying);
+
+        const card = document.createElement('div');
+        card.className = `gallery-card ${isThisSelected ? 'playing' : ''} ${isThisPlaying ? 'active-pulse' : ''}`;
+        card.id = `galleryCard-${i}`;
+        // Clicking anywhere on card toggles play/pause!
+        card.onclick = () => togglePlayOnSlide(i);
+        card.style.cursor = 'pointer';
+        card.title = isThisPlaying ? '클릭하여 음악 일시정지' : '클릭하여 음악 재생';
+
+        const instBadge = t.is_instrumental 
+          ? `<span style="background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.5); border-radius: 4px; padding: 2px 6px; font-size: 0.72rem; font-weight: 800; margin-left: 4px;">🎹 연주곡</span>` 
+          : '';
+
+        const actionText = isThisPlaying ? '⏸ 일시정지' : (isThisSelected ? '▶ 이어서 재생' : (t.is_instrumental ? '▶ 연주곡 듣기' : '▶ 들어보기'));
+        const infoBtnText = t.is_instrumental ? '해설' : '가사';
+
+        card.innerHTML = `
+          <div class="gallery-card-top">
+            <span class="playing-live-badge" id="galleryLiveBadge-${i}" style="${isThisPlaying ? 'display:inline-flex;' : 'display:none;'}">NOW PLAYING 🎵</span>
+            <img src="${t.cover}" alt="${t.title}">
+            <button class="gallery-play-btn" id="galleryPlayBtn-${i}" onclick="event.stopPropagation(); togglePlayOnSlide(${i})" title="${isThisPlaying ? '일시정지' : '재생'}">${isThisPlaying ? '⏸' : '▶'}</button>
+          </div>
+          <div class="gallery-card-body">
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <span class="slide-cat-badge" style="font-size: 0.75rem;">${t.cat_name.split(' ')[0]}</span>
+              <span style="font-weight: 900; font-size: 1.05rem;">${t.name}</span>
+              ${instBadge}
+              <span style="margin-left: auto; font-size: 0.8rem; color: var(--primary);">${t.genre.split('/')[0]}</span>
+            </div>
+            <div style="font-weight: 900; font-size: 1.25rem; color: var(--text-main);">🎵 ${t.title}</div>
+            <p style="font-size: 0.95rem; color: var(--text-sub); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45;">
+              ${t.intent}
+            </p>
+            <div style="display: flex; gap: 10px; margin-top: auto; padding-top: 10px;">
+              <button class="action-btn primary" id="galleryActionBtn-${i}" style="flex: 1; justify-content: center; font-size: 0.85rem; padding: 8px;" onclick="event.stopPropagation(); togglePlayOnSlide(${i})">
+                ${actionText}
+              </button>
+              <button class="action-btn" style="flex: 0 0 60px; justify-content: center; font-size: 0.85rem;" onclick="event.stopPropagation(); openLyrics(${i})">${infoBtnText}</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Audio Playback & Synchronized Controls
+    function showSlide(index, autoPlayTrack = true) {
+      if (filteredList.length === 0) return;
+      if (index < 0) index = filteredList.length - 1;
+      if (index >= filteredList.length) index = 0;
+      curSlideIndex = index;
+      const t = filteredList[curSlideIndex];
+
+      filteredList.forEach((_, i) => {
+        const el = document.getElementById(`slide-${i}`);
+        if (!el) return;
+        el.className = 'slide-card';
+        if (i === curSlideIndex) el.classList.add('active');
+        else if (i < curSlideIndex) el.classList.add('prev');
+      });
+
+      hudCounter.textContent = `${String(curSlideIndex + 1).padStart(2, '0')} / ${String(filteredList.length).padStart(2, '0')}`;
+      hudProgress.style.width = `${((curSlideIndex + 1) / filteredList.length) * 100}%`;
+
+      // Update bottom player info
+      if (t) {
+        playerCover.src = t.cover;
+        playerTitle.textContent = t.title;
+        playerArtist.textContent = `${t.name} • ${t.genre}`;
+      }
+
+      if (autoPlayTrack) {
+        playTrack(curSlideIndex);
+      } else {
+        updateAllPlayButtons();
+      }
+    }
+
+    function changeSlide(delta) {
+      let nextIdx = curSlideIndex + delta;
+      if (nextIdx < 0) nextIdx = filteredList.length - 1;
+      if (nextIdx >= filteredList.length) nextIdx = 0;
+      // 슬라이드 전환시 해당 음악으로 자동 변경 및 자동 재생!
+      playTrack(nextIdx);
+    }
+
+    function playTrack(idx) {
+      if (idx < 0 || idx >= filteredList.length) return;
+      const t = filteredList[idx];
+      if (!t) return;
+
+      curSlideIndex = idx;
+      playingTrackId = t.id;
+
+      filteredList.forEach((_, i) => {
+        const el = document.getElementById(`slide-${i}`);
+        if (!el) return;
+        el.className = 'slide-card';
+        if (i === curSlideIndex) el.classList.add('active');
+        else if (i < curSlideIndex) el.classList.add('prev');
+      });
+      hudCounter.textContent = `${String(curSlideIndex + 1).padStart(2, '0')} / ${String(filteredList.length).padStart(2, '0')}`;
+      hudProgress.style.width = `${((curSlideIndex + 1) / filteredList.length) * 100}%`;
+
+      // Update Bottom Player Info & Audio Source
+      playerCover.src = t.cover;
+      playerTitle.textContent = t.title;
+      playerArtist.textContent = `${t.name} • ${t.genre}`;
+
+      const fullAudio = t.audio;
+      if (!audio.src.endsWith(fullAudio) && audio.src !== fullAudio) {
+        audio.src = fullAudio;
+      }
+      audio.volume = isMuted ? 0 : currentVolume;
+
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isPlaying = true;
+          updateAllPlayButtons();
+        }).catch(e => {
+          console.log('Audio playback policy note:', e);
+          isPlaying = false;
+          updateAllPlayButtons();
+        });
+      }
+    }
+
+    function togglePlayOnSlide(idx) {
+      const t = filteredList[idx];
+      if (!t) return;
+
+      if (playingTrackId === t.id) {
+        if (isPlaying) {
+          audio.pause();
+          isPlaying = false;
+        } else {
+          audio.play().then(() => {
+            isPlaying = true;
+          }).catch(e => console.log('Resume error:', e));
+        }
+        updateAllPlayButtons();
+      } else {
+        playTrack(idx);
+      }
+    }
+
+    function togglePlayPause() {
+      if (!audio.src || !playingTrackId) {
+        playTrack(curSlideIndex);
+        return;
+      }
+      const currentVisibleTrack = filteredList[curSlideIndex];
+      if (currentVisibleTrack && currentVisibleTrack.id !== playingTrackId) {
+        playTrack(curSlideIndex);
+        return;
+      }
+      if (isPlaying) {
+        audio.pause();
+        isPlaying = false;
+      } else {
+        audio.play().then(() => {
+          isPlaying = true;
+        }).catch(e => console.log('Play error:', e));
+      }
+      updateAllPlayButtons();
+    }
+
+    function jumpToCurrentPlayingSlide() {
+      if (!playingTrackId) return;
+      switchMasterTab('music');
+      const idx = filteredList.findIndex(t => t.id === playingTrackId);
+      if (idx !== -1) {
+        if (musicViewMode === 'gallery') toggleMusicView();
+        showSlide(idx, false);
+      }
+    }
+
+    function updateAllPlayButtons() {
+      playPauseBtn.textContent = isPlaying ? '⏸' : '▶';
+
+      filteredList.forEach((t, i) => {
+        const isThisSelected = (t.id === playingTrackId);
+        const isThisPlaying = (isThisSelected && isPlaying);
+
+        // Slider view elements
+        const centerBtn = document.getElementById(`centerBtn-${i}`);
+        const liveBadge = document.getElementById(`playingBadge-${i}`);
+        const actionLabel = document.getElementById(`actionBtnLabel-${i}`);
+
+        if (centerBtn) {
+          centerBtn.textContent = isThisPlaying ? '⏸' : '▶';
+          if (isThisPlaying) centerBtn.classList.add('playing');
+          else centerBtn.classList.remove('playing');
+        }
+        if (liveBadge) {
+          liveBadge.style.display = isThisPlaying ? 'inline-flex' : 'none';
+        }
+        if (actionLabel) {
+          actionLabel.textContent = isThisSelected ? '▶ 이어서 재생' : '▶ 들어보기';
+        }
+
+        // Gallery view elements (active border & glowing badge!)
+        const gCard = document.getElementById(`galleryCard-${i}`);
+        const gBtn = document.getElementById(`galleryPlayBtn-${i}`);
+        const gBadge = document.getElementById(`galleryLiveBadge-${i}`);
+        const gAction = document.getElementById(`galleryActionBtn-${i}`);
+
+        if (gCard) {
+          if (isThisSelected) {
+            gCard.classList.add('playing');
+            if (isThisPlaying) gCard.classList.add('active-pulse');
+            else gCard.classList.remove('active-pulse');
+          } else {
+            gCard.classList.remove('playing');
+            gCard.classList.remove('active-pulse');
+          }
+        }
+        if (gBtn) {
+          gBtn.textContent = isThisPlaying ? '⏸' : '▶';
+        }
+        if (gBadge) {
+          gBadge.style.display = isThisPlaying ? 'inline-flex' : 'none';
+        }
+        if (gAction) {
+          gAction.textContent = isThisPlaying ? '⏸ 일시정지' : (isThisSelected ? '▶ 이어서 재생' : '▶ 들어보기');
+        }
+      });
+    }
+
+    // Real-Time Synced Lyrics Engine (Updates Slider, Modal, and Bottom Player Ticker!)
+    function updateSyncedLyrics(currentTime) {
+      const track = trackList.find(t => t.id === playingTrackId) || filteredList[curSlideIndex];
+      if (!track || !track.synced_lyrics || track.synced_lyrics.length === 0) return;
+
+      const lines = track.synced_lyrics;
+      let activeLineIdx = 0;
+      for (let j = 0; j < lines.length; j++) {
+        if (currentTime >= lines[j].time) {
+          activeLineIdx = j;
+        } else {
+          break;
+        }
+      }
+
+      // Update Bottom Player Real-Time Lyric Ticker Directly Below Gauge
+      const liveLyricText = document.getElementById('liveLyricText');
+      const liveLyricIcon = document.getElementById('liveLyricIcon');
+      const playingTrack = filteredList.find(t => t.id === playingTrackId);
+
+      if (liveLyricIcon) {
+        liveLyricIcon.textContent = (playingTrack && playingTrack.is_instrumental) ? '🎹' : '🎙️';
+      }
+
+      if (liveLyricText && lines[activeLineIdx]) {
+        const textToDisplay = lines[activeLineIdx].text;
+        if (liveLyricText.textContent !== textToDisplay) {
+          liveLyricText.textContent = textToDisplay;
+        }
+      } else if (liveLyricText && playingTrack && playingTrack.is_instrumental) {
+        liveLyricText.textContent = '🎹 [순수 연주곡] 가사 없는 사운드스케이프입니다.';
+      }
+      // Update DOM for current slide
+      for (let j = 0; j < lines.length; j++) {
+        const lineEl = document.getElementById(`lyric-${curSlideIndex}-${j}`);
+        if (lineEl) {
+          const isActive = (j === activeLineIdx && isPlaying);
+          lineEl.classList.toggle('active', isActive);
+          if (isActive) {
+            lineEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+      }
+
+      // Also update Modal if open
+      for (let j = 0; j < lines.length; j++) {
+        const modalLineEl = document.getElementById(`modalLyricLine-${j}`);
+        if (modalLineEl) {
+          const isActive = (j === activeLineIdx && isPlaying);
+          modalLineEl.classList.toggle('active', isActive);
+          if (isActive) {
+            modalLineEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+      }
+    }
+
+    function seekAudioTo(seconds) {
+      if (audio.duration) {
+        audio.currentTime = seconds;
+        if (!isPlaying) {
+          audio.play().then(() => {
+            isPlaying = true;
+            updateAllPlayButtons();
+          });
+        }
+      }
+    }
+
+    // Volume Controls
+    function setVolume(val) {
+      currentVolume = parseFloat(val);
+      isMuted = false;
+      audio.volume = currentVolume;
+      updateVolumeUI();
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      audio.volume = isMuted ? 0 : currentVolume;
+      updateVolumeUI();
+    }
+
+    function adjustVolumeDelta(delta) {
+      let v = Math.min(1, Math.max(0, currentVolume + delta));
+      setVolume(v.toFixed(2));
+    }
+
+    function updateVolumeUI() {
+      const vol = isMuted ? 0 : currentVolume;
+      const pct = Math.round(vol * 100);
+
+      if (volSlider) volSlider.value = vol;
+      if (modalVolSlider) modalVolSlider.value = vol;
+      if (volTxt) volTxt.textContent = `${pct}%`;
+      if (modalVolVal) modalVolVal.textContent = `${pct}%`;
+
+      let icon = '🔊';
+      if (isMuted || vol === 0) icon = '🔇';
+      else if (vol < 0.3) icon = '🔈';
+      else if (vol < 0.7) icon = '🔉';
+
+      if (volBtn) volBtn.textContent = icon;
+    }
+
+    function setupAudioListeners() {
+      audio.addEventListener('play', () => {
+      isPlaying = true;
+      updateAllPlayButtons();
+    });
+    audio.addEventListener('pause', () => {
+      isPlaying = false;
+      updateAllPlayButtons();
+    });
+
+    audio.addEventListener('timeupdate', () => {
+        if (!audio.duration) return;
+        const cur = audio.currentTime;
+        const dur = audio.duration;
+        timeSeek.value = (cur / dur) * 100;
+        curTime.textContent = formatTime(cur);
+        totalTime.textContent = formatTime(dur);
+
+        // Update real-time synced lyrics
+        updateSyncedLyrics(cur);
+      });
+
+      audio.addEventListener('ended', () => {
+        const nextIdx = (curSlideIndex + 1) % filteredList.length;
+        playTrack(nextIdx);
+      });
+    }
+
+    function setupKeyboardAndSwipe() {
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          changeSlide(-1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          changeSlide(1);
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          adjustVolumeDelta(0.05);
+        } else if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          adjustVolumeDelta(-0.05);
+        } else if (e.key === 'm' || e.key === 'M') {
+          e.preventDefault();
+          toggleMute();
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          togglePlayPause();
+        }
+      });
+
+      let startX = 0;
+      const stage = document.getElementById('slideStage');
+      stage.addEventListener('touchstart', (e) => {
+        startX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        const diffX = e.changedTouches[0].screenX - startX;
+        if (diffX > 50) changeSlide(-1);
+        else if (diffX < -50) changeSlide(1);
+      }, { passive: true });
+    }
+
+    function seekAudio(percent) {
+      if (audio.duration) {
+        audio.currentTime = (percent / 100) * audio.duration;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function toggleAutoPlay() {
+      const btn = document.getElementById('autoPlayBtn');
+      if (autoPlayTimer) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        btn.textContent = '⏱️ 자동 넘김';
+        btn.classList.remove('active');
+        btn.style.background = '';
+        btn.style.color = '';
+      } else {
+        autoPlayTimer = setInterval(() => {
+          changeSlide(1);
+        }, 6000);
+        btn.textContent = '⏸ 넘김 중지';
+        btn.classList.add('active');
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function openSettings() {
+      document.getElementById('settingsModal').classList.add('open');
+    }
+    function closeSettings() {
+      document.getElementById('settingsModal').classList.remove('open');
+    }
+    function closeSettingsOnBack(e) {
+      if (e.target.id === 'settingsModal') closeSettings();
+    }
+
+    function updateFontScale(val) {
+      const factor = parseFloat(val);
+      document.documentElement.style.setProperty('--font-scale', factor);
+      document.getElementById('fontScaleVal').textContent = `${Math.round(factor * 100)}%`;
+      document.getElementById('fontSlider').value = factor;
+    }
+    function adjustFont(delta) {
+      const cur = parseFloat(document.getElementById('fontSlider').value);
+      let n = Math.min(1.5, Math.max(0.8, cur + delta));
+      updateFontScale(n.toFixed(2));
+    }
+
+    function setTheme(th) {
+      document.documentElement.setAttribute('data-theme', th);
+      document.getElementById('themeDark').classList.toggle('primary', th === 'dark');
+      document.getElementById('themeCyber').classList.toggle('primary', th === 'cyber');
+      document.getElementById('themeLight').classList.toggle('primary', th === 'light');
+    }
+
+    // Modal Synced Lyrics
+    
+    /* V9-FIX: slide & poster renderers */
+    function escAttr(v) { return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'); }
+
+    // TAB 2: 학생별 2Slides 카드 (카드 어디를 눌러도 원본 2slides.com 링크로 이동)
+    function renderSlidesGrid() {
+      const grid = document.getElementById('slidesGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      slideList.forEach(s => {
+        const card = document.createElement('a');
+        card.className = 'slide-student-card';
+        card.href = s.url;
+        card.target = '_blank';
+        card.rel = 'noopener';
+        card.title = s.name + ' 2Slides 원본 열기';
+        card.innerHTML = `
+          <div class="slide-card-preview-thumb">
+            <img src="${escAttr(s.slide_img)}" alt="${escAttr(s.name)} 슬라이드 1쪽" loading="lazy">
+            <span class="slide-open-hint">2slides.com에서 열기 ↗</span>
+          </div>
+          <div class="slide-card-meta-wrap">
+            <div class="slide-card-head">
+              <div>
+                <span style="font-size: 1.15rem; font-weight: 900; color: var(--text-main, #ffffff);">${s.name}</span>
+                <span style="font-size: 0.78rem; font-weight: 700; color: #94a3b8; margin-left: 8px;">${s.role}</span>
+              </div>
+              <img src="${escAttr(s.qr)}" alt="${escAttr(s.name)} QR" class="slide-qr-thumb">
+            </div>
+            <div style="font-weight: 800; font-size: 1.05rem; color: #38bdf8;">📌 ${s.topic}</div>
+            <div style="font-size: 0.85rem; color: #f59e0b; background: rgba(245, 158, 11, 0.1); padding: 6px 10px; border-radius: 8px;">
+              <b>프롬프트:</b> ${s.prompt}
+            </div>
+            <p style="font-size: 0.88rem; color: var(--text-sub); line-height: 1.45;">${s.desc}</p>
+            <div style="margin-top: auto; padding-top: 8px;">
+              <span class="action-btn primary slide-open-btn">🚀 2Slides 원본 열람하기 ↗</span>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // TAB 3: 공익 캠페인 포스터 카드 + 주제 필터
+    let ethicsFilter = 'all';
+    function renderEthicsPosters() {
+      const grid = document.getElementById('postersGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      const list = ethicsFilter === 'all' ? ethicsList : ethicsList.filter(p => p.category === ethicsFilter);
+      list.forEach(p => {
+        const idx = ethicsList.indexOf(p);
+        const c = p.color || '#f43f5e';
+        const card = document.createElement('div');
+        card.className = 'poster-card';
+        card.innerHTML = `
+          <div class="poster-img-wrap" onclick="openPosterByIndex(${idx})" title="클릭하여 포스터 크게 보기">
+            <img src="${escAttr(p.visual)}" alt="${escAttr(p.name)} 포스터" loading="lazy">
+            <span class="poster-badge-top">A4 세로 규격</span>
+          </div>
+          <div class="poster-card-body">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <span style="font-size: 1.15rem; font-weight: 900; color: var(--text-main, #ffffff);">${p.name}</span>
+              <span style="font-size: 0.78rem; font-weight: 800; color: ${c}; background: ${c}22; padding: 3px 8px; border-radius: 6px;">#${p.tag}</span>
+            </div>
+            <div style="font-size: 1.05rem; font-weight: 800; color: #fbbf24;">🎨 ${p.title}</div>
+            <div style="font-size: 0.88rem; color: var(--text-sub); line-height: 1.45; background: rgba(0,0,0,0.25); border-left: 3px solid ${c}; padding: 8px 12px; border-radius: 6px; font-style: italic;">
+              ${p.slogan}
+            </div>
+            <div class="p-analysis-box">
+              <div class="p-analysis-lbl">🔍 포스터 심층 해석 및 전달 내용</div>
+              <div class="p-analysis-text">${p.analysis}</div>
+            </div>
+            <div class="p-msg-box" style="border: 1.5px solid ${c}; background: ${c}18;">
+              <div class="p-msg-lbl" style="color: ${c};">💬 학생 작성 캠페인 1줄 메시지</div>
+              <div>"${p.message}"</div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+    function openPosterByIndex(i) {
+      const p = ethicsList[i];
+      if (p) openPosterModal(p.visual, p.name, p.title);
+    }
+    function filterEthicsCategory(cat, btn) {
+      ethicsFilter = cat;
+      document.querySelectorAll('#tabEthics .sub-filter-bar .filter-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderEthicsPosters();
+    }
+    // 필터 버튼 숫자를 실제 포스터 수로 맞춤
+    function syncEthicsFilterCounts() {
+      document.querySelectorAll('#tabEthics .sub-filter-bar .filter-pill').forEach(b => {
+        const m = (b.getAttribute('onclick') || '').match(/filterEthicsCategory\('([a-z]+)'/);
+        if (!m) return;
+        const n = m[1] === 'all' ? ethicsList.length : ethicsList.filter(p => p.category === m[1]).length;
+        b.textContent = b.textContent.replace(/\(\d+\)/, '(' + n + ')');
+      });
+    }
+    // 주소 끝 #music / #slides / #ethics 로 해당 탭 바로 열기 (패널 QR용)
+    function openTabFromHash() {
+      const h = (location.hash || '').replace('#', '');
+      if (['music', 'slides', 'ethics'].includes(h)) switchMasterTab(h);
+    }
+    window.addEventListener('hashchange', openTabFromHash);
+
+    function openPosterModal(src, name, title) {
+      document.getElementById('modalPosterImg').src = src;
+      document.getElementById('modalPosterCaption').textContent = `${name} - ${title} (A4 규격)`;
+      const modal = document.getElementById('posterModal');
+      modal.style.display = 'flex';
+    }
+    function closePosterModal(e) {
+      if (e.target.id === 'posterModal') {
+        document.getElementById('posterModal').style.display = 'none';
+      }
+    }
+
+    
+    function openLyricsForCurrentTrack() {
+      if (!playingTrackId) {
+        openLyrics(curSlideIndex);
+        return;
+      }
+      const idx = filteredList.findIndex(t => t.id === playingTrackId);
+      if (idx !== -1) {
+        openLyrics(idx);
+      } else {
+        openLyrics(0);
+      }
+    }
+
+    function openLyrics(idx) {
+      const t = filteredList[idx];
+      if (!t) return;
+      document.getElementById('modalLyricsTitle').textContent = `🎵 ${t.title} - 가사 전문`;
+      document.getElementById('modalLyricsSub').textContent = `${t.name} • ${t.genre}`;
+
+      const lines = t.synced_lyrics.map((l, lIdx) => `
+        <div class="lyric-line" id="modalLyricLine-${lIdx}" onclick="seekAudioTo(${l.time})">
+          <span class="lyric-time">${formatTime(l.time)}</span>
+          <span class="lyric-text">${l.text}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('modalLyricsBody').innerHTML = lines;
+      document.getElementById('lyricsModal').classList.add('open');
+      
+      // If this track is playing, update highlighting immediately
+      if (t.id === playingTrackId) {
+        updateSyncedLyrics(audio.currentTime);
+      }
+    }
+    function closeLyrics() {
+      document.getElementById('lyricsModal').classList.remove('open');
+    }
+    function closeLyricsOnBack(e) {
+      if (e.target.id === 'lyricsModal') closeLyrics();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => { init(); openTabFromHash(); });
+  </script>
+
+  <!-- POSTER FULLSCREEN MODAL -->
+  <div id="posterModal" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(2,6,23,0.92); backdrop-filter:blur(10px); z-index:10000; justify-content:center; align-items:center; padding:20px;" onclick="closePosterModal(event)">
+    <div style="position:relative; max-width:90vw; max-height:92vh; display:flex; flex-direction:column; align-items:center;">
+      <button onclick="document.getElementById('posterModal').style.display='none'" style="position:absolute; top:-16px; right:-16px; background:#f43f5e; color:#fff; border:none; width:36px; height:36px; border-radius:50%; font-size:18px; font-weight:900; cursor:pointer;">✕</button>
+      <img id="modalPosterImg" src="" style="max-width:85vw; max-height:82vh; object-fit:contain; border-radius:12px; border:2px solid #ec4899; box-shadow:0 10px 40px rgba(0,0,0,0.9);">
+      <div id="modalPosterCaption" style="color:#f8fafc; font-size:1.1rem; font-weight:800; margin-top:12px; text-align:center;"></div>
+    </div>
+  </div>
+
+</body>
+</html>
