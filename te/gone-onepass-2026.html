@@ -413,6 +413,26 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
 .qgrid.tight-q .qcard{padding:8px 12px}
 .qgrid.tight-q .qcard b{font-size:17.5px}
 .qgrid.tight-q .qcard p{font-size:15px;line-height:1.34}
+
+/* ── 2026-12-31 v2: 인증 경우의 수 카드(1학년 필수) ── */
+.idcase-wrap{display:flex;flex-direction:column;gap:12px;height:100%;justify-content:center}
+.idcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px 15px}
+.idcase-card{display:flex;gap:13px;align-items:flex-start;background:#fff;border:1.5px solid #dbe8f7;border-radius:19px;padding:16px 18px;box-shadow:0 6px 16px rgba(31,72,125,.06)}
+.idcase-card .cn{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#fff;flex:none;background:linear-gradient(135deg,#2563eb,#38bdf8)}
+.idcase-card.c2 .cn{background:linear-gradient(135deg,#7c3aed,#a78bfa)}
+.idcase-card.c3 .cn{background:linear-gradient(135deg,#0d9488,#2dd4bf)}
+.idcase-card.c4 .cn{background:linear-gradient(135deg,#ea580c,#f59e0b)}
+.idcase-card b{display:block;font-size:21px;letter-spacing:-.5px;line-height:1.26;margin-bottom:4px}
+.idcase-card p{margin:0;font-size:17.5px;line-height:1.4;color:#566a84;letter-spacing:-.3px}
+.idcase-card p .kw{background:#e0efff;color:#1351bd;padding:0 5px;border-radius:5px;font-weight:800}
+.idcase-card.c4 p .kw{background:#ffedd5;color:#c2410c}
+.contact-strip{display:flex;align-items:center;gap:10px;background:#fff7ed;border:2px solid #fdba74;border-radius:18px;padding:11px 18px;font-size:20px;font-weight:700;color:#9a3412;letter-spacing:-.4px}
+.contact-strip .cs-ico{font-size:24px}
+.contact-strip .cs-t{font-weight:800}
+.contact-strip .cs-tel{background:#c2410c;color:#fff;border-radius:10px;padding:1px 10px;font-size:22px;font-weight:800;letter-spacing:.3px}
+.contact-strip small{font-size:16px;font-weight:600;color:#b45309}
+.contact-strip .cs-sep{color:#fdba74;font-weight:800}
+.photo-tip{display:flex;align-items:center;gap:9px;background:#f0fdf4;border:2px solid #86efac;border-radius:16px;padding:8px 16px;font-size:18.5px;font-weight:800;color:#166534;letter-spacing:-.4px}
 </style>
 </head>
 <body>
@@ -422,27 +442,25 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
   <div class="blob1"></div><div class="blob2"></div><div class="grid-dots"></div>
   <div class="left">
     <div class="eyebrow">📱 G-ONE(지원이) + 디지털원패스 · @goedu.kr Google 계정</div>
-    <h1><span class="accent">0단계부터 5단계까지</span><br>한 번에 따라 하기</h1>
+    <h1><span class="accent">1단계부터 5단계까지</span><br>한 번에 따라 하기</h1>
     <p class="lead">스마트폰과 크롬북을 꺼내서<br>화면을 보며 <b>한 단계씩</b> 따라 해요.</p>
     <div class="pills">
-      <div class="pill"><b>0</b> 설문지 QR</div>
       <div class="pill"><b>1</b> 디지털원패스</div>
-      <div class="pill"><b>2</b> goedu.kr</div>
-      <div class="pill"><b>3</b> Google Workspace</div>
-      <div class="pill"><b>4</b> 증빙 캡처</div>
-      <div class="pill"><b>5</b> 계정 백업</div>
+      <div class="pill"><b>2</b> goedu.kr + Google 계정</div>
+      <div class="pill"><b>3</b> 증빙 캡처</div>
+      <div class="pill"><b>4</b> 계정 백업</div>
+      <div class="pill"><b>5</b> 설문지 제출</div>
     </div>
   </div>
   <div class="phone">
     <div class="screen">
       <div class="notch"></div>
       <div class="applogo"><div class="mark">G</div><div><b>G-ONE</b><span>교육공동체포털 · 지원이</span></div></div>
-      <div class="mini-step" style="padding:8px 13px;margin-bottom:7px"><div class="num" style="background:#0d9488">0</div><div><b style="font-size:18px">맨 먼저! 설문지 QR</b><small>설문지를 열고 시작해요</small></div></div>
-      <div class="mini-step" style="padding:8px 13px;margin-bottom:7px"><div class="num" style="background:#2563eb">1</div><div><b style="font-size:18px">디지털원패스 가입</b><small>이미 있으면 로그인만!</small></div></div>
-      <div class="mini-step" style="padding:8px 13px;margin-bottom:7px"><div class="num" style="background:#0ea5e9">2</div><div><b style="font-size:18px">goedu.kr 회원가입</b><small>원패스로 회원정보 불러오기</small></div></div>
-      <div class="mini-step" style="padding:8px 13px;margin-bottom:7px"><div class="num" style="background:#7c3aed">3</div><div><b style="font-size:18px">Google Workspace 계정 생성</b><small>[가입하기] → [사용하기]</small></div></div>
-      <div class="mini-step" style="padding:8px 13px;margin-bottom:7px"><div class="num" style="background:#0d9488">4</div><div><b style="font-size:18px">회원정보 캡처·첨부</b><small>이름·이메일·아이디 보이게</small></div></div>
-      <div class="mini-step done" style="padding:8px 13px;margin-bottom:0"><div class="num" style="background:#10b981">5</div><div><b style="font-size:18px">기존 학교 계정 백업</b><small>joo.is/gwbackup27</small></div></div>
+      <div class="mini-step" style="padding:11px 14px;margin-bottom:10px"><div class="num" style="background:#2563eb">1</div><div><b style="font-size:19px">디지털원패스 가입</b><small>이미 있으면 로그인만!</small></div></div>
+      <div class="mini-step" style="padding:11px 14px;margin-bottom:10px"><div class="num" style="background:#7c3aed">2</div><div><b style="font-size:19px">goedu.kr + Google 계정</b><small>회원가입 → [가입하기]</small></div></div>
+      <div class="mini-step" style="padding:11px 14px;margin-bottom:10px"><div class="num" style="background:#0d9488">3</div><div><b style="font-size:19px">회원정보 캡처</b><small>이름·이메일·아이디 보이게</small></div></div>
+      <div class="mini-step" style="padding:11px 14px;margin-bottom:10px"><div class="num" style="background:#ea580c">4</div><div><b style="font-size:19px">기존 학교 계정 백업</b><small>joo.is/gwbackup27</small></div></div>
+      <div class="mini-step done" style="padding:11px 14px;margin-bottom:0"><div class="num" style="background:#10b981">5</div><div><b style="font-size:19px">설문지 작성 · 제출</b><small>맨 마지막에!</small></div></div>
     </div>
   </div>
 </section>
@@ -451,7 +469,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
 <section class="slide">
   <div class="topline"><span class="chip">PART 1</span><span class="brand">오늘 할 일 &amp; 준비물</span></div>
   <h1>오늘 할 일 &amp; 준비물</h1>
-  <p class="sub">스마트폰·크롬북만 챙기면 돼요. 오늘 교실에서 끝낼 <b>0~5단계</b>를 먼저 봐요!</p>
+  <p class="sub">스마트폰·크롬북만 챙기면 돼요. 오늘 교실에서 끝낼 <b>1~5단계</b>를 먼저 봐요!</p>
   <div class="content">
     <div class="overview-grid">
       <div class="card prep" style="grid-row:1 / span 2">
@@ -465,14 +483,13 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       </div>
       <div class="phase today compact" style="grid-column:2;grid-row:1">
         <span class="phase-tag">오늘 · 교실에서</span>
-        <h3>0~5단계로 끝내요</h3>
+        <h3>1~5단계로 끝내요</h3>
         <div class="flow" style="gap:4px">
-          <div class="step" style="padding:5px 9px"><span class="sn" style="width:26px;height:26px;font-size:14px">0</span><div><b style="font-size:16.5px">맨 먼저! 설문지 QR 열기</b><small style="font-size:12.5px">사진은 4단계에서 준비해 제출!</small></div></div>
           <div class="step" style="padding:5px 9px"><span class="sn" style="width:26px;height:26px;font-size:14px">1</span><div><b style="font-size:16.5px">교육디지털원패스 가입</b><small style="font-size:12.5px">edupass.neisplus.kr · 이미 있으면 로그인만</small></div></div>
-          <div class="step" style="padding:5px 9px"><span class="sn" style="width:26px;height:26px;font-size:14px">2</span><div><b style="font-size:16.5px">goedu.kr 회원가입</b><small style="font-size:12.5px">원패스로 회원정보 불러오기</small></div></div>
-          <div class="step" style="padding:5px 9px"><span class="sn" style="width:26px;height:26px;font-size:14px">3</span><div><b style="font-size:16.5px">Google Workspace 계정 생성</b><small style="font-size:12.5px">메인 화면 [가입하기] → [사용하기]</small></div></div>
-          <div class="step" style="padding:5px 9px"><span class="sn" style="width:26px;height:26px;font-size:14px">4</span><div><b style="font-size:16.5px">회원정보 캡처 → 제출</b><small style="font-size:12.5px">이름·이메일·아이디가 모두 보이게!</small></div></div>
-          <div class="step" style="padding:5px 9px"><span class="sn" style="width:26px;height:26px;font-size:14px">5</span><div><b style="font-size:16.5px">기존 학교 계정 백업 (보충)</b><small style="font-size:12.5px">joo.is/gwbackup27 · 3학년은 2월까지</small></div></div>
+          <div class="step" style="padding:5px 9px"><span class="sn" style="width:26px;height:26px;font-size:14px">2</span><div><b style="font-size:16.5px">goedu.kr 회원가입 → Google Workspace</b><small style="font-size:12.5px">원패스로 불러오기 → [가입하기] → [사용하기]</small></div></div>
+          <div class="step" style="padding:5px 9px"><span class="sn" style="width:26px;height:26px;font-size:14px">3</span><div><b style="font-size:16.5px">회원정보 캡처</b><small style="font-size:12.5px">이름·이메일·아이디가 모두 보이게!</small></div></div>
+          <div class="step" style="padding:5px 9px"><span class="sn" style="width:26px;height:26px;font-size:14px">4</span><div><b style="font-size:16.5px">기존 학교 계정 백업 (보충)</b><small style="font-size:12.5px">joo.is/gwbackup27 · 3학년은 2월까지</small></div></div>
+          <div class="step" style="padding:5px 9px"><span class="sn" style="width:26px;height:26px;font-size:14px">5</span><div><b style="font-size:16.5px">설문지 작성 → 증빙 사진 제출 (맨 마지막!)</b><small style="font-size:12.5px">QR·링크로 설문지 열기 · 사진 1장 업로드</small></div></div>
         </div>
       </div>
       <div class="overview-bottom red"><span class="num">!</span> 🔒 비밀번호는 누구에게도 알려주지 않아요! 친구·단체방·선생님께도 안 돼요</div>
@@ -482,53 +499,6 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
 </section>
 
 <!-- 3 PART 2 G-ONE 소개 -->
-<section class="slide">
-  <div class="topline"><span class="chip teal">STEP 0</span><span class="brand">PART 1 · 맨 먼저! 설문지</span></div>
-  <h1>맨 먼저! <span class="hl">설문지</span> QR 찍기</h1>
-  <p class="sub">시작하기 전에 <b>설문지를 먼저 열어요</b>. QR을 찍거나 주소를 입력해요.</p>
-  <div class="content">
-    <div class="qr-hero-grid">
-      <div class="card qr-hero-card">
-        <img src="data:image/png;base64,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" alt="G-ONE · 디지털원패스 가입 확인 설문지 QR코드">
-        <div class="qt">📷 설문지 QR코드</div>
-        <div class="ql">https://docs.google.com/forms/d/e/1FAIpQLSeCiqJpcpxVhwZwMxA7Dof-YVnOcL_sLMi5mF_7Oi6oRO_uBA/viewform</div>
-      </div>
-      <div class="big-steps tight">
-        <div class="big-step"><div class="bnum">1</div><div><h3>QR 스캔 → <span class="word">설문지 열기</span></h3><p>휴대폰 카메라로 QR을 찍어요. PC·크롬북에서는 주소를 입력해요.</p></div></div>
-        <div class="big-step"><div class="bnum">2</div><div><h3>학년·반 · 번호 · 이름 적기</h3><p>드롭다운에서 내 반을 고르고, 지금의 <b>G-ONE · 디지털원패스 가입 상태</b>를 표시해요.</p></div></div>
-        <div class="big-step"><div class="bnum">3</div><div><h3>사진은 <span class="word">4단계</span>에서 준비해 제출!</h3><p>설문지에 사진 문항이 있어요. 1~4단계를 마치고 사진을 올려 <b>제출</b>해요. (중간에 제출하면 고칠 수 없어요!)</p></div></div>
-        <div class="note-card note-blue sm"><div class="n-ico">🔐</div><div><b>사진 업로드는 학교 Google 계정(okgil.ms.kr) 로그인 후!</b>설문지 사진 문항은 학교 계정으로 로그인해야 업로드가 돼요.</div></div>
-      </div>
-    </div>
-  </div>
-  <div class="footer"><span class="pnum">3 / 25</span></div>
-</section><section class="slide">
-  <div class="topline"><span class="chip teal">0단계</span><span class="brand">설문지 작성 방법 · 맨 먼저!</span></div>
-  <h1>설문지 작성 방법</h1>
-  <p class="sub">설문지 QR을 찍고, 오늘 한 것과 <b>디지털원패스 아이디</b>를 적고 <b>증빙 사진</b>을 올려요.</p>
-  <div class="content">
-    <div class="warn-strip"><span>⛔</span> 비밀번호 · 주민등록번호 · 전화번호는 절대 입력하거나 사진에 담지 않아요!</div>
-    <div class="form-grid">
-      <div class="card form-qr">
-        <img src="data:image/png;base64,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" alt="가입 확인 및 계정 제출 설문지 QR코드">
-        <div class="qt">📷 설문지 QR코드</div>
-        <div class="ql">https://docs.google.com/forms/d/e/1FAIpQLSeCiqJpcpxVhwZwMxA7Dof-YVnOcL_sLMi5mF_7Oi6oRO_uBA/viewform</div>
-      </div>
-      <div class="form-list">
-        <div class="fq req"><span class="fqn">1</span><div><b>학년 / 반</b><small>드롭다운에서 내 반을 골라요</small></div></div>
-        <div class="fq req"><span class="fqn">2</span><div><b>번호 · 3. 이름</b><small>번호는 숫자만, 이름은 정확하게</small></div></div>
-        <div class="fq req"><span class="fqn">4</span><div><b>G-ONE(지원이) 가입 상태</b><small>가입 완료 · 보호자 동의 대기 · 아직 못 함</small></div></div>
-        <div class="fq req"><span class="fqn">5</span><div><b>디지털원패스 가입 상태</b><small>가입 완료 · 보호자 동의 대기 · 아직 못 함</small></div></div>
-        <div class="fq"><span class="fqn">6</span><div><b>디지털원패스 아이디</b><small>오타 없이! 대소문자 구분 · ⛔ 비밀번호 입력 금지</small></div></div>
-        <div class="fq req"><span class="fqn">7</span><div><b>회원정보(이름·이메일·아이디) 보이는 화면 사진</b><small>학교 계정 로그인 후 1장 업로드 · 4단계 참고!</small></div></div>
-        <div class="fq"><span class="fqn">8</span><div><b>막힌 점 / 질문</b><small>있으면 자유롭게 (선택)</small></div></div>
-      </div>
-    </div>
-  </div>
-  <div class="footer"><span class="pnum">4 / 25</span></div>
-</section>
-
-<!-- 20 PART 4 사진 촬영 도식 -->
 <section class="slide">
   <div class="topline"><span class="chip">PART 2</span><span class="brand">G-ONE(지원이) · 설치·회원가입·자녀등록</span></div>
   <h1>G-ONE(지원이)가 뭐예요?</h1>
@@ -566,7 +536,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
     </div>
     <div class="quote-strip"><span>💡</span> G-ONE 로그인에 쓰는 아이디 = <b>교육디지털원패스</b> 계정!</div>
   </div>
-  <div class="footer"><span class="pnum">5 / 25</span></div>
+  <div class="footer"><span class="pnum">3 / 25</span></div>
 </section>
 
 <!-- 4 PART 2 STEP 1 앱 설치 -->
@@ -597,7 +567,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       </div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">6 / 25</span></div>
+  <div class="footer"><span class="pnum">4 / 25</span></div>
 </section>
 
 <!-- 5 PART 2 STEP 2 학생 · 원패스 -->
@@ -618,7 +588,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       </div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">7 / 25</span></div>
+  <div class="footer"><span class="pnum">5 / 25</span></div>
 </section>
 
 <!-- 6 PART 2 STEP 3 원패스 로그인 -->
@@ -640,7 +610,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       </div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">8 / 25</span></div>
+  <div class="footer"><span class="pnum">6 / 25</span></div>
 </section>
 
 <!-- 7 PART 3 원패스 소개 -->
@@ -667,7 +637,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       </div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">9 / 25</span></div>
+  <div class="footer"><span class="pnum">7 / 25</span></div>
 </section>
 
 <!-- 8 PART 3 STEP 3-1 약관동의 -->
@@ -687,7 +657,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       </div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">10 / 25</span></div>
+  <div class="footer"><span class="pnum">8 / 25</span></div>
 </section>
 
 <!-- 9 PART 3 STEP 3-2 학적정보 -->
@@ -708,7 +678,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       </div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">11 / 25</span></div>
+  <div class="footer"><span class="pnum">9 / 25</span></div>
 </section>
 
 <!-- 10 PART 3 STEP 3-3 본인인증 -->
@@ -731,7 +701,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
     </div>
     <div class="tip-strip"><span>🙋</span> 부모님 인증이 어렵거나 본인 명의 휴대폰이 없어요? → <b>선생님께 알려요!</b> 동의서를 내면 학교에서 ‘가입 지원’을 할 수 있어요.</div>
   </div>
-  <div class="footer"><span class="pnum">12 / 25</span></div>
+  <div class="footer"><span class="pnum">10 / 25</span></div>
 </section>
 
 <!-- 11 PART 3 STEP 3-4 가입정보 입력 -->
@@ -752,7 +722,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       </div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">13 / 25</span></div>
+  <div class="footer"><span class="pnum">11 / 25</span></div>
 </section>
 
 <!-- 12 PART 3 가입 완료 & 아이디 확인 -->
@@ -776,13 +746,13 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       </div>
       <div class="big-steps tight">
         <div class="big-step"><div class="bnum">1</div><div><h3>가입 완료 화면 → <span class="word">로그인하기</span></h3><p>로그인 후 오른쪽 위 <b>내 이름</b> → <b>[회원정보]</b>를 눌러요.</p></div></div>
-        <div class="big-step"><div class="bnum">2</div><div><h3><span class="word">회원정보</span> 화면 확인</h3><p>이름 · 이메일 · 아이디가 한 화면에 보여요. ← <b>4단계 제출용 증빙 사진</b>!</p></div></div>
+        <div class="big-step"><div class="bnum">2</div><div><h3><span class="word">회원정보</span> 화면 확인</h3><p>이름 · 이메일 · 아이디가 한 화면에 보여요. ← <b>3단계 제출용 증빙 사진</b>!</p></div></div>
         <div class="big-step"><div class="bnum">3</div><div><h3>G-ONE에서도 확인 가능</h3><p>G-ONE 로그인 후 오른쪽 위 <b>내 이름</b> → 내 정보 화면에서도 아이디를 볼 수 있어요.</p></div></div>
         <div class="note-card note-red sm"><div class="n-ico">⛔</div><div><b>비밀번호가 보이는 화면은 캡처 금지!</b>이름·이메일·아이디만 보이게 자르거나 가려서 제출해요.</div></div>
       </div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">14 / 25</span></div>
+  <div class="footer"><span class="pnum">12 / 25</span></div>
 </section>
 
 <!-- 13 PART 3 자주 막히는 오류 -->
@@ -796,61 +766,56 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       <div class="qcard q1"><div class="qi">2</div><div><b>‘이미 가입된 회원입니다’</b><p>이미 계정이 있을 수 있어요. 로그인 화면 <span class="kw">아이디/비밀번호 찾기</span>를 먼저 해 봐요.</p></div></div>
       <div class="qcard q2"><div class="qi">3</div><div><b>본인 명의 휴대폰이 없어요 · 인증이 안 돼요</b><p><span class="kw">선생님께</span> 알려요! 동의서를 내면 학교에서 ‘가입 지원’을 할 수 있어요.</p></div></div>
       <div class="qcard q2"><div class="qi">4</div><div><b>‘이미 등록된 이메일입니다’</b><p>이메일은 한 계정만 쓸 수 있어요. 다른 이메일(부모님 이메일 등)로 인증해요.</p></div></div>
-      <div class="qcard q3"><div class="qi">5</div><div><b>아이디·비밀번호를 잃어버렸어요</b><p>만 14세 미만: <span class="kw">법정대리인 휴대폰·이메일 인증</span> / 만 14세 이상: 본인 휴대폰·이메일 인증으로 찾아요.</p></div></div>
+      <div class="qcard q3"><div class="qi">5</div><div><b>아이디·비밀번호를 잃어버렸어요</b><p>만 14세 미만: <span class="kw">법정대리인(부모님) 명의 휴대폰</span>으로만 인증! (본인 폰 X) / <span class="kw">가입지원</span> 받은 학생: <span class="kw">이메일 인증</span> → 다음 쪽 참고!</p></div></div>
       <div class="qcard q3"><div class="qi">6</div><div><b>그래도 안 되면?</b><p>선생님께 질문! 또는 교육디지털원패스 콜센터 <span class="kw">1600-7440</span> (평일 09:00~18:00)</p></div></div>
     </div>
     <div class="help-bottom"><span>🙋</span> 열심히 해 봤는데 안 되면? <b>손 들고 선생님께!</b> 내 화면을 같이 봐요.</div>
   </div>
-  <div class="footer"><span class="pnum">15 / 25</span></div>
+  <div class="footer"><span class="pnum">13 / 25</span></div>
 </section>
 
 <!-- 14 PART 2 STEP 4 G-ONE 회원가입 완료 -->
 <section class="slide">
-  <div class="topline"><span class="chip purple">2단계</span><span class="brand">PART 3 · @goedu.kr Google 계정 만들기 ①</span></div>
-  <h1>교육용 클라우드 지원시스템 <span class="hl">회원가입</span></h1>
-  <p class="sub"><b>1단계</b> 원패스 가입을 마쳤다면, 이제 <b>goedu.kr</b>에 회원가입해요. (원패스 계정이 있어야 가입돼요!)</p>
+  <div class="topline"><span class="chip orange">1단계 · 1학년 필수</span><span class="brand">📷 이 화면을 사진 찍어 두고 집에서 부모님과 같이 해요!</span></div>
+  <h1>부모님 인증이 안 되면? <span class="hl-r">사진 찍어 두고</span> 집에서 같이!</h1>
+  <p class="sub">1학년(만 14세 미만)은 <b>본인 휴대폰으로 인증하면 에러</b>가 나요. 경우마다 이렇게 해결해요!</p>
   <div class="content">
-    <div class="step3-grid narrow">
-      <div class="login-stack">
-        <div class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:9px">
-          <div class="pflow-item"><span class="pn">1</span><div><b>https://www.goedu.kr/join/joinTrms/</b><small>또는 www.goedu.kr → [회원가입] 클릭</small></div></div>
-          <div class="pflow-item"><span class="pn">2</span><div><b>약관 동의</b><small>이용약관 · 개인정보 수집·이용 · 제3자 제공 동의 → 다음</small></div></div>
-          <div class="pflow-item"><span class="pn">3</span><div><b>[교육디지털원패스 회원정보 불러오기]</b><small>원패스 아이디·비밀번호로 로그인 → 정보 자동 입력</small></div></div>
-          <div class="pflow-item"><span class="pn">4</span><div><b>가입 유형 선택 → 필수 항목 입력 → [회원가입]</b><small>만 14세 미만은 법정대리인(부모님) 동의 필요</small></div></div>
-        </div>
-      </div>
-      <div class="big-steps tight">
-        <div class="big-step"><div class="bnum">1</div><div><h3>goedu.kr 접속 → <span class="word">회원가입</span></h3><p>https://www.goedu.kr/join/joinTrms/ 로 들어가 <b>약관에 동의</b>해요.</p></div></div>
-        <div class="big-step"><div class="bnum">2</div><div><h3><span class="word">원패스 로그인</span>으로 회원정보 불러오기</h3><p>‘교육디지털원패스 회원정보 불러오기’를 누르고 원패스 아이디·비밀번호로 로그인해요. 이름·학교 정보가 자동으로 채워져요.</p></div></div>
-        <div class="big-step"><div class="bnum">3</div><div><h3>나머지 항목 입력 → <span class="word">가입 완료</span>!</h3><p>가입 유형을 고르고(만 14세 미만은 부모님 동의) 필수 항목을 채워 회원가입을 끝내요.</p></div></div>
-        <div class="note-card note-red sm"><div class="n-ico">⛔</div><div><b>ID 뒤에 @goedu.kr만 붙인다고 계정이 자동으로 만들어지지 않아요!</b>2단계 회원가입 → 3단계 [가입하기]까지 꼭 눌러야 Google 계정이 생겨요.</div></div>
-      </div>
+    <div class="idcase-wrap">
+    <div class="idcase-grid">
+      <div class="idcase-card c1"><div class="cn">①</div><div><b>만 14세 미만(생일 전) · 아이디·비밀번호 찾기</b><p>본인 명의 휴대폰 X → 가입 당시 입력한 <span class="kw">법정대리인(부모님) 명의 휴대폰</span>으로 [휴대폰 인증]</p></div></div>
+      <div class="idcase-card c2"><div class="cn">②</div><div><b>가입 당시 입력한 보호자를 모를 때</b><p><span class="kw">어머니·아버지 폰</span> 각각 시도! 둘 중 가입 때 쓴 보호자 명의 폰으로 인증돼요.</p></div></div>
+      <div class="idcase-card c3"><div class="cn">③</div><div><b>초등학교·담임 선생님 ‘가입지원’ 계정</b><p>휴대폰 인증 대신 <span class="kw">이메일 인증</span>! 기억이 안 나면 담임 선생님께 가입 당시 이메일·아이디 확인.</p></div></div>
+      <div class="idcase-card c4"><div class="cn">④</div><div><b>부모님 인증이 계속 안 될 때 · 학적 불일치가 이어질 때</b><p>담임 선생님께 <span class="kw">가입지원(임시 계정)</span> 요청 또는 콜센터 문의. 불일치 6회면 3분 대기 후 나이스 기준으로 다시!</p></div></div>
+    </div>
+    <div class="contact-strip"><span class="cs-ico">☎</span><span class="cs-t">안내처</span><span>교육디지털원패스 콜센터 <span class="cs-tel">1600-7440</span> <small>(평일 업무시간)</small></span><span class="cs-sep">|</span><span>학교 <b>담임 선생님</b></span></div>
+    <div class="photo-tip"><span>📷</span> 이 화면을 휴대폰으로 사진 찍어 두었다가, 집에서 부모님과 함께 다시 해 보세요!</div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">16 / 25</span></div>
+  <div class="footer"><span class="pnum">14 / 25</span></div>
 </section><section class="slide">
-  <div class="topline"><span class="chip purple">3단계</span><span class="brand">PART 3 · @goedu.kr Google 계정 만들기 ②</span></div>
-  <h1>Google Workspace <span class="hl">계정 만들기</span></h1>
-  <p class="sub">goedu.kr 로그인 → 메인 화면 <b>[Google Workspace]</b> → <b>[가입하기]</b> 클릭!</p>
+  <div class="topline"><span class="chip purple">2단계</span><span class="brand">PART 3 · @goedu.kr Google 계정 만들기 (한 번에!)</span></div>
+  <h1>goedu.kr 회원가입 → <span class="hl">Google Workspace</span></h1>
+  <p class="sub">goedu.kr 회원가입부터 <b>[Google Workspace] → [가입하기] → [사용하기]</b>까지 한 번에!</p>
   <div class="content">
     <div class="step3-grid narrow">
       <div class="login-stack">
-        <div class="card" style="padding:18px 20px;display:flex;flex-direction:column;gap:9px">
-          <div class="pflow-item"><span class="pn">1</span><div><b>https://www.goedu.kr 로그인</b><small>2단계에서 가입한 원패스 계정으로 로그인</small></div></div>
-          <div class="pflow-item"><span class="pn">2</span><div><b>메인 화면 [Google Workspace] → [가입하기]</b><small>가입 전에는 [가입하기] 버튼이 보여요</small></div></div>
-          <div class="pflow-item"><span class="pn">3</span><div><b>[사용하기]로 바뀌면 완료!</b><small>그 아래에 실제 생성된 계정 주소가 표시돼요</small></div></div>
-          <div class="note-card note-green sm"><div class="n-ico">✅</div><div><b>하단에 표시된 계정 주소 = 내 Google 계정</b>주소를 꼭 확인해 두세요!</div></div>
+        <div class="card" style="padding:14px 16px;display:flex;flex-direction:column;gap:7px">
+          <div class="pflow-item"><span class="pn">1</span><div><b>https://www.goedu.kr/join/joinTrms/</b><small>www.goedu.kr → [회원가입] 클릭</small></div></div>
+          <div class="pflow-item"><span class="pn">2</span><div><b>약관 동의</b><small>이용약관 · 개인정보 수집·이용 → 다음</small></div></div>
+          <div class="pflow-item"><span class="pn">3</span><div><b>[교육디지털원패스 회원정보 불러오기]</b><small>원패스 로그인 → 이름·학교 정보 자동 입력</small></div></div>
+          <div class="pflow-item"><span class="pn">4</span><div><b>가입 유형 선택 → 필수 항목 → [회원가입]</b><small>만 14세 미만은 법정대리인(부모님) 동의</small></div></div>
+          <div class="pflow-item"><span class="pn">5</span><div><b>[Google Workspace] → [가입하기]</b><small>[사용하기]로 바뀌고 계정 주소가 보이면 완료!</small></div></div>
         </div>
       </div>
       <div class="big-steps tight">
-        <div class="big-step"><div class="bnum">1</div><div><h3>https://www.goedu.kr 로그인</h3><p>2단계에서 가입한 원패스 계정으로 로그인해요.</p></div></div>
-        <div class="big-step"><div class="bnum">2</div><div><h3>메인 화면 <span class="word">Google Workspace</span> → <span class="word">[가입하기]</span></h3><p>가입하기 버튼을 한 번 누르면 Google Workspace를 쓸 수 있어요.</p></div></div>
-        <div class="big-step"><div class="bnum">3</div><div><h3><span class="word">[사용하기]</span>로 바뀌고 계정 주소 표시!</h3><p>버튼이 [사용하기]로 바뀌고, 그 아래에 실제 생성된 <b>계정 주소</b>가 나타나요.</p></div></div>
-        <div class="note-card note-blue sm"><div class="n-ico">💡</div><div><b>가입 확인은 버튼 글자로!</b>[가입하기] → [사용하기]로 바뀌고 계정 주소가 보이면 성공이에요.</div></div>
+        <div class="big-step"><div class="bnum">1</div><div><h3>goedu.kr 접속 → <span class="word">회원가입</span></h3><p>약관 동의 → <b>[교육디지털원패스 회원정보 불러오기]</b>로 원패스 로그인!</p></div></div>
+        <div class="big-step"><div class="bnum">2</div><div><h3>가입 유형·필수 항목 입력 → <span class="word">[회원가입]</span></h3><p>만 14세 미만은 부모님 동의가 필요해요.</p></div></div>
+        <div class="big-step"><div class="bnum">3</div><div><h3>메인 화면 <span class="word">[Google Workspace]</span> → <span class="word">[가입하기]</span></h3><p>버튼이 <b>[사용하기]</b>로 바뀌고 그 아래에 실제 생성된 <b>계정 주소</b>가 표시되면 완료!</p></div></div>
+        <div class="note-card note-red sm"><div class="n-ico">⛔</div><div><b>@goedu.kr만 붙인다고 계정이 자동으로 만들어지지 않아요!</b>꼭 [가입하기]를 눌러 [사용하기]와 계정 주소까지 확인하세요.</div></div>
       </div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">17 / 25</span></div>
+  <div class="footer"><span class="pnum">15 / 25</span></div>
 </section><section class="slide">
   <div class="topline"><span class="chip">G-ONE</span><span class="brand">PART 2 · G-ONE(지원이) 회원가입 완료</span></div>
   <h1>다시 G-ONE으로! 회원가입 완료</h1>
@@ -866,7 +831,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       </div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">18 / 25</span></div>
+  <div class="footer"><span class="pnum">16 / 25</span></div>
 </section>
 
 <!-- 15 PART 2 집에서 ① 부모님 회원가입 -->
@@ -890,7 +855,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       </div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">19 / 25</span></div>
+  <div class="footer"><span class="pnum">17 / 25</span></div>
 </section>
 
 <!-- 16 PART 2 집에서 ② 자녀등록 -->
@@ -917,7 +882,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
     </div>
     <div class="overview-bottom" style="margin-top:14px">⚠️ 자녀가 조회되지 않는다고요? <b>학생 G-ONE 가입을 먼저 완료</b>했는지 확인해요!</div>
   </div>
-  <div class="footer"><span class="pnum">20 / 25</span></div>
+  <div class="footer"><span class="pnum">18 / 25</span></div>
 </section>
 
 <!-- 17 PART 2 집에서 ③ 보호자 승인 -->
@@ -934,7 +899,7 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
     </div>
     <div class="approve-tip"><b>💡 꼭 기억해요!</b> 부모님 자녀등록만으로 끝이 아니에요. 학생이 직접 로그인해서 <b>보호자승인관리 → 승인</b>까지 눌러야 마지막 단계가 끝나요!</div>
   </div>
-  <div class="footer"><span class="pnum">21 / 25</span></div>
+  <div class="footer"><span class="pnum">19 / 25</span></div>
 </section>
 
 <!-- 18 PART 2 G-ONE 막혔을 때 TOP 4 -->
@@ -951,12 +916,12 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
     </div>
     <div class="help-bottom"><span>🙋</span> 그래도 막히면? <b>손 들고 선생님께!</b> 친구 화면 대신 내 화면을 보여 주세요.</div>
   </div>
-  <div class="footer"><span class="pnum">22 / 25</span></div>
+  <div class="footer"><span class="pnum">20 / 25</span></div>
 </section>
 
 <!-- 19 PART 4 설문지 작성 방법 -->
 <section class="slide">
-  <div class="topline"><span class="chip teal">4단계</span><span class="brand">PART 4 · 제출용 증빙 캡처 · 첨부</span></div>
+  <div class="topline"><span class="chip teal">3단계</span><span class="brand">PART 4 · 제출용 증빙 캡처</span></div>
   <h1><span class="hl-g">회원정보</span>를 눌러 이름·이메일·아이디 모두 보이게!</h1>
   <p class="sub"><b>회원정보 부분을 눌러</b> 자신의 <b>이름, 이메일과 아이디</b>가 보이게 <b>캡처 또는 촬영</b>해서 첨부해요.</p>
   <div class="content">
@@ -998,9 +963,9 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       <div class="ocr-tip"><div class="on">3</div><div><b>가리기 · 지정 제출처에만</b><small>비밀번호·전화번호·주민번호·주소는 가리기. 지정된 제출처(설문지)에만 올리기!</small></div></div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">23 / 25</span></div>
+  <div class="footer"><span class="pnum">21 / 25</span></div>
 </section><section class="slide">
-  <div class="topline"><span class="chip orange">5단계 · 보충</span><span class="brand">기존 학교 Google 계정(@okgil.ms.kr) 백업·이전 안내</span></div>
+  <div class="topline"><span class="chip orange">4단계 · 보충</span><span class="brand">기존 학교 Google 계정(@okgil.ms.kr) 백업·이전 안내</span></div>
   <h1>기존 학교 계정, <span class="hl-r">Takeout으로 옮겨</span> 두세요!</h1>
   <p class="sub">학교 Google 계정은 <b>2027학년도부터 사용 중지</b>. <b>3학년은 졸업 후 2월까지만 유지되고 이후 삭제</b>돼요.</p>
   <div class="content">
@@ -1019,20 +984,66 @@ h1{margin:0;font-size:50px;line-height:1.18;font-weight:800;letter-spacing:-1.6p
       </div>
     </div>
   </div>
-  <div class="footer"><span class="pnum">24 / 25</span></div>
+  <div class="footer"><span class="pnum">22 / 25</span></div>
 </section><section class="slide">
+  <div class="topline"><span class="chip teal">5단계</span><span class="brand">PART 5 · 설문지 작성 · 증빙 사진 제출 (맨 마지막!)</span></div>
+  <h1>맨 마지막! <span class="hl">설문지</span> QR 찍기</h1>
+  <p class="sub">1~4단계를 모두 마친 뒤 <b>설문지를 열어 제출해요</b>. QR을 찍거나 주소를 입력해요.</p>
+  <div class="content">
+    <div class="qr-hero-grid">
+      <div class="card qr-hero-card">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABJgAAASYCAIAAADTNuDnAAAb3UlEQVR42u3Z0bHsphJAUY9LCRAFwRAvwRAFIeB/uzz13r0c3LTWCmBKagSaXfqstf4AAADgHn8aAQAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAg5AAAAhBwAAICQAwAAQMgBAAAg5AAAAIQcAAAAQg4AAAAhBwAAgJADAAAQcgAAAAg5AAAAhBwAAICQAwAAQMgBAAAg5AAAAIQcAAAAQg4AAAAhBwAAIOQAAAAQcgAAAAg5AAAAIQcAAICQAwAAQMgBAAAIOQAAAIQcAAAAQg4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAAAAQg4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAAHDaYwTfldoM4YXm6CmfQ/d11353X+/cF3ievU/9H8P5/L/wRQ4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAAACe4zgjDm6IRxQajMEc7ZPzefq59mc75qz+3KO4f/Yf8UXOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAACDkAAAAEHIAAABCDgAAACEHAACAkAMAABByAAAACDkAAACEHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAAAjsMYK7lNpS3tcc3XodmE/W68m6Xp5n57zz2Xnof4J96v8Y/8YXOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAACDkAAAAEHIAAABCDgAAACEHAACAkAMAABByAAAACDkAAACEHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAAAjsMQKIr9S25Xfm6KHua9f1ZJ1PtDlHe57N2Xo5D52H8Ga+yAEAAAg5AAAAhBwAAABCDgAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAg5AAAAhBwAAICQAwAAQMgBAAAg5AAAAIQcAAAAQg4AAAAhBwAAIOQAAAAQcgAAAAg5AAAAIQcAAEBgjxFAfHP0lPdVanNf8EPPz65zY9fv7LqvaPsr2nyyXg/wT77IAQAACDkAAACEHAAAAEIOAABAyAEAACDkAAAAEHIAAABCDgAAACEHAACAkAMAABByAAAACDkAAACEHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAAAhBwAAQGCPEdxljm4IL1RqM4QD+2LXnKNdj/PnzJyjPT/OH+93rBe5+SIHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAg5AAAAhBwAAICQAwAAQMgBAAAg5AAAAIQcAAAAgT1GcEapzRD4ZXP0UM9htOvB8+N5tl7Wa+98/B+D+HyRAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAACDkAAAAEHIAAABCDgAAgMA+ay1TgB9Sagt1PXN0c75I1vXy/JxZ9133Fe16su6vaOsFxOeLHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAT2WWuZwhelti2/M0cPdT2cWS/74q71irbfs55jOOedG/aXfeH/D7/PFzkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAg5AAAAhBwAAICQAwAAQMgBAAAg5AAAAIQcAAAAQg4AAAAhBwAAIOQAAAAI7DGCM0ptW35njh7qenbZdV/W6y7R1j3r8xPtvqI9P1nXy3yc894XzjHzyc0XOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAACDkAAAAEHIAAABCDgAAACEHAACAkAMAABByAAAACDkAAACEHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAAAjsMYIz5uhbfqfUlvJ6dol2PZ7Dd67Xrjk7fzw/1sucvU9zr3vW9w5n+CIHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAg5AAAAhBwAAICQAwAAQMgBAAAg5AAAAIQcAAAAgX3WWqbwRakt1PXM0c3ZfPihdbff79qnWfdF1nPMe8c5b3+95/+P/3Vn+CIHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAg5AAAAhBwAAICQAwAAQMgBAAAg5AAAAIQcAAAAgX3WWqZwkVJbqOuZo5vPRaKtl336zvWyT995btgXzh/e87/Oc3iGL3IAAABCDgAAACEHAACAkAMAABByAAAACDkAAACEHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAQ2GME35XatvzOHD3Ufe26nmjziXZfWdcr2n1xF+t+17ka7dwwZ++LTM+Pc57f4YscAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAACDkAAAAEHIAAABCDgAAACEHAACAkAMAABByAAAABPYYwRmlNkO4aD5z9FD3lXU+9tdd87Hu7zx/vC/eub9457nBXXyRAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAACDkAAAAEHIAAABCDgAAgMAeI/hujh7qekptKeez676irVfW+WRdL+t+1/WY8zufZ+9370Hi8z/hDF/kAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAg5AAAAhBwAAICQAwAAILDPWssUvii1bfmdObphWq808+EM58Y790W0dTcf88n0Xs56Pd477+SLHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAT2WWuZwgGltpT3NUe3Xi+cT9Z9sWu9PD/vXHfnj3Pe/wTzMR//M0/yRQ4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAAACe4zgu1Lblt+Zo6e8r12/4/k58/xEW69o+yLafWV9frI+z94X79yn7sv5bD78V3yRAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAACDkAAAAEHIAAABCDgAAgMA+ay1T+KLUlvK+5uih5rPrejw/1t19OZ89h+7Lfrdet1xP1vd7tPvKyhc5AAAAIQcAAICQAwAAQMgBAAAIOQAAAIQcAAAAQg4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAACOyz1jKFi5TaDOGAObohXPQ871qvrPsr2nysF9jv/kd5Dvl9vsgBAAAIOQAAAIQcAAAAQg4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAABAYJ+1likcUGrb8jtzdMPE8+y+PD8beQ7feT1YL3N+z3yy8kUOAABAyAEAACDkAAAAEHIAAABCDgAAACEHAACAkAMAABByAAAACDkAAACEHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAAnuM4LtS25bfmaO7L/flvn7ovnbZNZ9o6xXteqLdl31qv1t36+V6uJEvcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAABDYYwRnlNoM4YA5esp133Vf0Z5D92XOme7LnN/5Hsz63sk6H8/PO///ZOWLHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAT2GMF3c3RDuEipzbrbp55D+8KcN17Prt/x3rlrfzl/7np+vJffyRc5AAAAIQcAAICQAwAAQMgBAAAIOQAAAIQcAAAAQg4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAACOyz1jIF+JtSW6jrmaNblAPrFW3O0e4r2r7Iur+yPs947zh/4q+X8+cuvsgBAAAIOQAAAIQcAAAAQg4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAABAYJ+1lim8UKlty+/M0UNdTzS75pP1+cHznOkc87545/si2n25Hucq7+GLHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAT2GMEZpbZQ1zNHD3Vfu64n63plnbN1f+d+z3o+Zz1XvS/sU+wL9xWTL3IAAABCDgAAACEHAACAkAMAABByAAAACDkAAACEHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAQ2GetZQpflNpCXc8cPdR9RbsezqxXtP3lvlyPdX/PezDreeh/i/+Z1ov/ly9yAAAAQg4AAAAhBwAAgJADAAAQcgAAAAg5AAAAhBwAAICQAwAAQMgBAAAg5AAAAIQcAAAAQg4AAAAhBwAAIOQAAAAQcgAAAAg5AAAAIQcAAICQAwAAQMgBAAAIOQAAAIQcAAAAQg4AAEDIAQAAENhnrWUKX5TaQl3PHN18Dsxn131Fu56sou2LrPvLPvW+sL/wv8U+vfF8zsoXOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAACDkAAAAEHIAAABCDgAAACEHAACAkAMAABByAAAACDkAAACEHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAAAjsMYIz5uhbfqfUlvK+dtk1n2j3xTufn2jnhutxrnp+nIe37y//6+56f/GdL3IAAABCDgAAACEHAACAkAMAABByAAAACDkAAACEHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAQ2GME7zRHD3U9pTb3Zd15ybp7fu46D3f9TrT78t7B+fyefZGVL3IAAABCDgAAACEHAACAkAMAABByAAAACDkAAACEHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAQ2GMEd5mjb/mdUluo69ll131lXa9o87G/7roe627Oznlwzr/5f2Y0vsgBAAAIOQAAAIQcAAAAQg4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAABAYJ+1linADym1hbqeOXqo+3I9d7FeZ64H+yvTnLPui6zvd8/PXXyRAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAACDkAAAAEHIAAABCDgAAgMAeI/iu1GYILzRHD/U7nue75mzdz8zH+Ww+eJ5vP5+zzifrnKPxRQ4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAAACe4zgjDm6IRxQanM9B57DrHOOtk/N+a7nOet8sp7z5uN/lPnYp7fzRQ4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAAACe4zgLqW2lPc1R7e4B+az6/mJtl7RrifaPs06n6zPYdZz3pzP3Fe0+Xie/f/h5/giBwAAIOQAAAAQcgAAAAg5AAAAIQcAAICQAwAAQMgBAAAIOQAAAIQcAAAAQg4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAIE9RgDvMUff8julNvO5SNb1inZfu64n2nOY9b6ynhvO57ue56zXwxm+yAEAAAg5AAAAhBwAAABCDgAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAg5AAAAhBwAAICQAwAAQMgBAAAg5AAAAIQcAAAAQg4AAAAhBwAAIOQAAAAQcgAAAAg5AAAAIQcAAEBgjxFAfKW2UNczR095X1nnDPaX+7r9nM/6vog2Z++du/giBwAAIOQAAAAQcgAAAAg5AAAAIQcAAICQAwAAQMgBAAAIOQAAAIQcAAAAQg4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAIE9RnCXObohWK9fVmoz54vmY73eOedo88m6v7xPz6xX1jnvmk+0OVv3u/giBwAAIOQAAAAQcgAAAAg5AAAAIQcAAICQAwAAQMgBAAAIOQAAAIQcAAAAQg4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAEHIAAAAIOQAAAIQcAACAkAMAAEDIAQAAIOQAAACEHAAAAIE9RnBGqc0QrPsvm6OnnE+0+8o6Z+fYmXWPNh/rddd8nIfv3BfRnmfvwbv4IgcAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAACDkAAAAEHIAAABCDgAAACEHAACAkAMAABByAAAACDkAAACEHAAAgJADAABAyAEAACDkAAAAhBwAAACBfdZapgAAAHARX+QAAACEHAAAAEIOAAAAIQcAACDkAAAAEHIAAAAIOQAAACEHAACAkAMAAEDIAQAACDkAAACEHAAAAEIOAABAyAEAACDkAAAAEHIAAABCDgAAACEHAACAkAMAABByAAAACDkAAACEHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAACEHAAAgJADAABAyAEAACDkAAAAhBwAAABCDgAAACEHAAAg5AAAABByAAAACDkAAAAhBwAAgJADAABAyAEAAAg5AAAAhBwAAABCDgAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAg5AAAAhBwAAICQAwAAQMgBAAAg5AAAABByAAAAQg4AAAAhBwAAgJADAAAQcgAAAAg5AAAAhBwAAICQAwAAQMgBAAAg5AAAAIQcAAAAQg4AAAAhBwAAIOQAAAAQcgAAAAg5AAAAIQcAAICQAwAAQMgBAAAIOQAAAIQcAAAAQg4AAEDIAQAAIOQAAAAQcgAAAEIOAAAAIQcAAICQAwAAQMgBAAAIOQAAAIQcAAAAQg4AAEDIAQAAIOQAAAAQcgAAAEIOAACA4/4CP7XXUYdSHl0AAAAASUVORK5CYII=" alt="G-ONE · 디지털원패스 가입 확인 설문지 QR코드">
+        <div class="qt">📷 설문지 QR코드</div>
+        <div class="ql">https://docs.google.com/forms/d/e/1FAIpQLSeCiqJpcpxVhwZwMxA7Dof-YVnOcL_sLMi5mF_7Oi6oRO_uBA/viewform</div>
+      </div>
+      <div class="big-steps tight">
+        <div class="big-step"><div class="bnum">1</div><div><h3>QR 스캔 → <span class="word">설문지 열기</span></h3><p>휴대폰 카메라로 QR을 찍어요. PC·크롬북에서는 주소를 입력해요.</p></div></div>
+        <div class="big-step"><div class="bnum">2</div><div><h3>학년·반 · 번호 · 이름 적기</h3><p>드롭다운에서 내 반을 고르고, 지금의 <b>G-ONE · 디지털원패스 가입 상태</b>를 표시해요.</p></div></div>
+        <div class="big-step"><div class="bnum">3</div><div><h3>3단계에서 캡처한 사진을 <span class="word">올려 제출!</span></h3><p>회원정보(이름·이메일·아이디) 사진 1장을 올려요. (중간에 제출하면 고칠 수 없어요!)</p></div></div>
+        <div class="note-card note-blue sm"><div class="n-ico">🔐</div><div><b>사진 업로드는 Google 계정 로그인 후!</b>2단계에서 만든 @goedu.kr 계정(또는 학교 계정)으로 로그인하면 업로드가 돼요.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span class="pnum">23 / 25</span></div>
+</section><section class="slide">
+  <div class="topline"><span class="chip teal">5단계</span><span class="brand">설문지 작성 방법 · 맨 마지막!</span></div>
+  <h1>설문지 작성 방법</h1>
+  <p class="sub">모든 단계를 마친 뒤 설문지 QR을 찍고, <b>디지털원패스 아이디</b>와 <b>증빙 사진</b>을 올려 제출해요.</p>
+  <div class="content">
+    <div class="warn-strip"><span>⛔</span> 비밀번호 · 주민등록번호 · 전화번호는 절대 입력하거나 사진에 담지 않아요!</div>
+    <div class="form-grid">
+      <div class="card form-qr">
+        <img src="data:image/png;base64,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" alt="가입 확인 및 계정 제출 설문지 QR코드">
+        <div class="qt">📷 설문지 QR코드</div>
+        <div class="ql">https://docs.google.com/forms/d/e/1FAIpQLSeCiqJpcpxVhwZwMxA7Dof-YVnOcL_sLMi5mF_7Oi6oRO_uBA/viewform</div>
+      </div>
+      <div class="form-list">
+        <div class="fq req"><span class="fqn">1</span><div><b>학년 / 반</b><small>드롭다운에서 내 반을 골라요</small></div></div>
+        <div class="fq req"><span class="fqn">2</span><div><b>번호 · 3. 이름</b><small>번호는 숫자만, 이름은 정확하게</small></div></div>
+        <div class="fq req"><span class="fqn">4</span><div><b>G-ONE(지원이) 가입 상태</b><small>가입 완료 · 보호자 동의 대기 · 아직 못 함</small></div></div>
+        <div class="fq req"><span class="fqn">5</span><div><b>디지털원패스 가입 상태</b><small>가입 완료 · 보호자 동의 대기 · 아직 못 함</small></div></div>
+        <div class="fq"><span class="fqn">6</span><div><b>디지털원패스 아이디</b><small>오타 없이! 대소문자 구분 · ⛔ 비밀번호 입력 금지</small></div></div>
+        <div class="fq req"><span class="fqn">7</span><div><b>회원정보(이름·이메일·아이디) 보이는 화면 사진</b><small>3단계에서 캡처한 사진 1장 · Google 계정 로그인 후 업로드</small></div></div>
+        <div class="fq"><span class="fqn">8</span><div><b>막힌 점 / 질문</b><small>있으면 자유롭게 (선택)</small></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span class="pnum">24 / 25</span></div>
+</section>
+
+<!-- 20 PART 4 사진 촬영 도식 -->
+<section class="slide">
   <div class="topline"><span class="chip green">최종 확인</span><span class="brand">오늘 할 일 체크리스트</span></div>
   <h1>최종 완료 체크리스트</h1>
-  <p class="sub">0단계부터 5단계까지 스스로 확인하고, <b>설문지 제출</b>까지 끝내요!</p>
+  <p class="sub">1단계부터 5단계까지 스스로 확인하고, <b>설문지 제출</b>까지 끝내요!</p>
   <div class="content">
     <div class="check-grid" style="grid-template-rows:1fr auto">
       <div class="checklist tight-md">
-        <div class="ck"><span class="box"></span><div><b>0 · 설문지 QR 먼저 열기</b><small>학년·반·번호·이름 적기 (사진은 4단계에 제출)</small></div></div>
-        <div class="ck"><span class="box"></span><div><b>1 · 교육디지털원패스 가입 완료</b><small>아이디·비밀번호는 안전한 곳에 기억! (불일치 6회 → 3분 제한)</small></div></div>
-        <div class="ck"><span class="box"></span><div><b>2 · goedu.kr 회원가입</b><small>원패스 로그인으로 회원정보 불러오기</small></div></div>
-        <div class="ck"><span class="box"></span><div><b>3 · Google Workspace 계정 생성</b><small>[가입하기] → [사용하기] · 계정 주소 확인</small></div></div>
-        <div class="ck"><span class="box"></span><div><b>4 · 회원정보 캡처 → 설문지에 첨부·제출</b><small>이름·이메일·아이디 모두 보이게! 비밀번호는 가리고!</small></div></div>
-        <div class="ck"><span class="box"></span><div><b>5 · 3학년은 Takeout으로 이전 (joo.is/gwbackup27)</b><small>졸업 후 2월까지만 유지·이후 삭제 · 새 @goedu.kr 계정으로 옮기기</small></div></div>
+        <div class="ck"><span class="box"></span><div><b>1 · 교육디지털원패스 가입 완료</b><small>아이디·비밀번호는 안전한 곳에 기억! (불일치 6회 → 3분 제한 · 인증 오류는 14쪽)</small></div></div>
+        <div class="ck"><span class="box"></span><div><b>2 · goedu.kr 회원가입 → Google Workspace 계정 생성</b><small>원패스로 불러오기 → [가입하기] → [사용하기] · 계정 주소 확인</small></div></div>
+        <div class="ck"><span class="box"></span><div><b>3 · 회원정보 캡처 (이름·이메일·아이디 모두 보이게!)</b><small>크롬북 Ctrl+Shift+창 전환 키 또는 휴대폰 캡처 · 비밀번호 등은 가리기</small></div></div>
+        <div class="ck"><span class="box"></span><div><b>4 · 3학년은 Takeout으로 이전 (joo.is/gwbackup27)</b><small>졸업 후 2월까지만 유지·이후 삭제 · 새 @goedu.kr 계정으로 옮기기</small></div></div>
+        <div class="ck"><span class="box"></span><div><b>5 · 설문지 작성 + 증빙 사진 제출 (맨 마지막!)</b><small>QR·링크로 열기 · 학년·반·번호·이름 + 아이디 + 사진 1장</small></div></div>
         <div class="ck"><span class="box"></span><div><b>G-ONE(지원이) 가입 · 보호자 승인</b><small>집에서: 부모님 회원가입·자녀등록 → 내가 로그인 → 승인</small></div></div>
       </div>
       <div class="privacy">
